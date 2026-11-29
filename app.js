@@ -275,20 +275,20 @@ const PROGRAM_DATABASE = {
     title: 'Pengembangan Perangkat Lunak dan Gim (PPLG)',
     alias: 'Rekayasa Perangkat Lunak (RPL)',
     category: 'Teknologi Informasi & Komunikasi',
-    badge: 'Unggulan IT & Coding',
+    badge: 'Unggulan IT & Pemrograman',
     icon: 'code-2',
     description: 'Konsentrasi keahlian yang membekali siswa dengan kemampuan rekayasa perangkat lunak modern, pengembangan web frontend/backend, aplikasi mobile Android/iOS, basis data, dan arsitektur logika sistem gim berstandar industri.',
     competencies: [
-      'Pemrograman Berorientasi Objek (OOP) & Clean Code',
-      'Fullstack Web Development (HTML5, Tailwind, JS, PHP/Node.js, MySQL)',
+      'Pemrograman Berorientasi Objek (OOP) & Kode Bersih',
+      'Pengembangan Web Fullstack (HTML5, Tailwind, JS, PHP/Node.js, MySQL)',
       'Pengembangan Aplikasi Mobile (Flutter / React Native)',
-      'UI/UX Design & Prototyping dengan Figma',
+      'Desain UI/UX & Prototipe dengan Figma',
       'Manajemen Versi Kode dengan Git & GitHub',
-      'Pengujian Perangkat Lunak (Quality Assurance)'
+      'Pengujian Perangkat Lunak (Jaminan Kualitas)'
     ],
-    facilities: 'Laboratorium Software & Coding ber-AC dengan PC Core i7, koneksi fiber optik gigabit, dan smart monitor presentasi.',
-    careers: ['Junior Software Engineer', 'Web Developer', 'Mobile App Developer', 'UI/UX Designer', 'Software QA Tester', 'Tech Entrepreneur / Freelancer'],
-    certification: 'Sertifikasi Profesi BNSP Skema Junior Web Programmer & LSP-P1 SMKN 2 Guguak'
+    facilities: 'Laboratorium Perangkat Lunak & Pemrograman ber-AC dengan PC Core i7, koneksi serat optik gigabit, dan monitor pintar presentasi.',
+    careers: ['Pemrogram Muda', 'Pengembang Web', 'Pengembang Aplikasi Mobile', 'Desainer UI/UX', 'Penguji Perangkat Lunak (QA)', 'Wirausaha Teknologi / Pekerja Lepas'],
+    certification: 'Sertifikasi Profesi BNSP Skema Pemrogram Web Muda & LSP-P1 SMKN 2 Guguak'
   },
   tjkt: {
     title: 'Teknik Jaringan Komputer & Telekomunikasi (TJKT)',
@@ -296,17 +296,17 @@ const PROGRAM_DATABASE = {
     category: 'Teknologi Informasi & Komunikasi',
     badge: 'Jaringan & Infrastruktur Server',
     icon: 'network',
-    description: 'Mempersiapkan siswa menjadi teknisi andal dalam perancangan, instalasi, dan administrasi jaringan kabel & nirkabel, konfigurasi router/switch enterprise (MikroTik/Cisco), server cloud, serta dasar pertahanan siber.',
+    description: 'Mempersiapkan siswa menjadi teknisi andal dalam perancangan, instalasi, dan administrasi jaringan kabel & nirkabel, konfigurasi router/switch skala perusahaan (MikroTik/Cisco), server awan, serta dasar pertahanan siber.',
     competencies: [
-      'Instalasi & Konfigurasi Jaringan LAN, WAN, & Wireless Enterprise',
-      'Routing & Switching (MikroTik MTCNA Standard & Cisco CCNA)',
-      'Administrasi Server Linux & Windows Server (DNS, Web, Mail, FTP)',
-      'Fiber Optic Splicing, OTDR & Pengkabelan Terstruktur',
+      'Instalasi & Konfigurasi Jaringan LAN, WAN, & Nirkabel',
+      'Perutean & Switching (Standar MikroTik MTCNA & Cisco CCNA)',
+      'Administrasi Server Linux & Windows Server (DNS, Web, Surat Elektronik, FTP)',
+      'Penyambungan Serat Optik, OTDR & Pengkabelan Terstruktur',
       'Dasar Keamanan Siber (Firewall, VPN, IDS/IPS)',
-      'Virtualisasi & Cloud Computing Fundamentals'
+      'Dasar Virtualisasi & Komputasi Awan'
     ],
-    facilities: 'Lab Cisco & MikroTik Academy, rak server blade, splicing tool fiber optic, dan tester kabel berstandar industri.',
-    careers: ['Network Administrator', 'Computer & Network Technician', 'System Administrator', 'Fiber Optic Specialist', 'Helpdesk Support IT'],
+    facilities: 'Lab Cisco & MikroTik Academy, rak server blade, alat penyambung serat optik, dan penguji kabel berstandar industri.',
+    careers: ['Administrator Jaringan', 'Teknisi Komputer & Jaringan', 'Administrator Sistem', 'Spesialis Serat Optik', 'Dukungan Teknis IT'],
     certification: 'MikroTik Certified Network Associate (MTCNA) & BNSP Teknisi Madya Jaringan'
   },
   dkv: {
@@ -318,52 +318,52 @@ const PROGRAM_DATABASE = {
     description: 'Mengasah daya cipta visual dan estetika digital siswa dalam bidang desain grafis, ilustrasi, fotografi profesional, videografi komersial, animasi 2D/3D, serta manajemen konten media sosial.',
     competencies: [
       'Desain Grafis Komersial (Adobe Photoshop, Illustrator, CorelDRAW)',
-      'Produksi Audio & Video Editing (Adobe Premiere Pro & After Effects)',
-      'Fotografi Studio & Lighting Profesional',
-      'Animasi 2D & Motion Graphics',
-      'Branding, Packaging Design & Copywriting',
-      'Social Media Content Creation & Podcast Production'
+      'Produksi Audio & Penyuntingan Video (Adobe Premiere Pro & After Effects)',
+      'Fotografi Studio & Pencahayaan Profesional',
+      'Animasi 2D & Grafis Gerak',
+      'Branding, Desain Kemasan & Penulisan Kreatif',
+      'Pembuatan Konten Media Sosial & Produksi Podcast'
     ],
-    facilities: 'Studio Fotografi & Green Screen, Ruang Podcast Kedap Suara, dan Workstation Apple iMac / PC Render bertenaga GPU RTX.',
-    careers: ['Graphic Designer', 'Video Editor / Videographer', 'Motion Graphic Animator', 'Content Creator', 'Photographer', 'Creative Director Agency'],
+    facilities: 'Studio Fotografi & Layar Hijau, Ruang Podcast Kedap Suara, dan Komputer Apple iMac / PC Render bertenaga GPU RTX.',
+    careers: ['Desainer Grafis', 'Editor Video / Videografer', 'Animator Grafis Gerak', 'Kreator Konten', 'Fotografer', 'Direktur Kreatif Agensi'],
     certification: 'Sertifikasi BNSP Skema Desainer Grafis Muda & Operator Kamera Video'
   },
   akl: {
     title: 'Akuntansi dan Keuangan Lembaga (AKL)',
     alias: 'Akuntansi Digital & Perbankan',
     category: 'Bisnis dan Manajemen',
-    badge: 'Keuangan & Fintech',
+    badge: 'Keuangan & Teknologi Finansial',
     icon: 'bar-chart-3',
     description: 'Mencetak tenaga ahli keuangan yang teliti, jujur, dan terampil mengoperasikan sistem akuntansi modern, perpajakan, komputer akuntansi (MYOB/Accurate/Spreadsheet), serta administrasi perbankan syariah dan konvensional.',
     competencies: [
       'Penyusunan Laporan Keuangan Jasa, Dagang, & Manufaktur',
-      'Komputer Akuntansi (MYOB Accounting, Accurate, & Excel Advanced)',
+      'Komputer Akuntansi (MYOB Accounting, Accurate, & Excel Lanjutan)',
       'Administrasi Perpajakan (PPh, PPN, dan e-Faktur/e-SPT)',
       'Pengelolaan Kas Kecil & Rekonsiliasi Bank',
       'Akuntansi Lembaga / Instansi Pemerintahan',
       'Layanan Perbankan & Lembaga Keuangan Mikro'
     ],
-    facilities: 'Bank Mini SMKN 2 Guguak (Simulasi Teller & Customer Service), Lab Komputer Akuntansi lengkap dengan software akuntansi legal berlisensi.',
-    careers: ['Staff Akuntansi / Pembukuan', 'Staff Administrasi Keuangan Perusahaan', 'Teller / Customer Service Bank', 'Staff Pajak', 'Kasir & Pengelola UMKM'],
-    certification: 'Sertifikasi BNSP Teknisi Akuntansi Yunior & Sertifikasi MYOB Authorized'
+    facilities: 'Bank Mini SMKN 2 Guguak (Simulasi Teller & Layanan Nasabah), Lab Komputer Akuntansi lengkap dengan perangkat lunak akuntansi berlisensi resmi.',
+    careers: ['Staf Akuntansi / Pembukuan', 'Staf Administrasi Keuangan Perusahaan', 'Teller / Layanan Nasabah Bank', 'Staf Pajak', 'Kasir & Pengelola UMKM'],
+    certification: 'Sertifikasi BNSP Teknisi Akuntansi Yunior & Sertifikasi MYOB Resmi'
   },
   mplb: {
     title: 'Manajemen Perkantoran dan Layanan Bisnis (MPLB)',
     alias: 'Otomatisasi Tata Kelola Perkantoran (OTKP)',
     category: 'Bisnis dan Manajemen',
-    badge: 'Administrasi & Corporate Affairs',
+    badge: 'Administrasi & Tata Kelola Kantor',
     icon: 'briefcase',
-    description: 'Mendidik sekretaris dan administrator kantor modern yang memiliki kecakapan komunikasi bisnis prima, kearsipan elektronik, keprotokolan, manajemen rapat virtual, dan penguasaan bahasa asing untuk lingkungan kerja korporat.',
+    description: 'Mendidik sekretaris dan administrator kantor modern yang memiliki kecakapan komunikasi bisnis prima, kearsipan elektronik, keprotokolan, manajemen rapat virtual, dan penguasaan bahasa asing untuk lingkungan kerja perusahaan.',
     competencies: [
       'Korespondensi Bahasa Indonesia & Bahasa Inggris Bisnis',
-      'Otomatisasi Perkantoran (Google Workspace & Microsoft 365 Enterprise)',
+      'Otomatisasi Perkantoran (Google Workspace & Microsoft 365)',
       'Kearsipan Elektronik & Manajemen Dokumen Digital',
       'Tata Kelola Rapat, Notulensi & Keprotokolan',
-      'Public Relations, Grooming & Etika Pelayanan Prima',
+      'Kehumasan, Penampilan Profesional & Etika Pelayanan Prima',
       'Pengelolaan Kas Kecil & Administrasi Kepegawaian'
     ],
-    facilities: 'Ruang Simulasi Kantor Modern (Office Mock-up), peralatan presentasi interaktif, mesin kearsipan modern, dan ruang konferensi mini.',
-    careers: ['Sekretaris Eksekutif', 'Staff Administrasi Perkantoran', 'Customer Care Representative', 'Event Organizer / Protokoler', 'Arsiparis Digital'],
+    facilities: 'Ruang Simulasi Kantor Modern, peralatan presentasi interaktif, mesin kearsipan modern, dan ruang rapat mini.',
+    careers: ['Sekretaris Eksekutif', 'Staf Administrasi Perkantoran', 'Layanan Pelanggan', 'Penyelenggara Acara / Protokoler', 'Arsiparis Digital'],
     certification: 'Sertifikasi BNSP Skema Asisten Sekretaris & Administrasi Perkantoran Modern'
   }
 };
@@ -495,27 +495,27 @@ function initCampusFacilitiesTour() {
 
   const FACILITIES_DATA = {
     green_campus: {
-      title: 'Lingkungan Asri & Hijau (Green Campus 12.120 m²)',
+      title: 'Lingkungan Asri & Hijau (Sekolah Hijau 12.120 m²)',
       desc: 'Dikelilingi pepohonan rindang dan panorama alam Nagari VII Koto Talago, SMKN 2 Guguak memberikan iklim belajar yang sejuk, bebas kebisingan, dan menunjang konsentrasi para siswa.',
       tag: 'Karakter & Kenyamanan Belajar',
       img: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&q=80'
     },
     it_lab: {
-      title: 'Laboratorium Software & Jaringan Standar Industri',
-      desc: 'Dilengkapi puluhan unit PC berspesifikasi tinggi, routerboard MikroTik, switch manageable, fiber optic toolkit, dan koneksi internet fiber optik berkecepatan tinggi.',
+      title: 'Laboratorium Perangkat Lunak & Jaringan Standar Industri',
+      desc: 'Dilengkapi puluhan unit PC berspesifikasi tinggi, routerboard MikroTik, switch terkelola, perlengkapan serat optik, dan koneksi internet serat optik berkecepatan tinggi.',
       tag: 'Fasilitas Praktik TIK',
       img: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1200&q=80'
     },
     multimedia_studio: {
-      title: 'Studio Multimedia, Podcast & Green Screen',
-      desc: 'Ruang kedap suara khusus produksi konten visual, kamera video 4K, lighting profesional, audio capture, dan workstation render untuk kreasi grafis & animasi.',
+      title: 'Studio Multimedia, Podcast & Layar Hijau',
+      desc: 'Ruang kedap suara khusus produksi konten visual, kamera video 4K, pencahayaan profesional, perekam audio, dan komputer render untuk kreasi grafis & animasi.',
       tag: 'Fasilitas Kreatif DKV',
       img: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1200&q=80'
     },
     bank_mini: {
       title: 'Bank Mini & Ruang Simulasi Kantor Modern',
-      desc: 'Sarana teaching factory untuk siswa Akuntansi dan MPLB. Mempraktikkan alur transaksi perbankan, administrasi arsip digital, dan pelayanan tamu secara nyata.',
-      tag: 'Teaching Factory Bisman',
+      desc: 'Sarana praktik kerja nyata untuk siswa Akuntansi dan MPLB. Mempraktikkan alur transaksi perbankan, administrasi arsip digital, dan pelayanan tamu secara langsung.',
+      tag: 'Praktik Bisnis & Manajemen',
       img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80'
     },
     perpustakaan: {
