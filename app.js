@@ -362,9 +362,28 @@ const PROGRAM_DATABASE = {
       'Kehumasan, Penampilan Profesional & Etika Pelayanan Prima',
       'Pengelolaan Kas Kecil & Administrasi Kepegawaian'
     ],
-    facilities: 'Ruang Simulasi Kantor Modern, peralatan presentasi interaktif, mesin kearsipan modern, dan ruang rapat mini.',
+    facilities: 'Ruang Simulasi Kantor Modern (Labor MPLB), peralatan presentasi interaktif, mesin kearsipan modern, dan ruang rapat mini.',
     careers: ['Sekretaris Eksekutif', 'Staf Administrasi Perkantoran', 'Layanan Pelanggan', 'Penyelenggara Acara / Protokoler', 'Arsiparis Digital'],
     certification: 'Sertifikasi BNSP Skema Asisten Sekretaris & Administrasi Perkantoran Modern'
+  },
+  kds: {
+    title: 'Tata Kecantikan Kulit & Rambut / Spa (KDS)',
+    alias: 'Kecantikan & Tata Rias (KDS)',
+    category: 'Pariwisata & Kecantikan',
+    badge: 'Tata Rias, Rambut & Spa',
+    icon: 'sparkles',
+    description: 'Membekali peserta didik dengan keterampilan perawatan kulit wajah dan tubuh, tata rias wajah dan pengantin, penataan rambut profesional, layanan spa, serta manajemen usaha kecantikan modern.',
+    competencies: [
+      'Perawatan Kulit Wajah (Facial) & Perawatan Tubuh (Spa)',
+      'Tata Rias Wajah Sehari-hari, Pesta, Karakter & Pengantin',
+      'Pemangkasan, Pewarnaan, & Penataan Rambut Modern',
+      'Perawatan Tangan, Kaki & Seni Rias Kuku (Manicure & Pedicure)',
+      'Higienitas, Sanitasi & Keamanan Alat Kecantikan',
+      'Kewirausahaan & Pengelolaan Usaha Salon Kecantikan'
+    ],
+    facilities: 'Labor Tatarias KDS lengkap dengan kursi salon, cermin rias berpencahayaan, peralatan facial & spa, serta perangkat praktik penataan rambut.',
+    careers: ['Penata Rias (MUA)', 'Terapis Kecantikan & Spa', 'Penata Rambut Profesional', 'Konsultan Perawatan Kulit', 'Pemilik Usaha Salon & Klinik Kecantikan'],
+    certification: 'Sertifikasi Profesi BNSP Bidang Tata Kecantikan Kulit & Rambut'
   }
 };
 
@@ -494,42 +513,62 @@ function initCampusFacilitiesTour() {
   const facilityTag = document.getElementById('facility-display-tag');
 
   const FACILITIES_DATA = {
-    green_campus: {
-      title: 'Lingkungan Asri & Hijau (Sekolah Hijau 12.120 m²)',
-      desc: 'Dikelilingi pepohonan rindang dan panorama alam Nagari VII Koto Talago, SMKN 2 Guguak memberikan iklim belajar yang sejuk, bebas kebisingan, dan menunjang konsentrasi para siswa.',
-      tag: 'Karakter & Kenyamanan Belajar',
-      img: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&q=80'
+    labor_rpl: {
+      title: 'Labor RPL (Rekayasa Perangkat Lunak)',
+      desc: 'Dilengkapi unit komputer berkinerja tinggi, koneksi internet serat optik berkecepatan tinggi, dan perangkat lunak pemrograman untuk pengembangan aplikasi web, mobile, serta gim.',
+      tag: 'Praktik Rekayasa Perangkat Lunak',
+      img: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80'
     },
-    it_lab: {
-      title: 'Laboratorium Perangkat Lunak & Jaringan Standar Industri',
-      desc: 'Dilengkapi puluhan unit PC berspesifikasi tinggi, routerboard MikroTik, switch terkelola, perlengkapan serat optik, dan koneksi internet serat optik berkecepatan tinggi.',
-      tag: 'Fasilitas Praktik TIK',
-      img: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1200&q=80'
+    labor_tkj: {
+      title: 'Labor TKJ (Teknik Komputer & Jaringan)',
+      desc: 'Sarana praktik instalasi jaringan kabel dan nirkabel, konfigurasi router MikroTik dan Cisco, administrasi server, serta peralatan penyambungan serat optik.',
+      tag: 'Praktik Jaringan & Server',
+      img: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1200&q=80'
     },
-    multimedia_studio: {
-      title: 'Studio Multimedia, Podcast & Layar Hijau',
-      desc: 'Ruang kedap suara khusus produksi konten visual, kamera video 4K, pencahayaan profesional, perekam audio, dan komputer render untuk kreasi grafis & animasi.',
-      tag: 'Fasilitas Kreatif DKV',
+    labor_tatarias_kds: {
+      title: 'Labor Tatarias KDS (Tata Kecantikan & Spa)',
+      desc: 'Ruang praktik kecantikan berstandar industri dengan fasilitas cermin rias berpencahayaan, perlengkapan tata rias pengantin, penataan rambut, serta perawatan kulit dan spa.',
+      tag: 'Praktik Tata Kecantikan & Spa',
+      img: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80'
+    },
+    labor_dkv: {
+      title: 'Labor DKV (Desain Komunikasi Visual)',
+      desc: 'Studio kreatif kedap suara dengan kamera video, pencahayaan fotografi profesional, layar hijau, serta komputer desain grafis dan penyuntingan video berkecepatan tinggi.',
+      tag: 'Praktik Desain & Multimedia',
       img: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1200&q=80'
     },
-    bank_mini: {
-      title: 'Bank Mini & Ruang Simulasi Kantor Modern',
-      desc: 'Sarana praktik kerja nyata untuk siswa Akuntansi dan MPLB. Mempraktikkan alur transaksi perbankan, administrasi arsip digital, dan pelayanan tamu secara langsung.',
-      tag: 'Praktik Bisnis & Manajemen',
+    labor_mplb: {
+      title: 'Labor MPLB (Manajemen Perkantoran & Layanan Bisnis)',
+      desc: 'Ruang simulasi kantor modern lengkap dengan perangkat kearsipan digital, korespondensi bisnis, layanan resepsionis, dan ruang rapat untuk praktik tata kelola perkantoran.',
+      tag: 'Praktik Administrasi Perkantoran',
       img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80'
     },
-    perpustakaan: {
-      title: 'Perpustakaan & Pojok Baca Digital',
-      desc: 'Pusat literasi terpadu dengan koleksi ribuan buku pelajaran, referensi kejuruan, e-book reader, dan area baca representatif berkonsep modern.',
-      tag: 'Pusat Sumber Belajar',
-      img: 'https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1200&q=80'
+    labor_akt: {
+      title: 'Labor AKT (Akuntansi & Keuangan Lembaga)',
+      desc: 'Laboratorium komputer akuntansi dan Bank Mini sekolah untuk melatih pembukuan digital (MYOB/Accurate), administrasi perpajakan, serta simulasi layanan teller perbankan.',
+      tag: 'Praktik Akuntansi & Bank Mini',
+      img: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1200&q=80'
     }
   };
 
   facilityTabs.forEach(tab => {
     tab.addEventListener('click', () => {
-      facilityTabs.forEach(t => t.classList.remove('bg-emerald-800', 'text-white', 'border-emerald-800'));
+      facilityTabs.forEach(t => {
+        t.classList.remove('bg-emerald-800', 'text-white', 'border-emerald-800');
+        t.classList.add('bg-white', 'text-slate-800', 'border-slate-200');
+        const tIcon = t.querySelector('span svg, span i');
+        if (tIcon) {
+          tIcon.classList.remove('text-stratford-gold-400');
+          tIcon.classList.add('text-slate-600');
+        }
+      });
+      tab.classList.remove('bg-white', 'text-slate-800', 'border-slate-200');
       tab.classList.add('bg-emerald-800', 'text-white', 'border-emerald-800');
+      const activeIcon = tab.querySelector('span svg, span i');
+      if (activeIcon) {
+        activeIcon.classList.remove('text-slate-600');
+        activeIcon.classList.add('text-stratford-gold-400');
+      }
 
       const facilityKey = tab.getAttribute('data-facility');
       const data = FACILITIES_DATA[facilityKey];
