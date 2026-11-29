@@ -366,11 +366,11 @@ const PROGRAM_DATABASE = {
     careers: ['Sekretaris Eksekutif', 'Staf Administrasi Perkantoran', 'Layanan Pelanggan', 'Penyelenggara Acara / Protokoler', 'Arsiparis Digital'],
     certification: 'Sertifikasi BNSP Skema Asisten Sekretaris & Administrasi Perkantoran Modern'
   },
-  kds: {
-    title: 'Tata Kecantikan Kulit & Rambut / Spa (KDS)',
-    alias: 'Kecantikan & Tata Rias (KDS)',
+  kecantikan: {
+    title: 'Kecantikan dan Spa',
+    alias: 'Tata Kecantikan Kulit, Rambut & Spa',
     category: 'Pariwisata & Kecantikan',
-    badge: 'Tata Rias, Rambut & Spa',
+    badge: 'Kecantikan, Tata Rias & Spa',
     icon: 'sparkles',
     description: 'Membekali peserta didik dengan keterampilan perawatan kulit wajah dan tubuh, tata rias wajah dan pengantin, penataan rambut profesional, layanan spa, serta manajemen usaha kecantikan modern.',
     competencies: [
@@ -379,11 +379,11 @@ const PROGRAM_DATABASE = {
       'Pemangkasan, Pewarnaan, & Penataan Rambut Modern',
       'Perawatan Tangan, Kaki & Seni Rias Kuku (Manicure & Pedicure)',
       'Higienitas, Sanitasi & Keamanan Alat Kecantikan',
-      'Kewirausahaan & Pengelolaan Usaha Salon Kecantikan'
+      'Kewirausahaan & Pengelolaan Usaha Salon dan Spa'
     ],
-    facilities: 'Labor Tatarias KDS lengkap dengan kursi salon, cermin rias berpencahayaan, peralatan facial & spa, serta perangkat praktik penataan rambut.',
-    careers: ['Penata Rias (MUA)', 'Terapis Kecantikan & Spa', 'Penata Rambut Profesional', 'Konsultan Perawatan Kulit', 'Pemilik Usaha Salon & Klinik Kecantikan'],
-    certification: 'Sertifikasi Profesi BNSP Bidang Tata Kecantikan Kulit & Rambut'
+    facilities: 'Labor Kecantikan dan Spa lengkap dengan kursi salon, cermin rias berpencahayaan, peralatan facial & spa, serta perangkat praktik penataan rambut.',
+    careers: ['Penata Rias (MUA)', 'Terapis Kecantikan & Spa', 'Penata Rambut Profesional', 'Konsultan Perawatan Kulit', 'Pemilik Usaha Salon & Spa'],
+    certification: 'Sertifikasi Profesi BNSP Bidang Tata Kecantikan Kulit, Rambut & Spa'
   }
 };
 
@@ -525,10 +525,10 @@ function initCampusFacilitiesTour() {
       tag: 'Praktik Jaringan & Server',
       img: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1200&q=80'
     },
-    labor_tatarias_kds: {
-      title: 'Labor Tatarias KDS (Tata Kecantikan & Spa)',
-      desc: 'Ruang praktik kecantikan berstandar industri dengan fasilitas cermin rias berpencahayaan, perlengkapan tata rias pengantin, penataan rambut, serta perawatan kulit dan spa.',
-      tag: 'Praktik Tata Kecantikan & Spa',
+    labor_kecantikan: {
+      title: 'Labor Kecantikan dan Spa',
+      desc: 'Ruang praktik kecantikan berstandar industri dengan fasilitas cermin rias berpencahayaan, perlengkapan tata rias pengantin, penataan rambut, serta perawatan kulit wajah dan spa.',
+      tag: 'Praktik Kecantikan & Spa',
       img: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80'
     },
     labor_dkv: {
