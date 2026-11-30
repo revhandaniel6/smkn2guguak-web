@@ -76,9 +76,9 @@
        - Presisi Rata Tengah (Dead Center), Pacing Sinematik & Efek Magnetik
        ======================================================================== -->
   <div id="westbourne-intro-overlay" role="dialog" aria-modal="true" aria-label="Intro SMKN 2 Guguak">
-    <!-- Ambient Radiance Background -->
-    <div class="absolute w-[560px] h-[560px] rounded-full bg-[#00923F]/25 blur-[140px] pointer-events-none"></div>
-    <div class="absolute w-[420px] h-[420px] rounded-full bg-[#D8AD0F]/20 blur-[110px] pointer-events-none"></div>
+    <!-- Ambient Radiance Background (GPU-friendly radial gradients, zero heavy blur) -->
+    <div class="absolute w-[560px] h-[560px] rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(0,146,63,0.28) 0%, rgba(0,146,63,0) 70%);"></div>
+    <div class="absolute w-[420px] h-[420px] rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(216,173,15,0.22) 0%, rgba(216,173,15,0) 70%);"></div>
 
     <div class="relative z-10 flex items-center justify-center text-center m-0 p-0">
       
@@ -124,7 +124,8 @@
             <img 
               src="assets/logo.png" 
               alt="Logo Resmi SMKN 2 Guguak" 
-              class="assembly-final-logo drop-shadow-[0_0_40px_rgba(216,173,15,0.7)] drop-shadow-[0_0_15px_rgba(0,146,63,0.5)]"
+              class="assembly-final-logo"
+              decoding="async"
             />
             <div class="assembly-shimmer-sweep"></div>
           </div>

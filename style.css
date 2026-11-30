@@ -150,8 +150,8 @@ body {
 }
 
 @keyframes assemblyPulse {
-  0%, 100% { transform: scale(0.92); opacity: 0.5; }
-  50% { transform: scale(1.18); opacity: 0.85; filter: drop-shadow(0 0 25px #00923F); }
+  0%, 100% { transform: scale(0.92); opacity: 0.55; }
+  50% { transform: scale(1.18); opacity: 0.9; }
 }
 
 /* Energy Shockwave Ring on Final Assembly Lock */
@@ -192,11 +192,9 @@ body {
   height: 100%;
   object-fit: contain;
   pointer-events: none;
-  filter: drop-shadow(0 0 8px rgba(216, 173, 15, 0.5));
   will-change: transform, opacity;
   backface-visibility: hidden;
   transform: translateZ(0);
-  image-rendering: -webkit-optimize-contrast;
 }
 
 /* Piece 1: Top-Left Octagon Star Wing */
@@ -292,13 +290,11 @@ body {
 @keyframes assembleRibbonTop {
   0% {
     opacity: 0;
-    transform: translateY(-40px) scale(0.85);
-    filter: brightness(2) drop-shadow(0 0 16px #D8AD0F);
+    transform: translate3d(0, -40px, 0) scale(0.85);
   }
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: drop-shadow(0 0 6px rgba(216, 173, 15, 0.6));
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
@@ -311,13 +307,11 @@ body {
 @keyframes assembleRibbonBottom {
   0% {
     opacity: 0;
-    transform: translateY(40px) scale(0.85);
-    filter: brightness(2) drop-shadow(0 0 16px #D8AD0F);
+    transform: translate3d(0, 40px, 0) scale(0.85);
   }
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: drop-shadow(0 0 6px rgba(216, 173, 15, 0.6));
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
@@ -330,18 +324,15 @@ body {
 @keyframes assembleCore {
   0% {
     opacity: 0;
-    transform: scale(2.2) rotate(140deg);
-    filter: blur(5px) brightness(2.2);
+    transform: scale(1.85) rotate(120deg);
   }
   65% {
     opacity: 1;
     transform: scale(0.94) rotate(-6deg);
-    filter: blur(0px) brightness(1.2);
   }
   100% {
     opacity: 1;
     transform: scale(1) rotate(0deg);
-    filter: drop-shadow(0 0 14px rgba(0, 146, 63, 0.85));
   }
 }
 
@@ -352,6 +343,7 @@ body {
   width: 100%;
   height: 100%;
   opacity: 0;
+  will-change: transform, opacity;
   animation: finalLogoReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) 1.45s forwards;
 }
 
@@ -363,12 +355,10 @@ body {
   50% {
     opacity: 1;
     transform: scale(1.05);
-    filter: drop-shadow(0 0 45px #00b04c) drop-shadow(0 0 30px #D8AD0F);
   }
   100% {
     opacity: 1;
     transform: scale(1);
-    filter: drop-shadow(0 0 35px rgba(216, 173, 15, 0.75)) drop-shadow(0 0 15px rgba(0, 146, 63, 0.5));
   }
 }
 

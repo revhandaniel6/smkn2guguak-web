@@ -23,11 +23,16 @@ document.addEventListener('DOMContentLoaded', () => {
    ============================================================================ */
 function initWestbourneIntro() {
   const introOverlay = document.getElementById('westbourne-intro-overlay');
+  if (!introOverlay) return;
 
   // Dismiss intro smoothly after full assembly and laser sweep complete
   setTimeout(() => {
-    introOverlay?.classList.add('hide-intro');
-  }, 3200);
+    introOverlay.classList.add('hide-intro');
+    // Remove from render tree after slide-up so infinite HUD rings stop using GPU on Android 10 & below
+    setTimeout(() => {
+      introOverlay.style.display = 'none';
+    }, 1050);
+  }, 2800);
 }
 
 /* ============================================================================
@@ -1084,27 +1089,38 @@ function initISZLScrollEffects() {
       applyManifestoRailTransform(mProgress);
 
       if (manifestoCard) {
-        // Subtle frosted-glass sheen while keeping text crisp and readable in center view
-        const glassP = Math.min(1, Math.max(0, (mProgress - 0.16) / 0.44));
-        // Only start blurring & fading out after the card passes the comfortable reading zone
-        const vanishRaw = Math.min(1, Math.max(0, (mProgress - 0.68) / 0.24));
-        const v = vanishRaw * vanishRaw * (3 - 2 * vanishRaw);
+        if (!isDesktop) {
+          // Mobile / Android 10 friendly: compositor-only opacity & transform (no per-frame blur)
+          manifestoCard.style.background = '';
+          manifestoCard.style.backdropFilter = 'none';
+          manifestoCard.style.webkitBackdropFilter = 'none';
+          manifestoCard.style.filter = 'none';
+          manifestoCard.style.opacity = '1';
+          manifestoCard.style.transform = '';
+          manifestoCard.style.pointerEvents = 'auto';
+        } else {
+          // Subtle frosted-glass sheen while keeping text crisp and readable in center view
+          const glassP = Math.min(1, Math.max(0, (mProgress - 0.16) / 0.44));
+          // Only start blurring & fading out after the card passes the comfortable reading zone
+          const vanishRaw = Math.min(1, Math.max(0, (mProgress - 0.68) / 0.24));
+          const v = vanishRaw * vanishRaw * (3 - 2 * vanishRaw);
 
-        const backdropBlur = 14 + glassP * 6 + v * 16;
-        const alphaTop = Math.max(0.18, 0.88 - glassP * 0.10 - v * 0.60);
-        const alphaBot = Math.max(0.14, 0.84 - glassP * 0.10 - v * 0.60);
-        const cardBlur = v * 16;
-        const cardOpacity = Math.max(0, 1 - v * 1.05);
-        const cardLift = v * 28;
-        const cardScale = 1 - v * 0.04;
+          const backdropBlur = 14 + glassP * 6 + v * 16;
+          const alphaTop = Math.max(0.18, 0.88 - glassP * 0.10 - v * 0.60);
+          const alphaBot = Math.max(0.14, 0.84 - glassP * 0.10 - v * 0.60);
+          const cardBlur = v * 16;
+          const cardOpacity = Math.max(0, 1 - v * 1.05);
+          const cardLift = v * 28;
+          const cardScale = 1 - v * 0.04;
 
-        manifestoCard.style.background = `linear-gradient(135deg, rgba(6, 56, 37, ${alphaTop.toFixed(3)}) 0%, rgba(4, 31, 21, ${alphaBot.toFixed(3)}) 100%)`;
-        manifestoCard.style.backdropFilter = `blur(${backdropBlur.toFixed(1)}px)`;
-        manifestoCard.style.webkitBackdropFilter = `blur(${backdropBlur.toFixed(1)}px)`;
-        manifestoCard.style.filter = cardBlur > 0.05 ? `blur(${cardBlur.toFixed(2)}px)` : 'none';
-        manifestoCard.style.opacity = `${cardOpacity.toFixed(3)}`;
-        manifestoCard.style.transform = `translate3d(0, -${cardLift.toFixed(1)}px, 0) scale(${cardScale.toFixed(4)})`;
-        manifestoCard.style.pointerEvents = cardOpacity > 0.15 ? 'auto' : 'none';
+          manifestoCard.style.background = `linear-gradient(135deg, rgba(6, 56, 37, ${alphaTop.toFixed(3)}) 0%, rgba(4, 31, 21, ${alphaBot.toFixed(3)}) 100%)`;
+          manifestoCard.style.backdropFilter = `blur(${backdropBlur.toFixed(1)}px)`;
+          manifestoCard.style.webkitBackdropFilter = `blur(${backdropBlur.toFixed(1)}px)`;
+          manifestoCard.style.filter = cardBlur > 0.05 ? `blur(${cardBlur.toFixed(2)}px)` : 'none';
+          manifestoCard.style.opacity = `${cardOpacity.toFixed(3)}`;
+          manifestoCard.style.transform = `translate3d(0, -${cardLift.toFixed(1)}px, 0) scale(${cardScale.toFixed(4)})`;
+          manifestoCard.style.pointerEvents = cardOpacity > 0.15 ? 'auto' : 'none';
+        }
       }
     }
 
