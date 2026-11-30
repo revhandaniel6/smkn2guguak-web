@@ -372,7 +372,7 @@ const PROGRAM_DATABASE = {
     certification: 'Sertifikasi BNSP Skema Asisten Sekretaris & Administrasi Perkantoran Modern'
   },
   kecantikan: {
-    title: 'Kecantikan dan Spa',
+    title: 'Kecantikan dan Spa (KDS)',
     alias: 'Tata Kecantikan Kulit, Rambut & Spa',
     category: 'Pariwisata & Kecantikan',
     badge: 'Kecantikan, Tata Rias & Spa',
@@ -531,7 +531,7 @@ function initCampusFacilitiesTour() {
       img: 'assets/lab-tkj.jpg'
     },
     labor_kecantikan: {
-      title: 'Labor Kecantikan dan Spa',
+      title: 'Labor KDS (Kecantikan dan Spa)',
       desc: 'Ruang praktik kecantikan berstandar industri dengan fasilitas cermin rias berpencahayaan, perlengkapan tata rias pengantin, penataan rambut, serta perawatan kulit wajah dan spa.',
       tag: 'Praktik Kecantikan & Spa',
       img: 'assets/lab-kecantikan.jpg'
