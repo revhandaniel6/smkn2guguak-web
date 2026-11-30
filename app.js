@@ -1532,9 +1532,25 @@ function initPortalSiswaModal() {
     });
 
     portalModal.querySelectorAll('.portal-jump-link').forEach(link => {
-      link.addEventListener('click', () => {
+      link.addEventListener('click', (e) => {
+        const targetId = link.getAttribute('href');
+        const targetEl = targetId ? document.querySelector(targetId) : null;
+        if (!targetEl) return;
+
+        e.preventDefault();
+        e.stopImmediatePropagation();
         closeModal();
-      });
+
+        setTimeout(() => {
+          if (window.lenis) {
+            window.lenis.scrollTo(targetEl, { offset: -80, duration: 1.15, force: true });
+          } else if (iszlScroller?.scrollTo) {
+            iszlScroller.scrollTo(targetEl, { offset: -80 });
+          } else {
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 60);
+      }, true);
     });
   }
 
