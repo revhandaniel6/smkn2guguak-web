@@ -1126,21 +1126,20 @@ function initISZLScrollEffects() {
       }
     }
 
-    // 5B. Blur "14+ Tahun" Stat Badge Progressively When Scrolling Down Past It
+    // 5B. Blur "14+ Tahun" Stat Badge While Entering From Below & Sharpen When Aligned on Screen
     if (aboutPhotoCol && aboutYearsBadge) {
       const colRect = aboutPhotoCol.getBoundingClientRect();
       const badgeAnchorY = colRect.top + Math.min(colRect.height, 440);
-      const blurStartY = window.innerHeight * 0.50;
-      const blurSpan = Math.max(200, window.innerHeight * 0.36);
-      const blurRaw = Math.min(1, Math.max(0, (blurStartY - badgeAnchorY) / blurSpan));
+      const sharpBottomY = window.innerHeight * 0.66;
+      const enterSpan = Math.max(160, window.innerHeight * 0.30);
+      const blurRaw = Math.min(1, Math.max(0, (badgeAnchorY - sharpBottomY) / enterSpan));
       const blurEase = blurRaw * blurRaw * (3 - 2 * blurRaw);
       const blurPx = blurEase * 14;
-      const badgeOpacity = Math.max(0, 1 - blurEase * 0.85);
-      const badgeLift = blurEase * 16;
+      const badgeOpacity = Math.max(0.30, 1 - blurEase * 0.65);
 
       aboutYearsBadge.style.filter = blurPx > 0.05 ? `blur(${blurPx.toFixed(2)}px)` : 'none';
       aboutYearsBadge.style.opacity = `${badgeOpacity.toFixed(3)}`;
-      aboutYearsBadge.style.transform = `translate3d(0, -${badgeLift.toFixed(1)}px, 0)`;
+      aboutYearsBadge.style.transform = `translate3d(0, ${(blurEase * 14).toFixed(1)}px, 0)`;
     }
 
     // 6. Continuous Orbital Rotation for Two Stat Circles ("1.250+" & "45+") While Visible on Scroll
