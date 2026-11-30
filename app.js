@@ -31,8 +31,8 @@ function initWestbourneIntro() {
     // Remove from render tree after slide-up so infinite HUD rings stop using GPU on Android 10 & below
     setTimeout(() => {
       introOverlay.style.display = 'none';
-    }, 1050);
-  }, 2800);
+    }, 600);
+  }, 1350);
 }
 
 /* ============================================================================
@@ -1365,9 +1365,9 @@ function initISZLScrollEffects() {
   // Auto reveal hero masked texts on page entry
   setTimeout(() => {
     document.querySelectorAll('#hero-content .iszl-mask-text').forEach((el, idx) => {
-      setTimeout(() => el.classList.add('revealed'), idx * 130);
+      setTimeout(() => el.classList.add('revealed'), idx * 90);
     });
-  }, 2600);
+  }, 1250);
 }
 
 /* ============================================================================

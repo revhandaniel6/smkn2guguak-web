@@ -77,7 +77,7 @@ body {
   color: #ffffff;
   overflow: hidden;
   pointer-events: auto;
-  transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
+  transition: transform 0.55s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.45s ease;
 }
 
 #westbourne-intro-overlay.hide-intro {
@@ -163,7 +163,7 @@ body {
   border: 2px solid rgba(216, 173, 15, 0.95);
   opacity: 0;
   pointer-events: none;
-  animation: lockShockwave 0.85s ease-out 1.45s forwards;
+  animation: lockShockwave 0.5s ease-out 0.72s forwards;
 }
 
 @keyframes lockShockwave {
@@ -200,7 +200,7 @@ body {
 /* Piece 1: Top-Left Octagon Star Wing */
 .piece-top-left {
   clip-path: polygon(0% 0%, 50% 0%, 50% 50%, 0% 50%);
-  animation: assembleTopLeft 0.75s cubic-bezier(0.19, 1, 0.22, 1) 0.15s forwards;
+  animation: assembleTopLeft 0.42s cubic-bezier(0.19, 1, 0.22, 1) 0.05s forwards;
   opacity: 0;
 }
 @keyframes assembleTopLeft {
@@ -221,7 +221,7 @@ body {
 /* Piece 2: Top-Right Octagon Star Wing */
 .piece-top-right {
   clip-path: polygon(50% 0%, 100% 0%, 100% 50%, 50% 50%);
-  animation: assembleTopRight 0.75s cubic-bezier(0.19, 1, 0.22, 1) 0.25s forwards;
+  animation: assembleTopRight 0.42s cubic-bezier(0.19, 1, 0.22, 1) 0.10s forwards;
   opacity: 0;
 }
 @keyframes assembleTopRight {
@@ -242,7 +242,7 @@ body {
 /* Piece 3: Bottom-Left Octagon Star Wing */
 .piece-bottom-left {
   clip-path: polygon(0% 50%, 50% 50%, 50% 100%, 0% 100%);
-  animation: assembleBottomLeft 0.75s cubic-bezier(0.19, 1, 0.22, 1) 0.35s forwards;
+  animation: assembleBottomLeft 0.42s cubic-bezier(0.19, 1, 0.22, 1) 0.15s forwards;
   opacity: 0;
 }
 @keyframes assembleBottomLeft {
@@ -263,7 +263,7 @@ body {
 /* Piece 4: Bottom-Right Octagon Star Wing */
 .piece-bottom-right {
   clip-path: polygon(50% 50%, 100% 50%, 100% 100%, 50% 100%);
-  animation: assembleBottomRight 0.75s cubic-bezier(0.19, 1, 0.22, 1) 0.45s forwards;
+  animation: assembleBottomRight 0.42s cubic-bezier(0.19, 1, 0.22, 1) 0.20s forwards;
   opacity: 0;
 }
 @keyframes assembleBottomRight {
@@ -284,7 +284,7 @@ body {
 /* Piece 5: Upper Ribbon Banner ("SMKN 2 GUGUAK") */
 .piece-ribbon-top {
   clip-path: polygon(15% 15%, 85% 15%, 85% 38%, 15% 38%);
-  animation: assembleRibbonTop 0.7s cubic-bezier(0.19, 1, 0.22, 1) 0.60s forwards;
+  animation: assembleRibbonTop 0.38s cubic-bezier(0.19, 1, 0.22, 1) 0.28s forwards;
   opacity: 0;
 }
 @keyframes assembleRibbonTop {
@@ -301,7 +301,7 @@ body {
 /* Piece 6: Lower Ribbon Banner ("KAB. LIMA PULUH KOTA") */
 .piece-ribbon-bottom {
   clip-path: polygon(15% 62%, 85% 62%, 85% 85%, 15% 85%);
-  animation: assembleRibbonBottom 0.7s cubic-bezier(0.19, 1, 0.22, 1) 0.72s forwards;
+  animation: assembleRibbonBottom 0.38s cubic-bezier(0.19, 1, 0.22, 1) 0.34s forwards;
   opacity: 0;
 }
 @keyframes assembleRibbonBottom {
@@ -318,7 +318,7 @@ body {
 /* Piece 7: Center White Dial & Tech Antenna Core */
 .piece-core {
   clip-path: circle(28% at 50% 50%);
-  animation: assembleCore 0.75s cubic-bezier(0.19, 1, 0.22, 1) 0.88s forwards;
+  animation: assembleCore 0.42s cubic-bezier(0.19, 1, 0.22, 1) 0.42s forwards;
   opacity: 0;
 }
 @keyframes assembleCore {
@@ -344,7 +344,7 @@ body {
   height: 100%;
   opacity: 0;
   will-change: transform, opacity;
-  animation: finalLogoReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) 1.45s forwards;
+  animation: finalLogoReveal 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.72s forwards;
 }
 
 @keyframes finalLogoReveal {
@@ -383,7 +383,7 @@ body {
   transform: translateX(-160%) skewX(-25deg);
   opacity: 0;
   pointer-events: none;
-  animation: shimmerSweep 0.95s ease-out 1.55s forwards;
+  animation: shimmerSweep 0.55s ease-out 0.78s forwards;
 }
 
 @keyframes shimmerSweep {
