@@ -517,7 +517,7 @@ function initCampusFacilitiesTour() {
       title: 'Labor RPL (Rekayasa Perangkat Lunak)',
       desc: 'Dilengkapi unit komputer berkinerja tinggi, koneksi internet serat optik berkecepatan tinggi, dan perangkat lunak pemrograman untuk pengembangan aplikasi web, mobile, serta gim.',
       tag: 'Praktik Rekayasa Perangkat Lunak',
-      img: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80'
+      img: 'assets/lab-pplg.jpg'
     },
     labor_tkj: {
       title: 'Labor TKJ (Teknik Komputer & Jaringan)',
