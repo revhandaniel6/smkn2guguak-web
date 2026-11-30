@@ -1478,8 +1478,30 @@ function initInquireModal() {
     if (inquireForm) {
       inquireForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        alert('Terima kasih! Pesan pertanyaan Anda telah terkirim. Panitia PPDB akan segera menghubungi nomor WhatsApp Anda.');
+        const textInputs = inquireForm.querySelectorAll('input[type="text"]');
+        const nama = textInputs[0]?.value.trim() || '-';
+        const waPengirim = inquireForm.querySelector('input[type="tel"]')?.value.trim() || '-';
+        const asalSekolah = textInputs[1]?.value.trim() || '-';
+        const jurusan = inquireForm.querySelector('select')?.value || '-';
+        const catatan = inquireForm.querySelector('textarea')?.value.trim() || '-';
+
+        const pesan = [
+          'Halo Panitia PPDB SMKN 2 Guguak,',
+          '',
+          '*Data Pertanyaan / Konsultasi:*',
+          `• Nama Siswa/Orang Tua: ${nama}`,
+          `• No. WhatsApp: ${waPengirim}`,
+          `• Asal Sekolah: ${asalSekolah}`,
+          `• Minat Jurusan: ${jurusan}`,
+          `• Pertanyaan/Catatan: ${catatan}`
+        ].join('\n');
+
+        const waUrl = `https://wa.me/6283106763095?text=${encodeURIComponent(pesan)}`;
         closeModal();
+        const opened = window.open(waUrl, '_blank', 'noopener');
+        if (!opened) {
+          window.location.href = waUrl;
+        }
       });
     }
   }
