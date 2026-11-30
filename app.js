@@ -768,6 +768,8 @@ function initISZLScrollEffects() {
   const manifestoSection = document.getElementById('manifesto-strip-section');
   const manifestoStrip = document.getElementById('manifesto-bg-strip');
   const manifestoCard = document.getElementById('manifesto-card');
+  const aboutPhotoCol = document.getElementById('about-photo-col');
+  const aboutYearsBadge = document.getElementById('about-years-badge');
   const photoRail = document.getElementById('iszl-photo-rail');
   const railPrevBtn = document.getElementById('manifesto-rail-prev');
   const railNextBtn = document.getElementById('manifesto-rail-next');
@@ -1122,6 +1124,23 @@ function initISZLScrollEffects() {
           manifestoCard.style.pointerEvents = cardOpacity > 0.15 ? 'auto' : 'none';
         }
       }
+    }
+
+    // 5B. Blur "14+ Tahun" Stat Badge Progressively When Scrolling Down Past It
+    if (aboutPhotoCol && aboutYearsBadge) {
+      const colRect = aboutPhotoCol.getBoundingClientRect();
+      const badgeAnchorY = colRect.top + Math.min(colRect.height, 440);
+      const blurStartY = window.innerHeight * 0.50;
+      const blurSpan = Math.max(200, window.innerHeight * 0.36);
+      const blurRaw = Math.min(1, Math.max(0, (blurStartY - badgeAnchorY) / blurSpan));
+      const blurEase = blurRaw * blurRaw * (3 - 2 * blurRaw);
+      const blurPx = blurEase * 14;
+      const badgeOpacity = Math.max(0, 1 - blurEase * 0.85);
+      const badgeLift = blurEase * 16;
+
+      aboutYearsBadge.style.filter = blurPx > 0.05 ? `blur(${blurPx.toFixed(2)}px)` : 'none';
+      aboutYearsBadge.style.opacity = `${badgeOpacity.toFixed(3)}`;
+      aboutYearsBadge.style.transform = `translate3d(0, -${badgeLift.toFixed(1)}px, 0)`;
     }
 
     // 6. Continuous Orbital Rotation for Two Stat Circles ("1.250+" & "45+") While Visible on Scroll
