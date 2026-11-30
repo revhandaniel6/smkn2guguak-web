@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initISZLScrollEffects();
   initPPDBModal();
   initInquireModal();
+  initPortalSiswaModal();
   initFAQAccordion();
   initModalScrollProtection();
 });
@@ -1485,6 +1486,60 @@ function initInquireModal() {
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && inquireModal?.classList.contains('active')) {
+      closeModal();
+    }
+  });
+}
+
+/* ============================================================================
+   7.C PORTAL SISWA MODAL
+   ============================================================================ */
+function initPortalSiswaModal() {
+  const openBtns = document.querySelectorAll('.btn-open-portal-siswa-modal');
+  const portalModal = document.getElementById('portal-siswa-modal');
+  const closeBtn = document.getElementById('btn-close-portal-siswa-modal');
+
+  const openModal = () => {
+    if (!portalModal) return;
+    portalModal.classList.add('active');
+    document.body.classList.add('overflow-hidden');
+    if (window.lenis) window.lenis.stop();
+    else if (iszlScroller?.stop) iszlScroller.stop();
+  };
+
+  const closeModal = () => {
+    if (!portalModal) return;
+    portalModal.classList.remove('active');
+    document.body.classList.remove('overflow-hidden');
+    if (window.lenis) window.lenis.start();
+    else if (iszlScroller?.start) iszlScroller.start();
+  };
+
+  openBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal();
+    });
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closeModal);
+  }
+
+  if (portalModal) {
+    portalModal.addEventListener('click', (e) => {
+      if (e.target === portalModal) closeModal();
+    });
+
+    portalModal.querySelectorAll('.portal-jump-link').forEach(link => {
+      link.addEventListener('click', () => {
+        closeModal();
+      });
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && portalModal?.classList.contains('active')) {
       closeModal();
     }
   });

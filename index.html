@@ -171,7 +171,7 @@
         
         <!-- Tier 1: Quick Utility Bar -->
         <div class="flex items-center gap-5 text-xs font-medium text-slate-700">
-          <a href="#faq-section" class="hover:text-emerald-700 transition-colors">Portal Siswa</a>
+          <button class="btn-open-portal-siswa-modal hover:text-emerald-700 font-semibold transition-colors cursor-pointer">Portal Siswa</button>
           <a href="#berita-section" class="hover:text-emerald-700 transition-colors">Kalender</a>
           <a href="#berita-section" class="hover:text-emerald-700 transition-colors">Berita dan Acara</a>
           <a href="#bkk-section" class="hover:text-emerald-700 transition-colors">Alumni & BKK</a>
@@ -291,6 +291,7 @@
           <a href="#bkk-section" onclick="window.closeSchoolMenu && window.closeSchoolMenu()" class="py-2.5 px-3 rounded-lg hover:bg-white/10 hover:text-emerald-400 transition-colors">BKK &amp; Mitra Industri</a>
           <a href="#berita-section" onclick="window.closeSchoolMenu && window.closeSchoolMenu()" class="py-2.5 px-3 rounded-lg hover:bg-white/10 hover:text-emerald-400 transition-colors">Berita &amp; Agenda</a>
           <a href="#kontak-section" onclick="window.closeSchoolMenu && window.closeSchoolMenu()" class="py-2.5 px-3 rounded-lg hover:bg-white/10 hover:text-emerald-400 transition-colors">Kontak &amp; Lokasi</a>
+          <button onclick="window.closeSchoolMenu && window.closeSchoolMenu()" class="btn-open-portal-siswa-modal py-2.5 px-3 rounded-lg hover:bg-white/10 hover:text-emerald-400 transition-colors text-left uppercase font-bold cursor-pointer">Portal Siswa</button>
         </div>
       </div>
 
@@ -1704,6 +1705,102 @@
     </div>
   </div>
 
+  <!-- ========================================================================
+       16. MODAL: PORTAL SISWA & INFORMASI AKADEMIK
+       ======================================================================== -->
+  <div id="portal-siswa-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4" data-lenis-prevent>
+    <div class="modal-container bg-white w-full max-w-2xl max-h-[85vh] rounded-xl overflow-y-auto shadow-2xl p-6 md:p-8 relative" data-lenis-prevent>
+      <button id="btn-close-portal-siswa-modal" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition-colors z-20 cursor-pointer" aria-label="Tutup Portal Siswa">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="border-b border-slate-100 pb-4 mb-5 pr-10">
+        <span class="text-[#D8AD0F] font-crest text-xs font-bold uppercase tracking-wider">Layanan Akademik Digital</span>
+        <h3 class="text-2xl font-bold font-serif text-[#004d22] mt-1">Portal Siswa SMKN 2 Guguak</h3>
+        <p class="text-sm text-slate-600 mt-1">Akses cepat layanan belajar, jadwal agenda sekolah, PKL/BKK, serta informasi penting bagi siswa &amp; orang tua.</p>
+      </div>
+
+      <!-- 4 Quick Access Tiles -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
+        <a href="https://smkn2guguak.sch.id" target="_blank" rel="noopener" class="p-4 rounded-xl border border-slate-200 hover:border-[#00923F] hover:bg-emerald-50/40 transition-all group flex items-start gap-3">
+          <div class="w-10 h-10 rounded-lg bg-[#00923F]/10 text-[#00923F] flex items-center justify-center shrink-0">
+            <i data-lucide="monitor" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm text-[#004d22] group-hover:text-[#00923F]">Website &amp; SISTER Sekolah</h4>
+            <p class="text-xs text-slate-600 mt-0.5">Portal resmi informasi akademik, presensi, &amp; administrasi siswa.</p>
+          </div>
+        </a>
+
+        <a href="#bkk-section" class="portal-jump-link p-4 rounded-xl border border-slate-200 hover:border-[#00923F] hover:bg-emerald-50/40 transition-all group flex items-start gap-3">
+          <div class="w-10 h-10 rounded-lg bg-[#D8AD0F]/15 text-[#b88f05] flex items-center justify-center shrink-0">
+            <i data-lucide="calendar" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm text-[#004d22] group-hover:text-[#00923F]">Kalender &amp; Agenda</h4>
+            <p class="text-xs text-slate-600 mt-0.5">Jadwal ujian, penilaian akhir, penerimaan rapor, dan kegiatan sekolah.</p>
+          </div>
+        </a>
+
+        <a href="#academics-section" class="portal-jump-link p-4 rounded-xl border border-slate-200 hover:border-[#00923F] hover:bg-emerald-50/40 transition-all group flex items-start gap-3">
+          <div class="w-10 h-10 rounded-lg bg-[#00923F]/10 text-[#00923F] flex items-center justify-center shrink-0">
+            <i data-lucide="book-open" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm text-[#004d22] group-hover:text-[#00923F]">6 Program Keahlian</h4>
+            <p class="text-xs text-slate-600 mt-0.5">Kompetensi inti, fasilitas laboratorium, dan sertifikasi LSP-P1/BNSP.</p>
+          </div>
+        </a>
+
+        <a href="#bkk-section" class="portal-jump-link p-4 rounded-xl border border-slate-200 hover:border-[#00923F] hover:bg-emerald-50/40 transition-all group flex items-start gap-3">
+          <div class="w-10 h-10 rounded-lg bg-[#D8AD0F]/15 text-[#b88f05] flex items-center justify-center shrink-0">
+            <i data-lucide="briefcase" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm text-[#004d22] group-hover:text-[#00923F]">Info PKL &amp; Bursa Kerja</h4>
+            <p class="text-xs text-slate-600 mt-0.5">Penempatan Praktik Kerja Lapangan (PKL) &amp; lowongan kerja alumni.</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Student & Parent FAQ Accordion -->
+      <div class="border-t border-slate-100 pt-5">
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#b88f05] mb-3">Pertanyaan Umum Siswa &amp; Orang Tua</h4>
+        <div class="space-y-2.5 text-sm">
+          <div class="border border-slate-200 rounded-lg overflow-hidden">
+            <button type="button" class="faq-header w-full px-4 py-3 text-left font-bold text-[#004d22] bg-slate-50 hover:bg-slate-100 flex items-center justify-between gap-2 cursor-pointer">
+              <span>Bagaimana cara melihat informasi presensi &amp; nilai rapor?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-4 h-4 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-content hidden px-4 py-3 text-slate-600 bg-white border-t border-slate-100 leading-relaxed">
+              Siswa dan orang tua dapat mengakses layanan SISTER melalui portal resmi <strong>smkn2guguak.sch.id</strong> atau menghubungi wali kelas masing-masing untuk rekap presensi dan rapor berkala.
+            </div>
+          </div>
+
+          <div class="border border-slate-200 rounded-lg overflow-hidden">
+            <button type="button" class="faq-header w-full px-4 py-3 text-left font-bold text-[#004d22] bg-slate-50 hover:bg-slate-100 flex items-center justify-between gap-2 cursor-pointer">
+              <span>Kapan siswa mengikuti Praktik Kerja Lapangan (PKL)?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-4 h-4 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-content hidden px-4 py-3 text-slate-600 bg-white border-t border-slate-100 leading-relaxed">
+              Program PKL dilaksanakan pada jenjang kelas XI/XII di instansi pemerintah dan 45+ mitra dunia usaha/industri (DUDI) di Sumatera Barat dan Riau di bawah bimbingan BKK SMKN 2 Guguak.
+            </div>
+          </div>
+
+          <div class="border border-slate-200 rounded-lg overflow-hidden">
+            <button type="button" class="faq-header w-full px-4 py-3 text-left font-bold text-[#004d22] bg-slate-50 hover:bg-slate-100 flex items-center justify-between gap-2 cursor-pointer">
+              <span>Bagaimana jika ingin konsultasi jurusan atau kendala belajar?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-4 h-4 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-content hidden px-4 py-3 text-slate-600 bg-white border-t border-slate-100 leading-relaxed">
+              Tim Bimbingan Konseling (BK) dan Ketua Program Keahlian siap mendampingi siswa serta orang tua setiap hari kerja (Senin–Jumat, 08.00–15.00 WIB) di sekolah.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Lenis Smooth Scroll (ISZL Swiss Fluid Momentum Scrolling - Local Offline Library) -->
   <script src="lenis.min.js"></script>
   <!-- Lucide Icon Activation -->
@@ -1711,6 +1808,6 @@
     lucide.createIcons();
   </script>
   <!-- Application JS -->
-  <script src="app.js?v=17"></script>
+  <script src="app.js?v=18"></script>
 </body>
 </html>
