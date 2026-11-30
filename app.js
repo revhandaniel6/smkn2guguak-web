@@ -967,11 +967,27 @@ function initISZLScrollEffects() {
       }
     }
 
-    // 4. ISZL Hero Shrink-to-Frame & Frosted Glass Editorial Card Choreography
+    // 4. ISZL Hero Shrink-to-Frame & Frosted Glass Editorial Card Choreography (Desktop only; mobile uses stacked full-frame showcase)
+    const isDesktop = window.innerWidth >= 768;
+    if (!isDesktop) {
+      if (heroMediaFrame) heroMediaFrame.style.clipPath = '';
+      if (heroOverlay) heroOverlay.style.opacity = '';
+      if (heroBg) heroBg.style.transform = '';
+      if (heroContent) {
+        heroContent.style.transform = '';
+        heroContent.style.opacity = '';
+        heroContent.style.pointerEvents = '';
+      }
+      if (heroGlassCard) {
+        heroGlassCard.style.transform = '';
+        heroGlassCard.style.opacity = '';
+        heroGlassCard.style.filter = '';
+        heroGlassCard.style.pointerEvents = '';
+      }
+    } else {
     const trackRange = heroTrack ? Math.max(1, heroTrack.offsetHeight - window.innerHeight) : 1200;
     const extendedHeroProgress = Math.max(0, scrollY / trackRange);
     const heroProgress = Math.min(1, extendedHeroProgress);
-    const isDesktop = window.innerWidth >= 768;
 
     if (scrollY <= trackRange + window.innerHeight * 0.9) {
       // Scroll Cue fades out early
@@ -1058,6 +1074,7 @@ function initISZLScrollEffects() {
       heroGlassCard.style.opacity = '0';
       heroGlassCard.style.filter = 'blur(16px)';
       heroGlassCard.style.pointerEvents = 'none';
+    }
     }
 
     // 5. Manifesto Horizontal Photo Rail Scrubbing + Manual Drag & Frosted Glass Blur/Vanish
