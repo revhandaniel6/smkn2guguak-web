@@ -529,7 +529,7 @@ function initCampusFacilitiesTour() {
       title: 'Labor Kecantikan dan Spa',
       desc: 'Ruang praktik kecantikan berstandar industri dengan fasilitas cermin rias berpencahayaan, perlengkapan tata rias pengantin, penataan rambut, serta perawatan kulit wajah dan spa.',
       tag: 'Praktik Kecantikan & Spa',
-      img: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80'
+      img: 'assets/lab-kecantikan.jpg'
     },
     labor_dkv: {
       title: 'Labor DKV (Desain Komunikasi Visual)',
