@@ -523,7 +523,7 @@ function initCampusFacilitiesTour() {
       title: 'Labor TKJ (Teknik Komputer & Jaringan)',
       desc: 'Sarana praktik instalasi jaringan kabel dan nirkabel, konfigurasi router MikroTik dan Cisco, administrasi server, serta peralatan penyambungan serat optik.',
       tag: 'Praktik Jaringan & Server',
-      img: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1200&q=80'
+      img: 'assets/lab-tkj.jpg'
     },
     labor_kecantikan: {
       title: 'Labor Kecantikan dan Spa',
