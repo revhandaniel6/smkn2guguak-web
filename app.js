@@ -1609,6 +1609,17 @@ const NEWS_DATABASE = {
       'Dalam kompetisi tersebut, peserta ditantang membangun aplikasi web responsif secara penuh mulai dari perancangan antarmuka modern, logika back-end, hingga integrasi basis data dalam batas waktu yang ketat.',
       'Dengan kemenangan ini, kontingen SMKN 2 Guguak resmi melaju mewakili Kabupaten Lima Puluh Kota ke tingkat Provinsi Sumatera Barat dengan pendampingan intensif dari guru produktif RPL dan praktisi industri mitra.'
     ]
+  },
+  uks: {
+    category: 'Penghargaan Provinsi',
+    date: '02 Mei 2025',
+    title: 'SMKN 2 Guguak Terima Penghargaan Sekolah UKS Strata Optimal dari Gubernur Sumbar',
+    image: 'assets/gedung-smkn2guguak.jpg',
+    paragraphs: [
+      'SMK Negeri 2 Guguak kembali mengharumkan nama Kabupaten Lima Puluh Kota dengan meraih penghargaan predikat Sekolah UKS Strata Optimal tingkat Provinsi Sumatera Barat.',
+      'Penghargaan tersebut diserahkan langsung oleh Gubernur Sumatera Barat pada momentum peringatan Hari Pendidikan Nasional sebagai bentuk apresiasi atas pembinaan kesehatan lingkungan, kebersihan ruang praktik, dan budaya sekolah sehat.',
+      'Lingkungan sekolah yang asri di Nagari VII Koto Talago terus dijaga bersama seluruh warga sekolah demi menciptakan suasana belajar yang sehat, aman, dan produktif.'
+    ]
   }
 };
 
@@ -1616,6 +1627,14 @@ function initNewsModal() {
   const newsModal = document.getElementById('news-detail-modal');
   const newsContent = document.getElementById('modal-news-content');
   const closeBtn = document.getElementById('btn-close-news-modal');
+  const allNewsBtn = document.getElementById('btn-lihat-semua-berita');
+
+  const openModalContainer = () => {
+    newsModal.classList.add('active');
+    document.body.classList.add('overflow-hidden');
+    if (window.lenis) window.lenis.stop();
+    else if (iszlScroller?.stop) iszlScroller.stop();
+  };
 
   const openNews = (key) => {
     const item = NEWS_DATABASE[key];
@@ -1635,8 +1654,8 @@ function initNewsModal() {
         <div class="space-y-3.5 text-sm sm:text-[15px] text-slate-700 leading-relaxed">
           ${item.paragraphs.map(p => `<p>${p}</p>`).join('')}
         </div>
-        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-          <span>Humas &amp; Dokumentasi SMKN 2 Guguak</span>
+        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
+          <button type="button" id="btn-back-all-news" class="text-[#00923F] font-bold hover:underline cursor-pointer">← Lihat Semua Berita</button>
           <button type="button" onclick="document.getElementById('btn-close-news-modal').click()" class="px-4 py-2 rounded-lg bg-[#00923F] hover:bg-[#007a34] text-white font-bold uppercase tracking-wider cursor-pointer">
             Tutup Berita
           </button>
@@ -1644,11 +1663,53 @@ function initNewsModal() {
       </div>
     `;
 
-    newsModal.classList.add('active');
-    document.body.classList.add('overflow-hidden');
-    if (window.lenis) window.lenis.stop();
-    else if (iszlScroller?.stop) iszlScroller.stop();
+    const backBtn = document.getElementById('btn-back-all-news');
+    if (backBtn) backBtn.addEventListener('click', openAllNews);
+
+    openModalContainer();
   };
+
+  const openAllNews = () => {
+    if (!newsModal || !newsContent) return;
+    const entries = Object.entries(NEWS_DATABASE);
+    newsContent.innerHTML = `
+      <div class="p-6 md:p-8">
+        <div class="border-b border-slate-100 pb-4 mb-5 pr-10">
+          <span class="text-[#D8AD0F] font-crest text-xs font-bold uppercase tracking-wider">Arsip Kabar Sekolah</span>
+          <h3 class="text-2xl font-bold font-serif text-[#004d22] mt-1">Semua Berita &amp; Informasi SMKN 2 Guguak</h3>
+        </div>
+        <div class="space-y-4">
+          ${entries.map(([key, item]) => `
+            <button type="button" data-news-pick="${key}" class="w-full text-left p-4 rounded-xl border border-slate-200 hover:border-[#00923F] hover:bg-emerald-50/40 transition-all flex flex-col sm:flex-row gap-4 cursor-pointer">
+              <img src="${item.image}" alt="${item.title}" class="w-full sm:w-32 h-24 object-cover rounded-lg shrink-0">
+              <div>
+                <div class="flex items-center gap-2 text-[11px] text-slate-500 mb-1">
+                  <span class="text-[#00923F] font-bold uppercase">${item.category}</span>
+                  <span>•</span>
+                  <span>${item.date}</span>
+                </div>
+                <h4 class="font-bold text-sm sm:text-base text-[#004d22] leading-snug">${item.title}</h4>
+                <p class="text-xs text-slate-600 mt-1 line-clamp-2">${item.paragraphs[0]}</p>
+              </div>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    `;
+
+    newsContent.querySelectorAll('[data-news-pick]').forEach(btn => {
+      btn.addEventListener('click', () => openNews(btn.getAttribute('data-news-pick')));
+    });
+
+    openModalContainer();
+  };
+
+  if (allNewsBtn) {
+    allNewsBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openAllNews();
+    });
+  }
 
   const closeNews = () => {
     if (!newsModal) return;
