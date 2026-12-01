@@ -1342,7 +1342,7 @@
 
             <div class="space-y-5 iszl-stagger-group">
               <!-- Featured Story 1 -->
-              <article class="stratford-news-card iszl-stagger-item iszl-card p-5 flex flex-col sm:flex-row gap-5">
+              <article class="stratford-news-card iszl-stagger-item iszl-card p-5 flex flex-col sm:flex-row gap-5 cursor-pointer" data-news="pkl">
                 <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=400&q=80" alt="Siswa PKL SMKN 2 Guguak" class="w-full sm:w-48 h-36 object-cover rounded shrink-0">
                 <div class="flex flex-col justify-between">
                   <div>
@@ -1354,16 +1354,16 @@
                     <h4 class="font-bold text-stratford-navy-950 text-base leading-snug hover:text-stratford-gold-500 transition-colors">
                       Pelepasan 180 Siswa Praktik Kerja Lapangan (PKL) ke Instansi Pemerintah &amp; Industri Mitra
                     </h4>
-                    <p class="text-slate-500 text-xs mt-2 line-clamp-2">
+                    <p class="text-slate-600 text-sm mt-2 line-clamp-2">
                       SMKN 2 Guguak menerjunkan siswa ke Pengadilan Tata Usaha Negara, perbankan, dan perusahaan teknologi di Sumatera Barat dan Riau.
                     </p>
                   </div>
-                  <span class="text-xs font-bold text-stratford-navy-800 mt-2 hover:underline">Baca Selengkapnya →</span>
+                  <button type="button" class="btn-open-news text-sm font-bold text-[#00923F] hover:text-[#004d22] mt-2 inline-flex items-center gap-1 hover:underline cursor-pointer w-fit" data-news="pkl">Baca Selengkapnya →</button>
                 </div>
               </article>
 
               <!-- Featured Story 2 -->
-              <article class="stratford-news-card iszl-stagger-item iszl-card p-5 flex flex-col sm:flex-row gap-5">
+              <article class="stratford-news-card iszl-stagger-item iszl-card p-5 flex flex-col sm:flex-row gap-5 cursor-pointer" data-news="lks">
                 <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=400&q=80" alt="Prestasi LKS SMKN 2 Guguak" class="w-full sm:w-48 h-36 object-cover rounded shrink-0">
                 <div class="flex flex-col justify-between">
                   <div>
@@ -1375,11 +1375,11 @@
                     <h4 class="font-bold text-stratford-navy-950 text-base leading-snug hover:text-stratford-gold-500 transition-colors">
                       Kontingen SMKN 2 Guguak Raih Juara 1 LKS Bidang Web Technologies Tingkat Kabupaten
                     </h4>
-                    <p class="text-slate-500 text-xs mt-2 line-clamp-2">
+                    <p class="text-slate-600 text-sm mt-2 line-clamp-2">
                       Prestasi membanggakan kembali diraih jurusan PPLG yang berhasil mengamankan tiket menuju LKS Provinsi Sumatera Barat.
                     </p>
                   </div>
-                  <span class="text-xs font-bold text-stratford-navy-800 mt-2 hover:underline">Baca Selengkapnya →</span>
+                  <button type="button" class="btn-open-news text-sm font-bold text-[#00923F] hover:text-[#004d22] mt-2 inline-flex items-center gap-1 hover:underline cursor-pointer w-fit" data-news="lks">Baca Selengkapnya →</button>
                 </div>
               </article>
             </div>
@@ -1811,6 +1811,20 @@
     </div>
   </div>
 
+  <!-- ========================================================================
+       17. MODAL: DETAIL BERITA SEKOLAH
+       ======================================================================== -->
+  <div id="news-detail-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4" data-lenis-prevent>
+    <div class="modal-container bg-white w-full max-w-2xl max-h-[85vh] rounded-xl overflow-y-auto shadow-2xl relative" data-lenis-prevent>
+      <button id="btn-close-news-modal" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 hover:bg-slate-100 text-slate-700 flex items-center justify-center transition-colors z-20 shadow cursor-pointer" aria-label="Tutup Berita">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div id="modal-news-content">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </div>
+  </div>
+
   <!-- Lenis Smooth Scroll (ISZL Swiss Fluid Momentum Scrolling - Local Offline Library) -->
   <script src="lenis.min.js"></script>
   <!-- Lucide Icon Activation -->
@@ -1818,6 +1832,6 @@
     lucide.createIcons();
   </script>
   <!-- Application JS -->
-  <script src="app.js?v=20"></script>
+  <script src="app.js?v=21"></script>
 </body>
 </html>

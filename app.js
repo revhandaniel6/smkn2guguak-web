@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initPPDBModal();
   initInquireModal();
   initPortalSiswaModal();
+  initNewsModal();
   initFAQAccordion();
   initModalScrollProtection();
 });
@@ -1580,6 +1581,99 @@ function initPortalSiswaModal() {
     if (e.key === 'Escape' && portalModal?.classList.contains('active')) {
       closeModal();
     }
+  });
+}
+
+/* ============================================================================
+   7.D NEWS DETAIL MODAL ("BACA SELENGKAPNYA")
+   ============================================================================ */
+const NEWS_DATABASE = {
+  pkl: {
+    category: 'Kemitraan DUDI',
+    date: '20 November 2026',
+    title: 'Pelepasan 180 Siswa Praktik Kerja Lapangan (PKL) ke Instansi Pemerintah & Industri Mitra',
+    image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=80',
+    paragraphs: [
+      'SMK Negeri 2 Guguak resmi melepas 180 peserta didik kelas XI dan XII dari enam konsentrasi keahlian (PPLG, TJKT, DKV, AKL, MPLB, dan KDS) untuk mengikuti program Praktik Kerja Lapangan (PKL) di berbagai instansi pemerintah dan perusahaan mitra di Sumatera Barat dan Riau.',
+      'Penempatan PKL tahun ini mencakup Pengadilan Tata Usaha Negara (PTUN), lembaga perbankan daerah, kantor pemerintahan Kabupaten Lima Puluh Kota, perusahaan teknologi informasi, studio kreatif, serta usaha kecantikan dan spa profesional.',
+      'Kepala SMKN 2 Guguak menekankan bahwa program PKL bukan sekadar memenuhi kurikulum, melainkan jembatan nyata bagi siswa untuk merasakan ritme kerja profesional, membangun kedisiplinan, dan membuka peluang rekrutmen langsung setelah lulus melalui Bursa Kerja Khusus (BKK).'
+    ]
+  },
+  lks: {
+    category: 'Prestasi Siswa',
+    date: '14 November 2026',
+    title: 'Kontingen SMKN 2 Guguak Raih Juara 1 LKS Bidang Web Technologies Tingkat Kabupaten',
+    image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80',
+    paragraphs: [
+      'Prestasi membanggakan kembali ditorehkan oleh siswa jurusan Pengembangan Perangkat Lunak dan Gim (PPLG) SMKN 2 Guguak yang berhasil meraih Juara 1 pada ajang Lomba Kompetensi Siswa (LKS) bidang Web Technologies tingkat Kabupaten Lima Puluh Kota.',
+      'Dalam kompetisi tersebut, peserta ditantang membangun aplikasi web responsif secara penuh mulai dari perancangan antarmuka modern, logika back-end, hingga integrasi basis data dalam batas waktu yang ketat.',
+      'Dengan kemenangan ini, kontingen SMKN 2 Guguak resmi melaju mewakili Kabupaten Lima Puluh Kota ke tingkat Provinsi Sumatera Barat dengan pendampingan intensif dari guru produktif RPL dan praktisi industri mitra.'
+    ]
+  }
+};
+
+function initNewsModal() {
+  const newsModal = document.getElementById('news-detail-modal');
+  const newsContent = document.getElementById('modal-news-content');
+  const closeBtn = document.getElementById('btn-close-news-modal');
+
+  const openNews = (key) => {
+    const item = NEWS_DATABASE[key];
+    if (!item || !newsModal || !newsContent) return;
+
+    newsContent.innerHTML = `
+      <div class="w-full h-56 sm:h-64 overflow-hidden bg-slate-100">
+        <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover">
+      </div>
+      <div class="p-6 md:p-8">
+        <div class="flex items-center gap-2 text-xs text-slate-500 mb-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-[#00923F]/10 text-[#00923F] font-bold uppercase tracking-wider">${item.category}</span>
+          <span>•</span>
+          <span>${item.date}</span>
+        </div>
+        <h3 class="text-xl sm:text-2xl font-bold font-serif text-[#004d22] leading-snug mb-4">${item.title}</h3>
+        <div class="space-y-3.5 text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+          ${item.paragraphs.map(p => `<p>${p}</p>`).join('')}
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+          <span>Humas &amp; Dokumentasi SMKN 2 Guguak</span>
+          <button type="button" onclick="document.getElementById('btn-close-news-modal').click()" class="px-4 py-2 rounded-lg bg-[#00923F] hover:bg-[#007a34] text-white font-bold uppercase tracking-wider cursor-pointer">
+            Tutup Berita
+          </button>
+        </div>
+      </div>
+    `;
+
+    newsModal.classList.add('active');
+    document.body.classList.add('overflow-hidden');
+    if (window.lenis) window.lenis.stop();
+    else if (iszlScroller?.stop) iszlScroller.stop();
+  };
+
+  const closeNews = () => {
+    if (!newsModal) return;
+    newsModal.classList.remove('active');
+    document.body.classList.remove('overflow-hidden');
+    if (window.lenis) window.lenis.start();
+    else if (iszlScroller?.start) iszlScroller.start();
+  };
+
+  document.querySelectorAll('.stratford-news-card[data-news], .btn-open-news[data-news]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      openNews(el.getAttribute('data-news'));
+    });
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', closeNews);
+  if (newsModal) {
+    newsModal.addEventListener('click', (e) => {
+      if (e.target === newsModal) closeNews();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && newsModal?.classList.contains('active')) closeNews();
   });
 }
 
