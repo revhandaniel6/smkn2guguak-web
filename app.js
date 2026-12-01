@@ -1074,54 +1074,33 @@ function initISZLScrollEffects() {
         const exitEase = exitRaw * exitRaw * (3 - 2 * exitRaw);
 
         const cardOpacity = Math.max(0, enterEase * (1 - exitEase * 1.05));
-        const cardBlur = exitEase * 16;
 
         heroGlassCard.style.opacity = `${cardOpacity.toFixed(3)}`;
-        heroGlassCard.style.filter = cardBlur > 0.05 ? `blur(${cardBlur.toFixed(2)}px)` : 'none';
         heroGlassCard.style.pointerEvents = cardOpacity > 0.25 ? 'auto' : 'none';
       }
     } else if (heroGlassCard) {
       heroGlassCard.style.opacity = '0';
-      heroGlassCard.style.filter = 'blur(16px)';
       heroGlassCard.style.pointerEvents = 'none';
     }
     }
 
-    // 5. Manifesto Horizontal Photo Rail Scrubbing + Manual Drag & Frosted Glass Blur/Vanish
+    // 5. Manifesto Horizontal Photo Rail Scrubbing + Compositor-Only Smooth Exit
     if (photoRail && manifestoSection) {
-      syncManifestoStripBounds();
       const mProgress = getManifestoProgress();
       applyManifestoRailTransform(mProgress);
 
       if (manifestoCard) {
         if (!isDesktop) {
-          // Mobile / Android 10 friendly: compositor-only opacity & transform (no per-frame blur)
-          manifestoCard.style.background = '';
-          manifestoCard.style.backdropFilter = 'none';
-          manifestoCard.style.webkitBackdropFilter = 'none';
-          manifestoCard.style.filter = 'none';
           manifestoCard.style.opacity = '1';
           manifestoCard.style.transform = '';
           manifestoCard.style.pointerEvents = 'auto';
         } else {
-          // Subtle frosted-glass sheen while keeping text crisp and readable in center view
-          const glassP = Math.min(1, Math.max(0, (mProgress - 0.16) / 0.44));
-          // Only start blurring & fading out after the card passes the comfortable reading zone
           const vanishRaw = Math.min(1, Math.max(0, (mProgress - 0.68) / 0.24));
           const v = vanishRaw * vanishRaw * (3 - 2 * vanishRaw);
-
-          const backdropBlur = 14 + glassP * 6 + v * 16;
-          const alphaTop = Math.max(0.18, 0.88 - glassP * 0.10 - v * 0.60);
-          const alphaBot = Math.max(0.14, 0.84 - glassP * 0.10 - v * 0.60);
-          const cardBlur = v * 16;
           const cardOpacity = Math.max(0, 1 - v * 1.05);
           const cardLift = v * 28;
           const cardScale = 1 - v * 0.04;
 
-          manifestoCard.style.background = `linear-gradient(135deg, rgba(6, 56, 37, ${alphaTop.toFixed(3)}) 0%, rgba(4, 31, 21, ${alphaBot.toFixed(3)}) 100%)`;
-          manifestoCard.style.backdropFilter = `blur(${backdropBlur.toFixed(1)}px)`;
-          manifestoCard.style.webkitBackdropFilter = `blur(${backdropBlur.toFixed(1)}px)`;
-          manifestoCard.style.filter = cardBlur > 0.05 ? `blur(${cardBlur.toFixed(2)}px)` : 'none';
           manifestoCard.style.opacity = `${cardOpacity.toFixed(3)}`;
           manifestoCard.style.transform = `translate3d(0, -${cardLift.toFixed(1)}px, 0) scale(${cardScale.toFixed(4)})`;
           manifestoCard.style.pointerEvents = cardOpacity > 0.15 ? 'auto' : 'none';
@@ -1129,20 +1108,18 @@ function initISZLScrollEffects() {
       }
     }
 
-    // 5B. Blur "14+ Tahun" Stat Badge While Entering From Below & Sharpen When Aligned on Screen
+    // 5B. Smooth Compositor Reveal for "14+ Tahun" Stat Badge (Zero per-frame blur)
     if (aboutPhotoCol && aboutYearsBadge) {
       const colRect = aboutPhotoCol.getBoundingClientRect();
       const badgeAnchorY = colRect.top + Math.min(colRect.height, 440);
       const sharpBottomY = window.innerHeight * 0.66;
       const enterSpan = Math.max(160, window.innerHeight * 0.30);
-      const blurRaw = Math.min(1, Math.max(0, (badgeAnchorY - sharpBottomY) / enterSpan));
-      const blurEase = blurRaw * blurRaw * (3 - 2 * blurRaw);
-      const blurPx = blurEase * 14;
-      const badgeOpacity = Math.max(0.30, 1 - blurEase * 0.65);
+      const easeRaw = Math.min(1, Math.max(0, (badgeAnchorY - sharpBottomY) / enterSpan));
+      const easeVal = easeRaw * easeRaw * (3 - 2 * easeRaw);
+      const badgeOpacity = Math.max(0.35, 1 - easeVal * 0.60);
 
-      aboutYearsBadge.style.filter = blurPx > 0.05 ? `blur(${blurPx.toFixed(2)}px)` : 'none';
       aboutYearsBadge.style.opacity = `${badgeOpacity.toFixed(3)}`;
-      aboutYearsBadge.style.transform = `translate3d(0, ${(blurEase * 14).toFixed(1)}px, 0)`;
+      aboutYearsBadge.style.transform = `translate3d(0, ${(easeVal * 14).toFixed(1)}px, 0)`;
     }
 
     // 6. Continuous Orbital Rotation for Two Stat Circles ("1.250+" & "45+") While Visible on Scroll
@@ -1217,42 +1194,48 @@ function initISZLScrollEffects() {
         ? Math.min(1, Math.max(0, (signedDist - 0.16) / 0.68))
         : 0;
       const badgeOpacity = Math.max(0, 1 - Math.min(1, foamP / 0.72));
-      const badgeBlur = foamP * 10;
 
       campusPhotoBadge.style.transform = `scale(${scale.toFixed(3)})`;
       campusPhotoBadge.style.opacity = `${badgeOpacity.toFixed(3)}`;
-      campusPhotoBadge.style.filter = badgeBlur > 0.05 ? `blur(${badgeBlur.toFixed(2)}px)` : 'none';
 
-      for (let i = 0; i < foamBubbles.length; i++) {
-        const b = foamBubbles[i];
-        if (foamP <= 0.001) {
-          b.el.style.opacity = '0';
-          continue;
+      if (isDesktop) {
+        for (let i = 0; i < foamBubbles.length; i++) {
+          const b = foamBubbles[i];
+          if (foamP <= 0.001) {
+            b.el.style.opacity = '0';
+            continue;
+          }
+          const localP = Math.min(1, Math.max(0, (foamP - b.delay) / (1 - b.delay)));
+          const easeOut = 1 - Math.pow(1 - localP, 2.2);
+          const fadeIn = Math.min(1, localP / 0.18);
+          const fadeOut = Math.max(0, 1 - Math.pow(Math.max(0, (localP - 0.22) / 0.78), 1.35));
+          const bOpacity = fadeIn * fadeOut * 0.95;
+          const bScale = 0.35 + Math.sin(Math.min(1, localP * 1.15) * Math.PI) * 0.85;
+          const tx = b.startX + b.spreadX * easeOut;
+          const ty = b.startY + b.spreadY * easeOut;
+
+          b.el.style.opacity = `${bOpacity.toFixed(3)}`;
+          b.el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${bScale.toFixed(2)})`;
         }
-        const localP = Math.min(1, Math.max(0, (foamP - b.delay) / (1 - b.delay)));
-        const easeOut = 1 - Math.pow(1 - localP, 2.2);
-        const fadeIn = Math.min(1, localP / 0.18);
-        const fadeOut = Math.max(0, 1 - Math.pow(Math.max(0, (localP - 0.22) / 0.78), 1.35));
-        const bOpacity = fadeIn * fadeOut * 0.95;
-        const bScale = 0.35 + Math.sin(Math.min(1, localP * 1.15) * Math.PI) * 0.85;
-        const tx = b.startX + b.spreadX * easeOut;
-        const ty = b.startY + b.spreadY * easeOut;
-        const bBlur = localP > 0.45 ? ((localP - 0.45) / 0.55) * 4 : 0;
-
-        b.el.style.opacity = `${bOpacity.toFixed(3)}`;
-        b.el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${bScale.toFixed(2)})`;
-        b.el.style.filter = bBlur > 0.05 ? `blur(${bBlur.toFixed(2)}px)` : 'none';
       }
     }
 
-    // 8. Parallax scrubbing on cards
-    parallaxImages.forEach(img => {
-      const rect = img.getBoundingClientRect();
-      if (rect.top < window.innerHeight && rect.bottom > 0) {
-        const centerOffset = (rect.top + rect.height / 2) - window.innerHeight / 2;
-        img.style.transform = `translate3d(0, ${centerOffset * 0.08}px, 0) scale(1.08)`;
+    // 8. Parallax scrubbing on cards (Desktop only, batched reads before writes to prevent reflow)
+    if (isDesktop && parallaxImages.length) {
+      const vh = window.innerHeight;
+      const updates = [];
+      for (let i = 0; i < parallaxImages.length; i++) {
+        const img = parallaxImages[i];
+        const rect = img.getBoundingClientRect();
+        if (rect.top < vh && rect.bottom > 0) {
+          const centerOffset = (rect.top + rect.height / 2) - vh / 2;
+          updates.push([img, centerOffset * 0.08]);
+        }
       }
-    });
+      for (let i = 0; i < updates.length; i++) {
+        updates[i][0].style.transform = `translate3d(0, ${updates[i][1].toFixed(1)}px, 0) scale(1.08)`;
+      }
+    }
   }
 
   // A. Initialize Engine: Official Lenis (Swiss agency standard) or Standalone Fallback
