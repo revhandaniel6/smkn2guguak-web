@@ -477,9 +477,9 @@ function initProgramFilterAndModal() {
             </div>
 
             <div class="pt-4 flex flex-wrap gap-4 items-center justify-between border-t border-slate-200">
-              <a href="#ppdb-section" onclick="document.getElementById('program-detail-modal').classList.remove('active')" class="inline-flex items-center gap-2 px-6 py-3 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg font-semibold shadow-md transition-all">
+              <button type="button" onclick="document.getElementById('program-detail-modal').classList.remove('active'); document.getElementById('ppdb-modal').classList.add('active');" class="inline-flex items-center gap-2 px-6 py-3 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg font-semibold shadow-md transition-all cursor-pointer">
                 Daftar Jurusan Ini di PPDB
-              </a>
+              </button>
               <span class="text-xs text-slate-500">SMK Pusat Keunggulan TIK & Bisman Lima Puluh Kota</span>
             </div>
           </div>
