@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initInquireModal();
   initPortalSiswaModal();
   initNewsModal();
+  initVisiMisiModal();
   initFAQAccordion();
   initModalScrollProtection();
 });
@@ -1745,6 +1746,72 @@ function initNewsModal() {
   }
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && newsModal?.classList.contains('active')) closeNews();
+  });
+}
+
+/* ============================================================================
+   7.E VISI & MISI MODAL
+   ============================================================================ */
+function initVisiMisiModal() {
+  const openBtns = document.querySelectorAll('.btn-open-visi-misi-modal');
+  const visiModal = document.getElementById('visi-misi-modal');
+  const closeBtn = document.getElementById('btn-close-visi-misi-modal');
+
+  const openModal = () => {
+    if (!visiModal) return;
+    visiModal.classList.add('active');
+    document.body.classList.add('overflow-hidden');
+    if (window.lenis) window.lenis.stop();
+    else if (iszlScroller?.stop) iszlScroller.stop();
+  };
+
+  const closeModal = () => {
+    if (!visiModal) return;
+    visiModal.classList.remove('active');
+    document.body.classList.remove('overflow-hidden');
+    if (window.lenis) window.lenis.start();
+    else if (iszlScroller?.start) iszlScroller.start();
+  };
+
+  openBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal();
+    });
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+
+  if (visiModal) {
+    visiModal.addEventListener('click', (e) => {
+      if (e.target === visiModal) closeModal();
+    });
+
+    visiModal.querySelectorAll('.visi-misi-jump-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const targetId = link.getAttribute('href');
+        const targetEl = targetId ? document.querySelector(targetId) : null;
+        if (!targetEl) return;
+
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        closeModal();
+
+        setTimeout(() => {
+          if (window.lenis) {
+            window.lenis.scrollTo(targetEl, { offset: -80, duration: 1.15, force: true });
+          } else if (iszlScroller?.scrollTo) {
+            iszlScroller.scrollTo(targetEl, { offset: -80 });
+          } else {
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 60);
+      }, true);
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && visiModal?.classList.contains('active')) closeModal();
   });
 }
 

@@ -621,10 +621,10 @@
             <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-8 font-light">
               SMKN 2 Guguak di Kabupaten Lima Puluh Kota, Sumatera Barat berfokus mengembangkan lulusan yang terampil, berjiwa wirausaha, dan berkarakter di bidang teknologi informasi dan komunikasi berlandaskan iman dan takwa (IMTAQ) serta ilmu pengetahuan dan teknologi (IPTEK).
             </p>
-            <a href="#about" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-stratford-gold-500 hover:bg-stratford-gold-400 text-stratford-navy-950 font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-stratford-gold-500/25 transition-all hover:scale-105">
+            <button type="button" class="btn-open-visi-misi-modal inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-stratford-gold-500 hover:bg-stratford-gold-400 text-stratford-navy-950 font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-stratford-gold-500/25 transition-all hover:scale-105 cursor-pointer">
               <span>Misi dan Visi Kami</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </a>
+            </button>
           </div>
         </div>
       </div>
@@ -1525,7 +1525,7 @@
         <div class="lg:col-span-2 space-y-3">
           <h4 class="text-white font-crest font-bold text-xs uppercase tracking-widest text-stratford-gold-400">Tentang</h4>
           <ul class="space-y-2 text-xs">
-            <li><a href="#about" class="hover:text-white transition-colors">Sejarah &amp; Visi Misi</a></li>
+            <li><button type="button" class="btn-open-visi-misi-modal hover:text-white transition-colors cursor-pointer text-left">Sejarah &amp; Visi Misi</button></li>
             <li><a href="#about" class="hover:text-white transition-colors">Pimpinan Sekolah</a></li>
             <li><a href="#at-a-glance-section" class="hover:text-white transition-colors">Profil Sekolah</a></li>
             <li><a href="#fasilitas-section" class="hover:text-white transition-colors">Fasilitas Sekolah</a></li>
@@ -1825,6 +1825,69 @@
     </div>
   </div>
 
+  <!-- ========================================================================
+       18. MODAL: VISI & MISI RESMI SMK NEGERI 2 GUGUAK
+       ======================================================================== -->
+  <div id="visi-misi-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4" data-lenis-prevent>
+    <div class="modal-container bg-white w-full max-w-2xl max-h-[85vh] rounded-xl overflow-y-auto shadow-2xl p-6 md:p-8 relative" data-lenis-prevent>
+      <button id="btn-close-visi-misi-modal" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition-colors z-20 cursor-pointer" aria-label="Tutup Visi &amp; Misi">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="border-b border-slate-100 pb-4 mb-5 pr-10">
+        <span class="text-[#D8AD0F] font-crest text-xs font-bold uppercase tracking-wider">Identitas &amp; Arah Pendidikan</span>
+        <h3 class="text-2xl font-bold font-serif text-[#004d22] mt-1">Visi &amp; Misi SMK Negeri 2 Guguak</h3>
+        <p class="text-sm text-slate-600 mt-1">Kabupaten Lima Puluh Kota • Unggul, Terampil &amp; Berkarakter</p>
+      </div>
+
+      <div class="space-y-5">
+        <!-- Visi -->
+        <div class="p-5 rounded-xl bg-emerald-50/70 border border-[#00923F]/20 border-l-4 border-l-[#D8AD0F]">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-[#b88f05] font-crest block mb-1.5">Visi Sekolah</span>
+          <p class="text-[#004d22] font-serif italic text-base sm:text-lg leading-relaxed font-semibold">
+            “Menjadikan SMK Negeri 2 Guguak sebagai pencetak Sumber Daya Manusia Profesional dalam Bidang Teknologi Informasi dan Komunikasi yang kompetitif di era global berdasarkan IPTEK dan IMTAQ.”
+          </p>
+        </div>
+
+        <!-- Misi -->
+        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 border-l-4 border-l-[#00923F]">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-[#00923F] font-crest block mb-3">Misi Sekolah</span>
+          <ol class="space-y-2.5 text-sm text-slate-700 leading-relaxed">
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-[#00923F] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span>Membentuk tamatan yang berkepribadian unggul, berakhlak mulia, dan mampu mengembangkan diri secara mandiri.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-[#00923F] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span>Menyiapkan tenaga kerja terampil dan profesional yang mampu bersaing di lapangan kerja nasional maupun global.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-[#00923F] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span>Menyiapkan wirausahawan yang tangguh dalam bidang Teknologi Informasi dan Komunikasi serta Bisnis Manajemen.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-[#00923F] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <span>Menjadikan SMK Negeri 2 Guguak sebagai sekolah yang mandiri serta Pusat Pendidikan dan Pelatihan Kejuruan.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-[#00923F] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">5</span>
+              <span>Mengembangkan iklim kerja dan budaya belajar yang berakar pada norma agama serta nilai luhur budaya bangsa.</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap gap-3 items-center justify-between">
+        <a href="#about" class="visi-misi-jump-link px-5 py-2.5 rounded-lg bg-[#00923F]/10 hover:bg-[#00923F]/20 text-[#004d22] font-bold text-xs uppercase tracking-wider transition-colors">
+          Lihat Profil &amp; Pimpinan →
+        </a>
+        <button type="button" onclick="document.getElementById('btn-close-visi-misi-modal').click()" class="px-5 py-2.5 rounded-lg bg-[#00923F] hover:bg-[#007a34] text-white font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Lenis Smooth Scroll (ISZL Swiss Fluid Momentum Scrolling - Local Offline Library) -->
   <script src="lenis.min.js"></script>
   <!-- Lucide Icon Activation -->
@@ -1832,6 +1895,6 @@
     lucide.createIcons();
   </script>
   <!-- Application JS -->
-  <script src="app.js?v=23"></script>
+  <script src="app.js?v=24"></script>
 </body>
 </html>
