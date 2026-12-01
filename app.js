@@ -1628,6 +1628,7 @@ function initNewsModal() {
   const newsContent = document.getElementById('modal-news-content');
   const closeBtn = document.getElementById('btn-close-news-modal');
   const allNewsBtn = document.getElementById('btn-lihat-semua-berita');
+  const prestasiNewsBtn = document.getElementById('btn-lihat-berita-prestasi');
 
   const openModalContainer = () => {
     newsModal.classList.add('active');
@@ -1669,14 +1670,14 @@ function initNewsModal() {
     openModalContainer();
   };
 
-  const openAllNews = () => {
+  const openNewsList = (filterKeys = null, heading = 'Semua Berita &amp; Informasi SMKN 2 Guguak', eyebrow = 'Arsip Kabar Sekolah') => {
     if (!newsModal || !newsContent) return;
-    const entries = Object.entries(NEWS_DATABASE);
+    const entries = Object.entries(NEWS_DATABASE).filter(([key]) => !filterKeys || filterKeys.includes(key));
     newsContent.innerHTML = `
       <div class="p-6 md:p-8">
         <div class="border-b border-slate-100 pb-4 mb-5 pr-10">
-          <span class="text-[#D8AD0F] font-crest text-xs font-bold uppercase tracking-wider">Arsip Kabar Sekolah</span>
-          <h3 class="text-2xl font-bold font-serif text-[#004d22] mt-1">Semua Berita &amp; Informasi SMKN 2 Guguak</h3>
+          <span class="text-[#D8AD0F] font-crest text-xs font-bold uppercase tracking-wider">${eyebrow}</span>
+          <h3 class="text-2xl font-bold font-serif text-[#004d22] mt-1">${heading}</h3>
         </div>
         <div class="space-y-4">
           ${entries.map(([key, item]) => `
@@ -1704,10 +1705,19 @@ function initNewsModal() {
     openModalContainer();
   };
 
+  const openAllNews = () => openNewsList();
+
   if (allNewsBtn) {
     allNewsBtn.addEventListener('click', (e) => {
       e.preventDefault();
       openAllNews();
+    });
+  }
+
+  if (prestasiNewsBtn) {
+    prestasiNewsBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openNewsList(['lks', 'uks'], 'Berita Prestasi &amp; Penghargaan SMKN 2 Guguak', 'Prestasi Sekolah');
     });
   }
 
