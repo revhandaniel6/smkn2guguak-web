@@ -514,11 +514,16 @@ function initProgramFilterAndModal() {
    5. ISZL STYLE: INTERACTIVE CAMPUS FACILITIES & VIRTUAL TOUR
    ============================================================================ */
 function initCampusFacilitiesTour() {
-  const facilityTabs = document.querySelectorAll('.facility-tab-btn');
+  const facilityTabs = Array.from(document.querySelectorAll('.facility-tab-btn'));
+  const facilityCard = document.getElementById('facility-display-card');
   const facilityImage = document.getElementById('facility-display-image');
   const facilityTitle = document.getElementById('facility-display-title');
   const facilityDesc = document.getElementById('facility-display-desc');
   const facilityTag = document.getElementById('facility-display-tag');
+  const facilityCounter = document.getElementById('facility-display-counter');
+  const facilityDotsContainer = document.getElementById('facility-dots');
+  const facilityPrevBtn = document.getElementById('facility-prev-btn');
+  const facilityNextBtn = document.getElementById('facility-next-btn');
 
   const FACILITIES_DATA = {
     labor_rpl: {
@@ -559,42 +564,121 @@ function initCampusFacilitiesTour() {
     }
   };
 
-  facilityTabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      facilityTabs.forEach(t => {
-        t.classList.remove('bg-emerald-800', 'text-white', 'border-emerald-800');
-        t.classList.add('bg-white', 'text-slate-800', 'border-slate-200');
-        const tIcon = t.querySelector('span svg, span i');
-        if (tIcon) {
-          tIcon.classList.remove('text-stratford-gold-400');
-          tIcon.classList.add('text-slate-600');
-        }
-      });
-      tab.classList.remove('bg-white', 'text-slate-800', 'border-slate-200');
-      tab.classList.add('bg-emerald-800', 'text-white', 'border-emerald-800');
-      const activeIcon = tab.querySelector('span svg, span i');
-      if (activeIcon) {
-        activeIcon.classList.remove('text-slate-600');
-        activeIcon.classList.add('text-stratford-gold-400');
-      }
+  if (!facilityTabs.length) return;
 
-      const facilityKey = tab.getAttribute('data-facility');
-      const data = FACILITIES_DATA[facilityKey];
-      if (!data) return;
-
-      // Smooth crossfade effect
-      if (facilityImage) {
-        facilityImage.style.opacity = '0';
-        setTimeout(() => {
-          facilityImage.src = data.img;
-          facilityImage.style.opacity = '1';
-        }, 200);
-      }
-      if (facilityTitle) facilityTitle.innerText = data.title;
-      if (facilityDesc) facilityDesc.innerText = data.desc;
-      if (facilityTag) facilityTag.innerText = data.tag;
-    });
+  // Preload lab photos so automatic and click transitions never flicker
+  Object.values(FACILITIES_DATA).forEach(item => {
+    const pre = new Image();
+    pre.src = item.img;
   });
+
+  let currentIndex = 0;
+  let fadeTimer = null;
+  let autoCycleTimer = null;
+  const dotButtons = [];
+
+  if (facilityDotsContainer) {
+    facilityTabs.forEach((tab, idx) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', `Tampilkan ${tab.textContent.trim()}`);
+      dot.className = 'h-2 rounded-full transition-all cursor-pointer';
+      dot.addEventListener('click', (e) => {
+        e.stopPropagation();
+        selectFacility(idx, true);
+      });
+      facilityDotsContainer.appendChild(dot);
+      dotButtons.push(dot);
+    });
+  }
+
+  function updateDots(activeIdx) {
+    dotButtons.forEach((dot, idx) => {
+      if (idx === activeIdx) {
+        dot.classList.add('w-5', 'bg-stratford-gold-400');
+        dot.classList.remove('w-2', 'bg-white/45', 'hover:bg-white/75');
+      } else {
+        dot.classList.remove('w-5', 'bg-stratford-gold-400');
+        dot.classList.add('w-2', 'bg-white/45', 'hover:bg-white/75');
+      }
+    });
+  }
+
+  function selectFacility(index, resetTimer = false) {
+    const total = facilityTabs.length;
+    currentIndex = ((index % total) + total) % total;
+    const activeTab = facilityTabs[currentIndex];
+    const facilityKey = activeTab.getAttribute('data-facility');
+    const data = FACILITIES_DATA[facilityKey];
+    if (!data) return;
+
+    facilityTabs.forEach((t, idx) => {
+      const isSelected = idx === currentIndex;
+      t.classList.toggle('bg-emerald-800', isSelected);
+      t.classList.toggle('text-white', isSelected);
+      t.classList.toggle('border-emerald-800', isSelected);
+      t.classList.toggle('bg-white', !isSelected);
+      t.classList.toggle('text-slate-800', !isSelected);
+      t.classList.toggle('border-slate-200', !isSelected);
+
+      const tIcon = t.querySelector('span svg, span i');
+      if (tIcon) {
+        tIcon.classList.toggle('text-stratford-gold-400', isSelected);
+        tIcon.classList.toggle('text-slate-600', !isSelected);
+      }
+    });
+
+    if (facilityImage) {
+      clearTimeout(fadeTimer);
+      facilityImage.style.opacity = '0';
+      fadeTimer = setTimeout(() => {
+        facilityImage.src = data.img;
+        facilityImage.alt = data.title;
+        facilityImage.style.opacity = '1';
+      }, 160);
+    }
+    if (facilityTitle) facilityTitle.innerText = data.title;
+    if (facilityDesc) facilityDesc.innerText = data.desc;
+    if (facilityTag) facilityTag.innerText = data.tag;
+    if (facilityCounter) facilityCounter.innerText = `${currentIndex + 1} / ${total} • Klik untuk ganti`;
+    updateDots(currentIndex);
+
+    if (resetTimer) restartAutoCycle();
+  }
+
+  function restartAutoCycle() {
+    clearInterval(autoCycleTimer);
+    autoCycleTimer = setInterval(() => {
+      if (!document.hidden) {
+        selectFacility(currentIndex + 1, false);
+      }
+    }, 4000);
+  }
+
+  facilityTabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => selectFacility(idx, true));
+  });
+
+  if (facilityCard) {
+    facilityCard.addEventListener('click', () => selectFacility(currentIndex + 1, true));
+  }
+
+  if (facilityPrevBtn) {
+    facilityPrevBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      selectFacility(currentIndex - 1, true);
+    });
+  }
+
+  if (facilityNextBtn) {
+    facilityNextBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      selectFacility(currentIndex + 1, true);
+    });
+  }
+
+  updateDots(0);
+  restartAutoCycle();
 }
 
 /* ============================================================================

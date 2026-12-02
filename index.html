@@ -1215,19 +1215,37 @@
 
         <!-- Visual Display Column -->
         <div class="lg:col-span-7">
-          <div class="relative h-[380px] md:h-[420px] rounded overflow-hidden shadow-md">
+          <div id="facility-display-card" class="relative h-[380px] md:h-[420px] rounded overflow-hidden shadow-md cursor-pointer group select-none" title="Klik gambar untuk melihat fasilitas jurusan berikutnya">
             <img 
               id="facility-display-image" 
               src="assets/lab-pplg.jpg" 
-              alt="Labor RPL SMKN 2 Guguak" 
-              class="w-full h-full object-cover transition-opacity duration-300"
+              alt="Labor RPL (Rekayasa Perangkat Lunak)" 
+              class="w-full h-full object-cover transition-all duration-300 group-hover:scale-[1.02]"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-stratford-navy-950/85 via-stratford-navy-950/30 to-transparent"></div>
-            
-            <div class="absolute bottom-6 left-6 right-6 text-white space-y-2">
-              <span id="facility-display-tag" class="inline-block px-3 py-1 bg-stratford-gold-500 text-stratford-navy-950 text-[10px] font-bold uppercase tracking-wider rounded">
-                Praktik Rekayasa Perangkat Lunak
+            <div class="absolute inset-0 bg-gradient-to-t from-stratford-navy-950/90 via-stratford-navy-950/35 to-black/20"></div>
+
+            <!-- Top Bar: Counter & Prev/Next Controls -->
+            <div class="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
+              <span id="facility-display-counter" class="px-3 py-1 rounded-full bg-black/50 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-wider border border-white/20">
+                1 / 6 • Klik untuk ganti
               </span>
+              <div class="flex items-center gap-1.5">
+                <button id="facility-prev-btn" type="button" aria-label="Labor sebelumnya" class="w-8 h-8 rounded-full bg-black/50 hover:bg-[#00923F] text-white border border-white/20 backdrop-blur-sm flex items-center justify-center transition-colors cursor-pointer">
+                  <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+                <button id="facility-next-btn" type="button" aria-label="Labor berikutnya" class="w-8 h-8 rounded-full bg-black/50 hover:bg-[#00923F] text-white border border-white/20 backdrop-blur-sm flex items-center justify-center transition-colors cursor-pointer">
+                  <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+            
+            <div class="absolute bottom-6 left-6 right-6 text-white space-y-2 z-10">
+              <div class="flex items-center justify-between gap-3">
+                <span id="facility-display-tag" class="inline-block px-3 py-1 bg-stratford-gold-500 text-stratford-navy-950 text-[10px] font-bold uppercase tracking-wider rounded">
+                  Praktik Rekayasa Perangkat Lunak
+                </span>
+                <div id="facility-dots" class="flex items-center gap-1.5"></div>
+              </div>
               <h3 id="facility-display-title" class="text-xl md:text-2xl font-bold font-serif">
                 Labor RPL (Rekayasa Perangkat Lunak)
               </h3>
@@ -1892,6 +1910,6 @@
     lucide.createIcons();
   </script>
   <!-- Application JS -->
-  <script src="app.js?v=26"></script>
+  <script src="app.js?v=27"></script>
 </body>
 </html>
