@@ -640,7 +640,7 @@ function initCampusFacilitiesTour() {
     if (facilityTitle) facilityTitle.innerText = data.title;
     if (facilityDesc) facilityDesc.innerText = data.desc;
     if (facilityTag) facilityTag.innerText = data.tag;
-    if (facilityCounter) facilityCounter.innerText = `${currentIndex + 1} / ${total} • Klik untuk ganti`;
+    if (facilityCounter) facilityCounter.innerText = `${currentIndex + 1} / ${total}`;
     updateDots(currentIndex);
 
     if (resetTimer) restartAutoCycle();
