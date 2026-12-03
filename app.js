@@ -1616,7 +1616,7 @@ const NEWS_DATABASE = {
     category: 'Prestasi Siswa',
     date: '14 November 2026',
     title: 'Kontingen SMKN 2 Guguak Raih Juara 1 LKS Bidang Web Technologies Tingkat Kabupaten',
-    image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80',
+    image: 'assets/berita-lks.jpg',
     paragraphs: [
       'Prestasi membanggakan kembali ditorehkan oleh siswa jurusan Pengembangan Perangkat Lunak dan Gim (PPLG) SMKN 2 Guguak yang berhasil meraih Juara 1 pada ajang Lomba Kompetensi Siswa (LKS) bidang Web Technologies tingkat Kabupaten Lima Puluh Kota.',
       'Dalam kompetisi tersebut, peserta ditantang membangun aplikasi web responsif secara penuh mulai dari perancangan antarmuka modern, logika back-end, hingga integrasi basis data dalam batas waktu yang ketat.',
