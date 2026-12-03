@@ -1605,7 +1605,7 @@ const NEWS_DATABASE = {
     category: 'Kemitraan DUDI',
     date: '20 November 2026',
     title: 'Pelepasan 180 Siswa Praktik Kerja Lapangan (PKL) ke Instansi Pemerintah & Industri Mitra',
-    image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=80',
+    image: 'assets/berita-pkl.webp',
     paragraphs: [
       'SMK Negeri 2 Guguak resmi melepas 180 peserta didik kelas XI dan XII dari enam konsentrasi keahlian (PPLG, TJKT, DKV, AKL, MPLB, dan KDS) untuk mengikuti program Praktik Kerja Lapangan (PKL) di berbagai instansi pemerintah dan perusahaan mitra di Sumatera Barat dan Riau.',
       'Penempatan PKL tahun ini mencakup Pengadilan Tata Usaha Negara (PTUN), lembaga perbankan daerah, kantor pemerintahan Kabupaten Lima Puluh Kota, perusahaan teknologi informasi, studio kreatif, serta usaha kecantikan dan spa profesional.',
