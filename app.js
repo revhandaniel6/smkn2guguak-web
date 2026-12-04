@@ -1356,6 +1356,7 @@ function initISZLScrollEffects() {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('revealed');
+        entry.target.querySelectorAll('.iszl-mask-text').forEach(mask => mask.classList.add('revealed'));
         observer.unobserve(entry.target);
       }
     });
@@ -1382,18 +1383,21 @@ function initISZLScrollEffects() {
     groupObserver.observe(group);
   });
 
-  // C. ISZL Masked Typography Reveals (Swiss Editorial Slide-Up)
+  // C. ISZL Masked Typography Reveals (Observe stationary wrapper so translateY(115%) never blocks intersection)
   const maskTextElements = document.querySelectorAll('.iszl-mask-text');
   const maskObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.classList.add('revealed');
+        const innerMask = entry.target.classList.contains('iszl-mask-text')
+          ? entry.target
+          : entry.target.querySelector('.iszl-mask-text');
+        if (innerMask) innerMask.classList.add('revealed');
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.15, rootMargin: '0px 0px -30px 0px' });
+  }, { threshold: 0.01, rootMargin: '0px 0px 60px 0px' });
 
-  maskTextElements.forEach(el => maskObserver.observe(el));
+  maskTextElements.forEach(el => maskObserver.observe(el.parentElement || el));
 
   // Auto reveal hero masked texts on page entry
   setTimeout(() => {
