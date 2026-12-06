@@ -560,7 +560,7 @@ function initCampusFacilitiesTour() {
       title: 'Labor AKT (Akuntansi & Keuangan Lembaga)',
       desc: 'Laboratorium komputer akuntansi dan Bank Mini sekolah untuk melatih pembukuan digital (MYOB/Accurate), administrasi perpajakan, serta simulasi layanan teller perbankan.',
       tag: 'Praktik Akuntansi & Bank Mini',
-      img: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1200&q=80'
+      img: 'assets/lab-akl.jpg'
     }
   };
 
