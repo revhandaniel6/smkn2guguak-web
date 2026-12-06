@@ -548,7 +548,7 @@ function initCampusFacilitiesTour() {
       title: 'Labor DKV (Desain Komunikasi Visual)',
       desc: 'Studio kreatif kedap suara dengan kamera video, pencahayaan fotografi profesional, layar hijau, serta komputer desain grafis dan penyuntingan video berkecepatan tinggi.',
       tag: 'Praktik Desain & Multimedia',
-      img: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1200&q=80'
+      img: 'assets/lab-dkv.jpg'
     },
     labor_mplb: {
       title: 'Labor MPLB (Manajemen Perkantoran & Layanan Bisnis)',
