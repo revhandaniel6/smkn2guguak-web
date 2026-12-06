@@ -554,7 +554,7 @@ function initCampusFacilitiesTour() {
       title: 'Labor MPLB (Manajemen Perkantoran & Layanan Bisnis)',
       desc: 'Ruang simulasi kantor modern lengkap dengan perangkat kearsipan digital, korespondensi bisnis, layanan resepsionis, dan ruang rapat untuk praktik tata kelola perkantoran.',
       tag: 'Praktik Administrasi Perkantoran',
-      img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80'
+      img: 'assets/lab-mplb.jpg'
     },
     labor_akt: {
       title: 'Labor AKT (Akuntansi & Keuangan Lembaga)',
