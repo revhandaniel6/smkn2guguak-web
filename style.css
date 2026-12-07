@@ -1484,3 +1484,68 @@ html body div.text-xs.text-\[\#00923F\] { color: #00843a; }
 html body .bg-\[\#00923F\]:not(:hover) { background-color: #00843a; }
 html body footer .text-slate-500 { color: #94a3b8; }
 #modal-program-content .text-slate-400 { color: #64748b; }
+
+
+/* ==========================================================================
+   v4 — Perbaikan tampilan HP & tablet (tanpa mengubah desain)
+   ========================================================================== */
+
+/* 1. HP & tablet (< 1024px): tombol samping jadi bar kecil di bawah layar */
+@media (max-width: 1023px) {
+  #stratford-side-dock,
+  #stratford-side-dock.dock-scrolled {
+    top: auto; bottom: 0; left: 0; right: 0;
+    transform: none;
+    flex-direction: row;
+    gap: 0;
+    filter: none;
+    box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.18);
+  }
+  #stratford-side-dock .stratford-dock-tab,
+  #stratford-side-dock.dock-scrolled .stratford-dock-tab {
+    flex: 1 1 0; width: auto; height: 48px; padding: 0 0.25rem;
+    border-radius: 0; border: none;
+    border-top: 2px solid #D8AD0F;
+    border-right: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: none; transform: none;
+  }
+  #stratford-side-dock .stratford-dock-tab:last-child { border-right: none; }
+  #stratford-side-dock .stratford-dock-tab:hover,
+  #stratford-side-dock.dock-scrolled .stratford-dock-tab:hover { transform: none; }
+  #stratford-side-dock .dock-tab-label,
+  #stratford-side-dock.dock-scrolled .dock-tab-label {
+    writing-mode: horizontal-tb; transform: none;
+    font-size: 0.7rem; letter-spacing: 0.06em; line-height: 1.1;
+    white-space: normal; text-align: center;
+  }
+  body:has(#stratford-side-dock) { padding-bottom: 48px; }
+  /* Tombol kembali ke atas naik di atas bar, tidak menumpuk konten */
+  #floating-scroll-actions { bottom: 60px; right: 12px; }
+}
+
+/* 2. HP: tombol kembali ke atas jadi bulat kecil tanpa angka persen */
+@media (max-width: 767px) {
+  #btn-back-to-top { padding: 0.6rem; gap: 0; }
+  #btn-back-to-top #scroll-percentage { display: none; }
+  /* Foto pimpinan tampil utuh (wajah tidak terpotong) */
+  #about-photo-col img { height: auto; aspect-ratio: 819 / 1024; object-position: top; }
+}
+
+/* 3. Tablet miring / laptop kecil (1024–1279px): pakai tombol Menu, bukan nav 2 baris */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  #site-header .hidden.lg\:flex { display: none !important; }
+  #site-header .flex.lg\:hidden { display: flex !important; }
+}
+
+/* 4. Laptop (1024–1599px): tombol samping selalu ramping & judul hero diberi jarak */
+@media (min-width: 1024px) and (max-width: 1599px) {
+  #stratford-side-dock { gap: 3px; flex-direction: column-reverse; }
+  #stratford-side-dock .stratford-dock-tab {
+    width: 44px; height: 138px; padding: 0.5rem 0;
+  }
+  #stratford-side-dock .dock-tab-label {
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font-size: 0.775rem; letter-spacing: 0.1em; line-height: 1;
+  }
+  #hero-content { padding-left: 4rem; padding-right: 4rem; }
+}
