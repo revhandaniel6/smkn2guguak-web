@@ -1392,3 +1392,52 @@ html.lenis, html.lenis body {
   width: calc(100% + 1.3px);
   height: 56px;
 }
+
+/* ==========================================================================
+   PERBAIKAN 7 DES 2026
+   ========================================================================== */
+/* 1. Judul tidak lagi tertutup header saat klik menu */
+html { scroll-padding-top: 120px; }
+section[id], div[id$="-section"], #about, #portal-bkk-box { scroll-margin-top: 120px; }
+
+/* 2. Tab labor yang aktif tidak jadi putih saat disentuh/di-hover */
+.facility-tab-btn.bg-emerald-800,
+.facility-tab-btn.bg-emerald-800:hover {
+  background-color: #065f46 !important;
+  color: #ffffff !important;
+  border-color: #065f46 !important;
+}
+.facility-tab-btn.bg-emerald-800 i,
+.facility-tab-btn.bg-emerald-800 span { color: #ffffff; }
+
+/* 3. Tombol samping (TANYA PPDB dll) tidak menutupi judul di layar sedang */
+@media (max-width: 1279px) {
+  #stratford-side-dock { gap: 3px; flex-direction: column-reverse; }
+  #stratford-side-dock .stratford-dock-tab {
+    width: 44px; height: 138px; padding: 0.5rem 0;
+  }
+  #stratford-side-dock .dock-tab-label {
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font-size: 0.775rem; letter-spacing: 0.1em; line-height: 1;
+  }
+}
+
+/* 4. Kotak "14+ Tahun" tidak lagi menutupi judul foto pimpinan */
+#about-photo-col .absolute.bottom-6.left-6.right-6 { bottom: 7rem; }
+
+/* 5. Filter berita yang aktif tetap terbaca (tidak tertimpa warna hover) */
+.news-filter-btn.active,
+.news-filter-btn.active:hover {
+  background-color: #00923F !important;
+  color: #ffffff !important;
+}
+
+/* 6. Ruang kosong antarbagian dirapatkan di layar besar */
+@media (min-width: 1024px) {
+  #academics-section, #fasilitas-section, #at-a-glance-section { padding-top: 4rem; padding-bottom: 4rem; }
+  #pillars-section, #prestasi-section, #bkk-section { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+}
+
+/* 7. Isi jendela detail jurusan tidak terpotong di atas */
+#program-detail-modal .modal-container { margin: auto; }
+#modal-program-content { padding-top: 0.5rem; }

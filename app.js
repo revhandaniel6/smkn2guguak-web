@@ -1904,3 +1904,12 @@ function initModalScrollProtection() {
     }, { passive: true });
   });
 }
+
+/* PERBAIKAN 7 DES 2026: tombol Esc menutup jendela jurusan & PPDB juga */
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  [['program-detail-modal', 'btn-close-program-modal'], ['ppdb-modal', 'btn-close-ppdb-modal']].forEach(([m, c]) => {
+    const modal = document.getElementById(m);
+    if (modal && modal.classList.contains('active')) document.getElementById(c)?.click();
+  });
+});
