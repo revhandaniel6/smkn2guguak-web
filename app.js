@@ -28,14 +28,31 @@ function initWestbourneIntro() {
   const introOverlay = document.getElementById('westbourne-intro-overlay');
   if (!introOverlay) return;
 
-  // Dismiss intro smoothly after full assembly and laser sweep complete
-  setTimeout(() => {
+  // PERBAIKAN V3: hilang saat window "load" (min. 1,35 dtk animasi), batas maksimal 3 dtk,
+  // dan langsung dilewati jika pengguna memilih "kurangi animasi".
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let dismissed = false;
+  const dismissIntro = () => {
+    if (dismissed) return;
+    dismissed = true;
     introOverlay.classList.add('hide-intro');
+    introOverlay.setAttribute('aria-hidden', 'true');
     // Remove from render tree after slide-up so infinite HUD rings stop using GPU on Android 10 & below
     setTimeout(() => {
       introOverlay.style.display = 'none';
     }, 600);
-  }, 1350);
+  };
+  if (reduceMotion) {
+    dismissed = true;
+    introOverlay.style.display = 'none';
+    introOverlay.setAttribute('aria-hidden', 'true');
+    return;
+  }
+  const introStart = Date.now();
+  const onPageLoad = () => setTimeout(dismissIntro, Math.max(0, 1350 - (Date.now() - introStart)));
+  if (document.readyState === 'complete') onPageLoad();
+  else window.addEventListener('load', onPageLoad, { once: true });
+  setTimeout(dismissIntro, 3000); // fallback: jangan pernah lebih dari 3 detik
 }
 
 /* ============================================================================
@@ -370,7 +387,7 @@ const PROGRAM_DATABASE = {
       'Kehumasan, Penampilan Profesional & Etika Pelayanan Prima',
       'Pengelolaan Kas Kecil & Administrasi Kepegawaian'
     ],
-    facilities: 'Ruang Simulasi Kantor Modern (Labor MPLB), peralatan presentasi interaktif, mesin kearsipan modern, dan ruang rapat mini.',
+    facilities: 'Ruang Simulasi Kantor Modern (Lab MPLB), peralatan presentasi interaktif, mesin kearsipan modern, dan ruang rapat mini.',
     careers: ['Sekretaris Eksekutif', 'Staf Administrasi Perkantoran', 'Layanan Pelanggan', 'Penyelenggara Acara / Protokoler', 'Arsiparis Digital'],
     certification: 'Sertifikasi BNSP Skema Asisten Sekretaris & Administrasi Perkantoran Modern'
   },
@@ -389,7 +406,7 @@ const PROGRAM_DATABASE = {
       'Higienitas, Sanitasi & Keamanan Alat Kecantikan',
       'Kewirausahaan & Pengelolaan Usaha Salon dan Spa'
     ],
-    facilities: 'Labor Kecantikan dan Spa lengkap dengan kursi salon, cermin rias berpencahayaan, peralatan facial & spa, serta perangkat praktik penataan rambut.',
+    facilities: 'Lab KDS (Kecantikan dan Spa) lengkap dengan kursi salon, cermin rias berpencahayaan, peralatan facial & spa, serta perangkat praktik penataan rambut.',
     careers: ['Penata Rias (MUA)', 'Terapis Kecantikan & Spa', 'Penata Rambut Profesional', 'Konsultan Perawatan Kulit', 'Pemilik Usaha Salon & Spa'],
     certification: 'Sertifikasi Profesi BNSP Bidang Tata Kecantikan Kulit, Rambut & Spa'
   }
@@ -527,37 +544,37 @@ function initCampusFacilitiesTour() {
 
   const FACILITIES_DATA = {
     labor_rpl: {
-      title: 'Labor RPL (Rekayasa Perangkat Lunak)',
+      title: 'Lab PPLG (Pengembangan Perangkat Lunak & Gim)',
       desc: 'Dilengkapi unit komputer berkinerja tinggi, koneksi internet serat optik berkecepatan tinggi, dan perangkat lunak pemrograman untuk pengembangan aplikasi web, mobile, serta gim.',
       tag: 'Praktik Rekayasa Perangkat Lunak',
       img: 'assets/lab-pplg.jpg'
     },
     labor_tkj: {
-      title: 'Labor TKJ (Teknik Komputer & Jaringan)',
+      title: 'Lab TJKT (Teknik Jaringan Komputer & Telekomunikasi)',
       desc: 'Sarana praktik instalasi jaringan kabel dan nirkabel, konfigurasi router MikroTik dan Cisco, administrasi server, serta peralatan penyambungan serat optik.',
       tag: 'Praktik Jaringan & Server',
       img: 'assets/lab-tkj.jpg'
     },
     labor_kecantikan: {
-      title: 'Labor KDS (Kecantikan dan Spa)',
+      title: 'Lab KDS (Kecantikan dan Spa)',
       desc: 'Ruang praktik kecantikan berstandar industri dengan fasilitas cermin rias berpencahayaan, perlengkapan tata rias pengantin, penataan rambut, serta perawatan kulit wajah dan spa.',
       tag: 'Praktik Kecantikan & Spa',
       img: 'assets/lab-kecantikan.jpg'
     },
     labor_dkv: {
-      title: 'Labor DKV (Desain Komunikasi Visual)',
+      title: 'Lab DKV (Desain Komunikasi Visual)',
       desc: 'Studio kreatif kedap suara dengan kamera video, pencahayaan fotografi profesional, layar hijau, serta komputer desain grafis dan penyuntingan video berkecepatan tinggi.',
       tag: 'Praktik Desain & Multimedia',
       img: 'assets/lab-dkv.jpg'
     },
     labor_mplb: {
-      title: 'Labor MPLB (Manajemen Perkantoran & Layanan Bisnis)',
+      title: 'Lab MPLB (Manajemen Perkantoran & Layanan Bisnis)',
       desc: 'Ruang simulasi kantor modern lengkap dengan perangkat kearsipan digital, korespondensi bisnis, layanan resepsionis, dan ruang rapat untuk praktik tata kelola perkantoran.',
       tag: 'Praktik Administrasi Perkantoran',
       img: 'assets/lab-mplb.jpg'
     },
     labor_akt: {
-      title: 'Labor AKT (Akuntansi & Keuangan Lembaga)',
+      title: 'Lab AKL (Akuntansi & Keuangan Lembaga)',
       desc: 'Laboratorium komputer akuntansi dan Bank Mini sekolah untuk melatih pembukuan digital (MYOB/Accurate), administrasi perpajakan, serta simulasi layanan teller perbankan.',
       tag: 'Praktik Akuntansi & Bank Mini',
       img: 'assets/lab-akl.jpg'
@@ -1494,8 +1511,23 @@ function initInquireModal() {
 
     const inquireForm = inquireModal.querySelector('form');
     if (inquireForm) {
+      // PERBAIKAN V3: validasi field wajib (termasuk isi spasi saja) & nomor WA
+      inquireForm.addEventListener('input', (ev) => {
+        if (ev.target && ev.target.setCustomValidity) ev.target.setCustomValidity('');
+      });
       inquireForm.addEventListener('submit', (e) => {
         e.preventDefault();
+        inquireForm.querySelectorAll('[required]').forEach(field => {
+          field.setCustomValidity(field.value.trim() ? '' : 'Kolom ini wajib diisi.');
+        });
+        const waField = inquireForm.querySelector('input[type="tel"]');
+        if (waField && waField.value.trim() && waField.value.replace(/\D/g, '').length < 9) {
+          waField.setCustomValidity('Masukkan nomor WhatsApp yang valid (minimal 9 angka).');
+        }
+        if (!inquireForm.checkValidity()) {
+          inquireForm.reportValidity();
+          return;
+        }
         const textInputs = inquireForm.querySelectorAll('input[type="text"]');
         const nama = textInputs[0]?.value.trim() || '-';
         const waPengirim = inquireForm.querySelector('input[type="tel"]')?.value.trim() || '-';
@@ -1514,12 +1546,22 @@ function initInquireModal() {
           `• Pertanyaan/Catatan: ${catatan}`
         ].join('\n');
 
+        // VERIFIKASI: ganti 6283106763095 ke nomor WhatsApp panitia PPDB resmi
         const waUrl = `https://wa.me/6283106763095?text=${encodeURIComponent(pesan)}`;
-        closeModal();
-        const opened = window.open(waUrl, '_blank', 'noopener');
-        if (!opened) {
+        const statusEl = document.getElementById('inquire-status');
+        if (statusEl) statusEl.textContent = 'Mengalihkan ke WhatsApp...';
+        const opened = window.open(waUrl, '_blank');
+        if (opened) {
+          try { opened.opener = null; } catch (err) { /* abaikan */ }
+        } else {
           window.location.href = waUrl;
+          return;
         }
+        setTimeout(() => {
+          closeModal();
+          if (statusEl) statusEl.textContent = '';
+          inquireForm.reset();
+        }, 1200);
       });
     }
   }
@@ -1912,4 +1954,116 @@ document.addEventListener('keydown', (e) => {
     const modal = document.getElementById(m);
     if (modal && modal.classList.contains('active')) document.getElementById(c)?.click();
   });
+});
+
+/* ============================================================================
+   PERBAIKAN V3 (7 DES 2026): TAHUN OTOMATIS, AGENDA LEWAT, KEBIJAKAN PRIVASI,
+   FOKUS MODAL, aria-expanded MENU
+   ============================================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  // 1. "15 Tahun" dst: tahun sekarang dikurangi tahun berdiri (2011)
+  const yearsEl = document.getElementById('about-years-count');
+  if (yearsEl) {
+    const since = parseInt(yearsEl.getAttribute('data-since'), 10) || 2011;
+    yearsEl.textContent = String(new Date().getFullYear() - since);
+  }
+
+  // 2. Agenda yang tanggalnya sudah lewat diberi class "past" (redup)
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  document.querySelectorAll('#bkk-section time[datetime]').forEach(t => {
+    const parts = (t.getAttribute('datetime') || '').split('-').map(Number);
+    if (parts.length !== 3) return;
+    const eventDay = new Date(parts[0], parts[1] - 1, parts[2]);
+    if (eventDay < today) {
+      const card = t.closest('.iszl-card') || t.parentElement;
+      if (card && !card.classList.contains('past')) {
+        card.classList.add('past');
+        const title = card.querySelector('h5');
+        if (title) title.insertAdjacentHTML('beforeend', '<span class="sr-only"> (sudah lewat)</span>');
+      }
+    }
+  });
+
+  // 3. Modal Kebijakan Privasi (pola sama dengan modal Visi & Misi)
+  const privModal = document.getElementById('privasi-modal');
+  const privClose = document.getElementById('btn-close-privasi-modal');
+  const anyOtherModalOpen = () => Array.from(document.querySelectorAll('.modal-overlay.active')).some(m => m !== privModal);
+  const openPriv = () => {
+    if (!privModal) return;
+    privModal.classList.add('active');
+    document.body.classList.add('overflow-hidden');
+    if (window.lenis) window.lenis.stop();
+    else if (iszlScroller?.stop) iszlScroller.stop();
+  };
+  const closePriv = () => {
+    if (!privModal) return;
+    privModal.classList.remove('active');
+    if (anyOtherModalOpen()) return; // mis. dibuka dari dalam formulir konsultasi
+    document.body.classList.remove('overflow-hidden');
+    if (window.lenis) window.lenis.start();
+    else if (iszlScroller?.start) iszlScroller.start();
+  };
+  document.querySelectorAll('.btn-open-privasi-modal').forEach(btn => {
+    btn.addEventListener('click', (e) => { e.preventDefault(); openPriv(); });
+  });
+  if (privClose) privClose.addEventListener('click', closePriv);
+  if (privModal) privModal.addEventListener('click', (e) => { if (e.target === privModal) closePriv(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && privModal?.classList.contains('active')) {
+      e.stopImmediatePropagation();
+      closePriv();
+    }
+  }, true);
+
+  // 4. Semua modal: role dialog, fokus ke tombol tutup saat dibuka,
+  //    fokus kembali ke tombol pemicu saat ditutup.
+  let lastPointerTrigger = null;
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest && e.target.closest('a, button');
+    if (t) lastPointerTrigger = t;
+  }, true);
+  const triggers = new WeakMap();
+  const isUsable = (el) => el && el.isConnected && !el.closest('.modal-overlay:not(.active)') && el.offsetParent !== null;
+  document.querySelectorAll('.modal-overlay').forEach(modal => {
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    let wasActive = modal.classList.contains('active');
+    new MutationObserver(() => {
+      const nowActive = modal.classList.contains('active');
+      if (nowActive === wasActive) return;
+      wasActive = nowActive;
+      if (nowActive) {
+        const active = document.activeElement;
+        triggers.set(modal, (active && active !== document.body && !modal.contains(active)) ? active : lastPointerTrigger);
+        const heading = modal.querySelector('h3');
+        if (heading) modal.setAttribute('aria-label', heading.textContent.trim());
+        setTimeout(() => {
+          const focusTarget = modal.querySelector('button, a[href], input, select, textarea');
+          if (focusTarget) focusTarget.focus({ preventScroll: true });
+        }, 60);
+      } else {
+        let back = triggers.get(modal);
+        // pemicu ada di modal lain yang sudah tertutup -> pakai pemicu modal itu
+        const parentModal = back && back.closest && back.closest('.modal-overlay');
+        if (parentModal && !parentModal.classList.contains('active')) back = triggers.get(parentModal);
+        if (isUsable(back)) back.focus({ preventScroll: true });
+      }
+    }).observe(modal, { attributes: true, attributeFilter: ['class'] });
+  });
+
+  // 5. Tombol menu HP: aria-expanded mengikuti drawer, fokus masuk & kembali
+  const drawer = document.getElementById('mobile-drawer');
+  const menuBtn = document.getElementById('btn-mobile-menu');
+  if (drawer && menuBtn) {
+    new MutationObserver(() => {
+      const open = !drawer.classList.contains('hidden');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        setTimeout(() => document.getElementById('btn-close-mobile-menu')?.focus({ preventScroll: true }), 60);
+      } else if (drawer.contains(document.activeElement) || document.activeElement === document.body) {
+        if (menuBtn.offsetParent !== null) menuBtn.focus({ preventScroll: true });
+      }
+    }).observe(drawer, { attributes: true, attributeFilter: ['class'] });
+  }
 });

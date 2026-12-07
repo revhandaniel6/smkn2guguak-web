@@ -1441,3 +1441,46 @@ section[id], div[id$="-section"], #about, #portal-bkk-box { scroll-margin-top: 1
 /* 7. Isi jendela detail jurusan tidak terpotong di atas */
 #program-detail-modal .modal-container { margin: auto; }
 #modal-program-content { padding-top: 0.5rem; }
+
+/* ==========================================================================
+   PERBAIKAN V3 (7 DES 2026): AKSESIBILITAS, AGENDA, KONTRAS
+   ========================================================================== */
+/* Skip-link: tersembunyi sampai difokus dengan keyboard */
+.skip-link {
+  position: fixed; top: 0.75rem; left: 0.75rem; z-index: 10000;
+  padding: 0.65rem 1rem; border-radius: 0.5rem;
+  background: #003d1c; color: #ffffff; font-weight: 700; font-size: 0.875rem;
+  transform: translateY(-200%); transition: transform 0.2s ease;
+}
+.skip-link:focus, .skip-link:focus-visible { transform: translateY(0); }
+#main-content:focus { outline: none; }
+
+/* Fokus keyboard yang jelas */
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid #D8AD0F;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Agenda yang sudah lewat: redup, tata letak tetap */
+.past { filter: grayscale(0.7) opacity(0.6); }
+
+/* Hormati pengaturan "kurangi animasi" untuk intro logo */
+@media (prefers-reduced-motion: reduce) {
+  #westbourne-intro-overlay { display: none !important; }
+  #westbourne-intro-overlay * { animation: none !important; transition: none !important; }
+}
+
+/* Kontras WCAG AA (min 4.5:1) untuk teks kecil di latar terang.
+   Palet sama, hanya nuansa teks dibuat sedikit lebih gelap. */
+html body span.text-stratford-gold-500,
+html body span.text-\[\#b88f05\],
+html body h4.text-\[\#b88f05\],
+html body .modal-container span.text-\[\#D8AD0F\] { color: #8a6a00; }
+html body span.text-\[\#00923F\],
+html body a.text-\[\#00923F\]:not(:hover),
+html body div.text-xs.text-\[\#00923F\] { color: #00843a; }
+html body .bg-\[\#00923F\]:not(:hover) { background-color: #00843a; }
+html body footer .text-slate-500 { color: #94a3b8; }
+#modal-program-content .text-slate-400 { color: #64748b; }

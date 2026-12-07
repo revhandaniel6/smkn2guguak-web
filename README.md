@@ -1,69 +1,91 @@
-# Website Profil & Portal Resmi SMKN 2 Guguak
+# Website SMK Negeri 2 Guguak (Prototipe)
+
 **SMK Negeri 2 Kecamatan Guguak, Kabupaten Lima Puluh Kota, Sumatera Barat**
 
-Website modern institusional ini telah dirombak dan diselaraskan secara komprehensif mengikuti standar desain **[Stratford Academy (stratford.org)](https://www.stratford.org/)**, sebuah institusi pendidikan terkemuka berstandar internasional, yang disesuaikan dengan identitas lokal dan kebutuhan vokasi SMKN 2 Guguak.
+> Situs ini adalah **prototipe proyek tim**, belum menjadi situs resmi sekolah.
+
+Tagline: **Unggul, Terampil & Berkarakter**
+Judul utama beranda: *Membentuk Generasi Unggul di Era Digital & Bisnis Global*
+
+Demo (GitHub Pages): https://revhandaniel6.github.io/smkn2guguak-web/
 
 ---
 
-## 🏛️ Karakteristik Desain Stratford.org yang Diimplementasikan
+## Isi situs
 
-1. **Stratford Utility & Action Funnel Bar (Bagian Paling Atas):**
-   * Bilah utilitas berwarna *Stratford Navy* (`#051021`) dengan tautan komunitas (*Portal Siswa, Guru, Bursa Kerja Khusus, Kalender Akademik*).
-   * Tiga tombol konversi khas Stratford di sudut kanan atas:
-     * **`INQUIRE`**: Membuka formulir pertanyaan & konsultasi minat bakat siswa baru.
-     * **`VISIT`**: Mengarahkan pengunjung ke tur fasilitas & kampus hijau.
-     * **`APPLY NOW`**: Tombol emas menuju gerbang pendaftaran PPDB online.
+**Beranda (`index.html`)**
+- Intro animasi logo (otomatis hilang saat halaman selesai dimuat, maksimal 3 detik; dilewati jika perangkat memakai pengaturan "kurangi animasi")
+- Hero dengan tombol Tanya Sekarang, Jelajahi Sekolah, dan Daftar PPDB 2026/2027
+- Kartu akses cepat: PPDB, Program Keahlian, BKK, dan Lingkungan Sekolah
+- Tentang Kami dengan Visi & Misi, profil pimpinan, dan statistik sekolah
+- **6 Program Keahlian**, masing-masing dengan jendela detail jurusan:
+  - PPLG (Pengembangan Perangkat Lunak & Gim)
+  - TJKT (Teknik Jaringan Komputer & Telekomunikasi)
+  - DKV (Desain Komunikasi Visual)
+  - AKL (Akuntansi & Keuangan Lembaga)
+  - MPLB (Manajemen Perkantoran & Layanan Bisnis)
+  - KDS (Kecantikan dan Spa)
+- Keunggulan sekolah, tur fasilitas (Lab PPLG, TJKT, KDS, DKV, MPLB, AKL), dan Prestasi
+- Kalender agenda (agenda yang sudah lewat otomatis diredupkan) dan Portal BKK
+- Formulir Konsultasi Pendaftaran. Situs ini statis dan tidak punya server, jadi isi formulir dibuka sebagai pesan WhatsApp.
+- Jendela PPDB, Visi & Misi, dan Kebijakan Privasi
 
-2. **Tipografi & Palet Warna Khas Stratford:**
-   * **Tipografi:** Menggunakan font Serif megah *Playfair Display* dan *Cinzel* untuk tajuk institusi, dipadukan dengan sans-serif modern *Plus Jakarta Sans*.
-   * **Palet Warna:** Perpaduan resmi *Stratford Navy Blue* (`#051021`, `#0a1c38`, `#0f2b54`), aksen *Imperial Gold* (`#c69214`, `#dca626`), dan putih bersih.
-
-3. **Hero Section Monumental:**
-   * Tagline: *"Welcome to SMK Negeri 2 Guguak — Where Excellence Takes Flight"*.
-   * Latar belakang visual kampus berskala sinematik dengan overlay gradasi elegan.
-   * Tiga tombol tindakan utama (*Inquire Today, Experience Campus, Apply for 2026/2027*).
-
-4. **Gateway Action Bar (Kartu Docking di Bawah Hero):**
-   * Empat kotak portal interaktif:
-     * **Admissions (PPDB Online)**
-     * **Academics (5 Program Keahlian)**
-     * **Industry & Careers (Bursa Kerja Khusus - BKK)**
-     * **Campus Life (Green Campus 12.120 m²)**
-
-5. **Excellence by the Numbers (At A Glance Bar):**
-   * Bilah statistik angka berlatar navy dengan divider vertikal khas Stratford:
-     * **1.250+** Siswa Aktif
-     * **5** Divisi Kejuruan Unggulan
-     * **94%** Serapan Lulusan (Bekerja, Kuliah, Wirausaha)
-     * **45+** Mitra Industri Resmi
-     * **100%** Sertifikasi Profesi BNSP
-
-6. **Academic Divisions Grid (PPLG, TJKT, DKV, AKL, MPLB):**
-   * Kartu visual besar dengan foto resolusi tinggi, tag divisi, dan tombol interaktif *"Explore Program"* yang memunculkan rincian silabus dan prospek karier.
-
-7. **Campus Stories & Calendar Editorial Layout:**
-   * Berita unggulan bergaya majalah editorial di sisi kiri dan feed kalender kegiatan dengan balok tanggal di sisi kanan.
-
-8. **"Take the Next Step" Banner & Institutional Footer:**
-   * Banner ajakan bertindak lebar berlatar navy gelap dengan tiga tombol *Inquire, Visit, Apply*, disusul direktori navigasi institusional 4 kolom lengkap.
+**Halaman Berita (`berita.html`)**: daftar berita dengan filter kategori dan kolom pencarian.
 
 ---
 
-## 📂 Struktur Berkas Proyek
+## Struktur berkas
 
 ```
 smkn2guguak-web/
 ├── assets/
-│   └── logo.png     # Logo resmi SMKN 2 Guguak (Bintang 8 Emas & Hijau)
-├── index.html       # Beranda lengkap dengan layout Stratford Academy
-├── style.css        # Desain CSS Stratford (Navy/Gold palette, cards, preloader)
-├── app.js           # Kontroler JS (Modal Inquire, Modal PPDB, Detail Jurusan, Tur)
-└── README.md        # Dokumentasi desain
+│   ├── logo.png
+│   ├── gedung-smkn2guguak.jpg
+│   ├── kepala-sekolah.jpg
+│   ├── suasana-sekolah.jpg
+│   ├── berita-terbaru.jpg
+│   ├── berita-lks.jpg
+│   ├── berita-pkl.webp
+│   ├── lab-pplg.jpg
+│   ├── lab-tkj.jpg
+│   ├── lab-dkv.jpg
+│   ├── lab-akl.jpg
+│   ├── lab-mplb.jpg
+│   └── lab-kecantikan.jpg
+├── penghargaan-uks-wide.jpg   # foto berita UKS (dipakai di berita.html)
+├── index.html                 # Beranda
+├── berita.html                # Halaman berita
+├── style.css                  # Gaya tambahan (di luar Tailwind)
+├── app.js                     # Interaksi: intro, menu, modal, tur fasilitas, formulir
+├── lenis.min.js               # Smooth scroll (lokal)
+├── lucide.min.js              # Ikon (lokal)
+└── README.md
 ```
+
+Semua path ditulis **relatif** (misalnya `assets/logo.png`, tanpa `/` di depan), karena situs berjalan di subfolder `/smkn2guguak-web/`. Nama file di GitHub Pages peka huruf besar/kecil: `Logo.png` dan `logo.png` dianggap file yang berbeda.
 
 ---
 
-## 🚀 Cara Menjalankan
+## Menjalankan di komputer
 
-Buka file **`index.html`** langsung melalui browser Google Chrome, Edge, atau browser default di Windows:
-`C:\Users\LENOVO\.gemini\antigravity\scratch\smkn2guguak-web\index.html`
+1. Download atau clone repo ini.
+2. Buka `index.html` di Chrome atau Edge. Bisa langsung dibuka dengan klik dua kali, atau lewat ekstensi *Live Server* di VS Code.
+
+Butuh koneksi internet untuk Tailwind CSS (CDN) dan Google Fonts.
+
+---
+
+## Cara publish (GitHub Pages)
+
+1. Buka repo di GitHub, lalu pilih **Add file → Upload files**.
+2. Seret **file-filenya langsung** (`index.html`, `style.css`, `app.js`, dan seterusnya), **jangan file .zip**. Kalau perlu, extract zip dulu di komputer.
+3. Klik **Commit changes** (di tampilan bahasa Indonesia: *Lakukan perubahan*).
+4. Untuk publish pertama kali: buka **Settings → Pages**, pilih *Deploy from a branch*, branch `main`, folder `/ (root)`, lalu **Save**.
+5. Tunggu 1–2 menit, lalu buka https://revhandaniel6.github.io/smkn2guguak-web/
+6. Kalau tampilan masih versi lama, tekan **Ctrl + Shift + R**. Nomor versi di `style.css?v=..` dan `app.js?v=..` di `index.html` juga perlu dinaikkan setiap kali file itu diubah.
+
+---
+
+## Catatan data
+
+Angka statistik, prestasi, akreditasi, dan nomor WhatsApp di situs ini masih perlu dikonfirmasi ke sekolah. Di kode, bagian tersebut ditandai komentar `<!-- VERIFIKASI ... -->`.
