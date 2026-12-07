@@ -172,8 +172,8 @@
         <!-- Tier 1: Quick Utility Bar -->
         <div class="flex items-center gap-5 text-xs font-medium text-slate-700">
           <button class="btn-open-portal-siswa-modal hover:text-emerald-700 font-semibold transition-colors cursor-pointer">Portal Siswa</button>
-          <a href="#berita-section" class="hover:text-emerald-700 transition-colors">Kalender</a>
-          <a href="#berita-section" class="hover:text-emerald-700 transition-colors">Berita dan Acara</a>
+          <a href="#bkk-section" class="hover:text-emerald-700 transition-colors">Kalender</a>
+          <a href="berita.html" class="hover:text-emerald-700 transition-colors">Berita dan Acara</a>
           <a href="#bkk-section" class="hover:text-emerald-700 transition-colors">Alumni & BKK</a>
           <button class="btn-open-ppdb-modal hover:text-emerald-700 font-semibold transition-colors cursor-pointer">PPDB Online</button>
           
@@ -289,7 +289,8 @@
           <a href="#fasilitas-section" onclick="window.closeSchoolMenu && window.closeSchoolMenu()" class="py-2.5 px-3 rounded-lg hover:bg-white/10 hover:text-emerald-400 transition-colors">Sekolah &amp; Fasilitas</a>
           <a href="#pillars-section" onclick="window.closeSchoolMenu && window.closeSchoolMenu()" class="py-2.5 px-3 rounded-lg hover:bg-white/10 hover:text-emerald-400 transition-colors">Keunggulan SMKN 2</a>
           <a href="#bkk-section" onclick="window.closeSchoolMenu && window.closeSchoolMenu()" class="py-2.5 px-3 rounded-lg hover:bg-white/10 hover:text-emerald-400 transition-colors">BKK &amp; Mitra Industri</a>
-          <a href="#berita-section" onclick="window.closeSchoolMenu && window.closeSchoolMenu()" class="py-2.5 px-3 rounded-lg hover:bg-white/10 hover:text-emerald-400 transition-colors">Berita &amp; Agenda</a>
+          <a href="berita.html" onclick="window.closeSchoolMenu && window.closeSchoolMenu()" class="py-2.5 px-3 rounded-lg hover:bg-white/10 hover:text-emerald-400 transition-colors">Berita Sekolah</a>
+          <a href="#bkk-section" onclick="window.closeSchoolMenu && window.closeSchoolMenu()" class="py-2.5 px-3 rounded-lg hover:bg-white/10 hover:text-emerald-400 transition-colors">Agenda Sekolah</a>
           <a href="#kontak-section" onclick="window.closeSchoolMenu && window.closeSchoolMenu()" class="py-2.5 px-3 rounded-lg hover:bg-white/10 hover:text-emerald-400 transition-colors">Kontak &amp; Lokasi</a>
           <button onclick="window.closeSchoolMenu && window.closeSchoolMenu()" class="btn-open-portal-siswa-modal py-2.5 px-3 rounded-lg hover:bg-white/10 hover:text-emerald-400 transition-colors text-left uppercase font-bold cursor-pointer">Portal Siswa</button>
         </div>
@@ -841,7 +842,7 @@
               <div>
                 <span class="text-[10px] font-bold text-amber-400 uppercase">Kreatif DKV</span>
                 <h4 class="text-sm font-bold text-white leading-snug mt-0.5">Produksi Konten Media Kreatif Studio DKV</h4>
-                <a href="#berita-section" class="text-[11px] text-stratford-gold-400 font-semibold mt-1 inline-block">Baca Selengkapnya →</a>
+                <a href="berita.html" class="text-[11px] text-stratford-gold-400 font-semibold mt-1 inline-block hover:underline">Buka Halaman Berita →</a>
               </div>
             </div>
           </div>
@@ -1277,10 +1278,10 @@
           </p>
         </div>
         <div class="mt-4 md:mt-0">
-          <button type="button" id="btn-lihat-berita-prestasi" class="text-xs sm:text-sm uppercase tracking-wider font-bold text-[#00923F] hover:text-[#004d22] flex items-center gap-1 cursor-pointer">
+          <a href="berita.html?kategori=prestasi" class="text-xs sm:text-sm uppercase tracking-wider font-bold text-[#00923F] hover:text-[#004d22] inline-flex items-center gap-1 cursor-pointer">
             <span>Lihat Berita Prestasi</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </button>
+          </a>
         </div>
       </div>
 
@@ -1336,133 +1337,72 @@
     </section>
 
     <!-- ========================================================================
-         10. STRATFORD NEWS & EVENTS EDITORIAL SECTION
+         10. KALENDER AGENDA & PORTAL BKK (BERITA TERPISAH KE berita.html)
          ======================================================================== -->
-    <section id="berita-section" class="py-20 bg-slate-100/60 border-t border-slate-200">
-      <div class="max-w-7xl mx-auto px-4 md:px-8 iszl-reveal">
-        
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          
-          <!-- Column Left: News & Stories (Stratford Editorial Style) -->
-          <div class="lg:col-span-7 space-y-6">
-            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
-              <div>
-                <span class="text-stratford-gold-500 font-crest text-xs font-bold uppercase tracking-wider">Kabar Sekolah</span>
-                <h3 class="text-2xl font-bold font-serif text-stratford-navy-950">Berita &amp; Informasi Terbaru</h3>
-              </div>
-              <button type="button" id="btn-lihat-semua-berita" class="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#00923F] hover:text-[#004d22] cursor-pointer">
-                Lihat Semua Berita →
-              </button>
-            </div>
-
-            <div class="space-y-5 iszl-stagger-group">
-              <!-- Featured Story 1 -->
-              <article class="stratford-news-card iszl-stagger-item iszl-card p-5 flex flex-col sm:flex-row gap-5 cursor-pointer" data-news="pkl">
-                <img src="assets/berita-pkl.webp" alt="Pelepasan Siswa PKL SMKN 2 Guguak" class="w-full sm:w-48 h-36 object-cover object-center rounded shrink-0">
-                <div class="flex flex-col justify-between">
-                  <div>
-                    <div class="flex items-center gap-2 text-xs text-slate-400 mb-1.5">
-                      <span class="text-stratford-navy-700 font-bold uppercase text-[10px]">Kemitraan DUDI</span>
-                      <span>•</span>
-                      <span>20 November 2026</span>
-                    </div>
-                    <h4 class="font-bold text-stratford-navy-950 text-base leading-snug hover:text-stratford-gold-500 transition-colors">
-                      Pelepasan 180 Siswa Praktik Kerja Lapangan (PKL) ke Instansi Pemerintah &amp; Industri Mitra
-                    </h4>
-                    <p class="text-slate-600 text-sm mt-2 line-clamp-2">
-                      SMKN 2 Guguak menerjunkan siswa ke Pengadilan Tata Usaha Negara, perbankan, dan perusahaan teknologi di Sumatera Barat dan Riau.
-                    </p>
-                  </div>
-                  <button type="button" class="btn-open-news text-sm font-bold text-[#00923F] hover:text-[#004d22] mt-2 inline-flex items-center gap-1 hover:underline cursor-pointer w-fit" data-news="pkl">Baca Selengkapnya →</button>
-                </div>
-              </article>
-
-              <!-- Featured Story 2 -->
-              <article class="stratford-news-card iszl-stagger-item iszl-card p-5 flex flex-col sm:flex-row gap-5 cursor-pointer" data-news="lks">
-                <img src="assets/berita-lks.jpg" alt="Kontingen LKS SMKN 2 Guguak" class="w-full sm:w-48 h-36 object-cover object-center rounded shrink-0">
-                <div class="flex flex-col justify-between">
-                  <div>
-                    <div class="flex items-center gap-2 text-xs text-slate-400 mb-1.5">
-                      <span class="text-stratford-gold-500 font-bold uppercase text-[10px]">Prestasi Siswa</span>
-                      <span>•</span>
-                      <span>14 November 2026</span>
-                    </div>
-                    <h4 class="font-bold text-stratford-navy-950 text-base leading-snug hover:text-stratford-gold-500 transition-colors">
-                      Kontingen SMKN 2 Guguak Raih Juara 1 LKS Bidang Web Technologies Tingkat Kabupaten
-                    </h4>
-                    <p class="text-slate-600 text-sm mt-2 line-clamp-2">
-                      Prestasi membanggakan kembali diraih jurusan PPLG yang berhasil mengamankan tiket menuju LKS Provinsi Sumatera Barat.
-                    </p>
-                  </div>
-                  <button type="button" class="btn-open-news text-sm font-bold text-[#00923F] hover:text-[#004d22] mt-2 inline-flex items-center gap-1 hover:underline cursor-pointer w-fit" data-news="lks">Baca Selengkapnya →</button>
-                </div>
-              </article>
-            </div>
+    <section id="bkk-section" class="py-20 bg-slate-100/60 border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 md:px-8 iszl-reveal space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-slate-200 pb-4 gap-3">
+          <div>
+            <span class="text-stratford-gold-500 font-crest text-xs font-bold uppercase tracking-wider">Kalender Sekolah</span>
+            <h3 class="text-2xl md:text-3xl font-bold font-serif text-stratford-navy-950">Agenda Mendatang &amp; Portal BKK</h3>
           </div>
-
-          <!-- Column Right: Stratford Calendar Feed -->
-          <div class="lg:col-span-5 space-y-6" id="bkk-section">
-            <div class="border-b border-slate-200 pb-3">
-              <span class="text-stratford-gold-500 font-crest text-xs font-bold uppercase tracking-wider">Kalender Sekolah</span>
-              <h3 class="text-2xl font-bold font-serif text-stratford-navy-950">Agenda Mendatang</h3>
-            </div>
-
-            <div class="space-y-4 iszl-stagger-group">
-              <!-- Event 1 -->
-              <div class="bg-white p-4 rounded border border-slate-200 flex items-start gap-4 hover:border-stratford-gold-500 transition-colors shadow-sm iszl-stagger-item iszl-card">
-                <div class="stratford-date-badge shrink-0">
-                  <span class="block text-[10px] uppercase font-bold text-stratford-gold-300 font-crest">DES</span>
-                  <span class="block text-2xl font-extrabold font-serif">08</span>
-                </div>
-                <div>
-                  <span class="text-[10px] font-bold text-stratford-gold-500 uppercase tracking-wider">Akademik</span>
-                  <h5 class="font-bold text-stratford-navy-950 text-sm mt-0.5">Penilaian Akhir Semester Ganjil 2026/2027 Berbasis Komputer</h5>
-                  <p class="text-xs text-slate-500 mt-1">Ujian serentak di lab komputer sekolah.</p>
-                </div>
-              </div>
-
-              <!-- Event 2 -->
-              <div class="bg-white p-4 rounded border border-slate-200 flex items-start gap-4 hover:border-stratford-gold-500 transition-colors shadow-sm iszl-stagger-item iszl-card">
-                <div class="stratford-date-badge shrink-0">
-                  <span class="block text-[10px] uppercase font-bold text-stratford-gold-300 font-crest">DES</span>
-                  <span class="block text-2xl font-extrabold font-serif">20</span>
-                </div>
-                <div>
-                  <span class="text-[10px] font-bold text-stratford-gold-500 uppercase tracking-wider">Karier Alumni</span>
-                  <h5 class="font-bold text-stratford-navy-950 text-sm mt-0.5">Bursa Kerja &amp; Wawancara Langsung BKK</h5>
-                  <p class="text-xs text-slate-500 mt-1">Rekrutmen langsung bersama 12 perusahaan rekanan.</p>
-                </div>
-              </div>
-
-              <!-- Event 3 -->
-              <div class="bg-white p-4 rounded border border-slate-200 flex items-start gap-4 hover:border-stratford-gold-500 transition-colors shadow-sm iszl-stagger-item iszl-card">
-                <div class="stratford-date-badge shrink-0">
-                  <span class="block text-[10px] uppercase font-bold text-stratford-gold-300 font-crest">JAN</span>
-                  <span class="block text-2xl font-extrabold font-serif">10</span>
-                </div>
-                <div>
-                  <span class="text-[10px] font-bold text-stratford-gold-500 uppercase tracking-wider">Sosialisasi PPDB</span>
-                  <h5 class="font-bold text-stratford-navy-950 text-sm mt-0.5">Pameran Pendidikan &amp; Sosialisasi PPDB Tahun Pelajaran 2027</h5>
-                  <p class="text-xs text-slate-500 mt-1">Kunjungan terbuka untuk siswa SMP/MTs se-Kabupaten.</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- BKK Box Banner (Harmonized Emerald & Gold) -->
-            <div id="portal-bkk-box" class="bg-stratford-navy-950 text-white p-6 rounded border-l-4 border-emerald-500 shadow-md flex items-center justify-between iszl-reveal">
-              <div>
-                <h5 class="font-bold text-sm uppercase tracking-wider text-stratford-gold-400 font-crest">Portal BKK & Alumni</h5>
-                <p class="text-xs text-slate-300 mt-1">Penelusuran tamatan dan registrasi mitra DUDI baru.</p>
-              </div>
-              <a href="#kontak-section" class="px-4 py-2 bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-bold text-xs uppercase tracking-wider rounded transition-all shrink-0 shadow-md">
-                Akses BKK
-              </a>
-            </div>
-
-          </div>
-
+          <a href="berita.html" class="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#00923F] hover:text-[#004d22] inline-flex items-center gap-1.5">
+            <span>Kunjungi Halaman Berita Sekolah</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
         </div>
 
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 iszl-stagger-group">
+          <!-- Event 1 -->
+          <div class="bg-white p-5 rounded-lg border border-slate-200 flex items-start gap-4 hover:border-stratford-gold-500 transition-colors shadow-sm iszl-stagger-item iszl-card">
+            <div class="stratford-date-badge shrink-0">
+              <span class="block text-[10px] uppercase font-bold text-stratford-gold-300 font-crest">DES</span>
+              <span class="block text-2xl font-extrabold font-serif">08</span>
+            </div>
+            <div>
+              <span class="text-[10px] font-bold text-stratford-gold-500 uppercase tracking-wider">Akademik</span>
+              <h5 class="font-bold text-stratford-navy-950 text-sm mt-0.5">Penilaian Akhir Semester Ganjil 2026/2027 Berbasis Komputer</h5>
+              <p class="text-xs text-slate-500 mt-1">Ujian serentak di lab komputer sekolah.</p>
+            </div>
+          </div>
+
+          <!-- Event 2 -->
+          <div class="bg-white p-5 rounded-lg border border-slate-200 flex items-start gap-4 hover:border-stratford-gold-500 transition-colors shadow-sm iszl-stagger-item iszl-card">
+            <div class="stratford-date-badge shrink-0">
+              <span class="block text-[10px] uppercase font-bold text-stratford-gold-300 font-crest">DES</span>
+              <span class="block text-2xl font-extrabold font-serif">20</span>
+            </div>
+            <div>
+              <span class="text-[10px] font-bold text-stratford-gold-500 uppercase tracking-wider">Karier Alumni</span>
+              <h5 class="font-bold text-stratford-navy-950 text-sm mt-0.5">Bursa Kerja &amp; Wawancara Langsung BKK</h5>
+              <p class="text-xs text-slate-500 mt-1">Rekrutmen langsung bersama 12 perusahaan rekanan.</p>
+            </div>
+          </div>
+
+          <!-- Event 3 -->
+          <div class="bg-white p-5 rounded-lg border border-slate-200 flex items-start gap-4 hover:border-stratford-gold-500 transition-colors shadow-sm iszl-stagger-item iszl-card">
+            <div class="stratford-date-badge shrink-0">
+              <span class="block text-[10px] uppercase font-bold text-stratford-gold-300 font-crest">JAN</span>
+              <span class="block text-2xl font-extrabold font-serif">10</span>
+            </div>
+            <div>
+              <span class="text-[10px] font-bold text-stratford-gold-500 uppercase tracking-wider">Sosialisasi PPDB</span>
+              <h5 class="font-bold text-stratford-navy-950 text-sm mt-0.5">Pameran Pendidikan &amp; Sosialisasi PPDB Tahun Pelajaran 2027</h5>
+              <p class="text-xs text-slate-500 mt-1">Kunjungan terbuka untuk siswa SMP/MTs se-Kabupaten.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- BKK Box Banner (Harmonized Emerald & Gold) -->
+        <div id="portal-bkk-box" class="bg-stratford-navy-950 text-white p-6 rounded-xl border-l-4 border-emerald-500 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 iszl-reveal">
+          <div>
+            <h5 class="font-bold text-sm uppercase tracking-wider text-stratford-gold-400 font-crest">Portal BKK &amp; Alumni</h5>
+            <p class="text-sm text-slate-300 mt-1">Penelusuran tamatan dan registrasi mitra DUDI baru.</p>
+          </div>
+          <a href="#kontak-section" class="px-5 py-2.5 bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-bold text-xs uppercase tracking-wider rounded transition-all shrink-0 shadow-md">
+            Akses BKK
+          </a>
+        </div>
       </div>
     </section>
 

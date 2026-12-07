@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Berita &amp; Informasi Sekolah | SMKN 2 Guguak</title>
+  <meta name="description" content="Portal berita resmi, prestasi siswa, kegiatan vokasi, dan informasi terbaru SMK Negeri 2 Guguak, Kabupaten Lima Puluh Kota, Sumatera Barat.">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            stratford: {
+              navy: {
+                950: '#022617',
+                900: '#003d1c',
+                800: '#005a27',
+                700: '#007734'
+              },
+              gold: {
+                500: '#D8AD0F',
+                400: '#f5c829',
+                300: '#fde047',
+                100: '#fef3c7'
+              },
+              forest: {
+                950: '#022617',
+                900: '#003d1c',
+                800: '#005a27',
+                700: '#007734',
+                600: '#00923F',
+                500: '#00b04c',
+                100: '#d1fae5'
+              }
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            crest: ['"Cinzel"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="lucide.min.js"></script>
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased">
+
+  <!-- Header -->
+  <header class="sticky top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-emerald-900/10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white p-1 shadow-md flex items-center justify-center shrink-0 border border-slate-200 group-hover:scale-105 transition-transform">
+          <img src="assets/logo.png" alt="Logo Resmi SMKN 2 Guguak" class="w-full h-full object-contain">
+        </div>
+        <div class="flex flex-col">
+          <span class="text-sm sm:text-lg font-black tracking-tight text-[#004d22] uppercase leading-none group-hover:text-[#00923F] transition-colors">
+            SMK NEGERI 2
+          </span>
+          <span class="text-[11px] sm:text-xs font-extrabold tracking-widest text-[#006e30] uppercase leading-tight mt-0.5">
+            GUGUAK
+          </span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-[13px] font-extrabold uppercase tracking-wider text-[#004d22]">
+        <a href="index.html" class="hover:text-[#00923F] transition-colors py-1">Beranda</a>
+        <a href="berita.html" class="text-[#00923F] border-b-2 border-[#D8AD0F] py-1">Berita Sekolah</a>
+        <a href="index.html#prestasi-section" class="hover:text-[#00923F] transition-colors py-1">Prestasi</a>
+        <a href="index.html#academics-section" class="hover:text-[#00923F] transition-colors py-1">Program Keahlian</a>
+        <a href="index.html#bkk-section" class="hover:text-[#00923F] transition-colors py-1">Agenda &amp; BKK</a>
+        <a href="index.html#kontak-section" class="hover:text-[#00923F] transition-colors py-1">Kontak</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="index.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#00923F] hover:bg-[#007a34] text-white font-bold text-xs uppercase tracking-wider shadow-sm transition-colors">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+          <span>Beranda</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Hero Banner -->
+  <section class="relative bg-gradient-to-br from-[#022617] via-[#003d1c] to-[#005a27] text-white py-14 sm:py-20 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="flex items-center gap-2 text-xs font-semibold text-emerald-200/90 mb-3">
+        <a href="index.html" class="hover:text-white transition-colors">Beranda</a>
+        <span>/</span>
+        <span class="text-[#D8AD0F]">Berita &amp; Informasi</span>
+      </div>
+      <span class="text-[#D8AD0F] font-crest text-xs font-bold uppercase tracking-[0.2em] block mb-2">
+        Kabar Resmi Sekolah
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-bold font-serif text-white leading-tight max-w-3xl">
+        Berita, Prestasi &amp; Kegiatan SMKN 2 Guguak
+      </h1>
+      <p class="text-slate-200 text-sm sm:text-base mt-3 max-w-2xl leading-relaxed">
+        Ikuti informasi terbaru seputar kegiatan praktik siswa, prestasi LKS, kemitraan dunia industri (DUDI), dan pengumuman resmi sekolah.
+      </p>
+    </div>
+  </section>
+
+  <!-- Filter & Search Controls -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20">
+    <div class="bg-white rounded-xl shadow-lg border border-slate-200 p-4 sm:p-5 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+      <!-- Category Pills -->
+      <div class="flex flex-wrap items-center gap-2" id="news-filter-bar">
+        <button type="button" data-filter="all" class="news-filter-btn active px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-[#00923F] text-white transition-colors cursor-pointer">
+          Semua Berita
+        </button>
+        <button type="button" data-filter="prestasi" class="news-filter-btn px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-slate-100 hover:bg-emerald-50 text-slate-700 transition-colors cursor-pointer">
+          Prestasi &amp; Penghargaan
+        </button>
+        <button type="button" data-filter="dudi" class="news-filter-btn px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-slate-100 hover:bg-emerald-50 text-slate-700 transition-colors cursor-pointer">
+          Kemitraan &amp; PKL
+        </button>
+        <button type="button" data-filter="kegiatan" class="news-filter-btn px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-slate-100 hover:bg-emerald-50 text-slate-700 transition-colors cursor-pointer">
+          Kegiatan Sekolah
+        </button>
+      </div>
+
+      <!-- Search Input -->
+      <div class="relative w-full lg:w-72">
+        <input type="text" id="news-search-input" placeholder="Cari berita atau kata kunci..." class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-[#00923F] focus:ring-1 focus:ring-[#00923F]">
+        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- News Grid -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 gap-7">
+      <!-- Populated dynamically from NEWS_DATA -->
+    </div>
+    <div id="news-empty-state" class="hidden text-center py-16 bg-white rounded-xl border border-slate-200">
+      <p class="text-slate-600 text-base font-semibold">Tidak ada berita yang cocok dengan pencarian Anda.</p>
+      <button type="button" id="btn-reset-news-filter" class="mt-4 px-5 py-2.5 rounded-lg bg-[#00923F] text-white text-xs font-bold uppercase tracking-wider cursor-pointer">
+        Tampilkan Semua Berita
+      </button>
+    </div>
+  </main>
+
+  <!-- Article Reader Modal -->
+  <div id="news-detail-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="modal-container bg-white w-full max-w-2xl max-h-[85vh] rounded-xl overflow-y-auto shadow-2xl relative">
+      <button id="btn-close-news-modal" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/95 hover:bg-slate-100 text-slate-700 flex items-center justify-center transition-colors z-20 shadow cursor-pointer" aria-label="Tutup Berita">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div id="modal-news-content"></div>
+    </div>
+  </div>
+
+  <!-- Official Footer -->
+  <footer class="bg-stratford-navy-950 text-slate-300 border-t-4 border-stratford-gold-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-full bg-white p-1.5 shadow flex items-center justify-center shrink-0">
+          <img src="assets/logo.png" alt="Logo Resmi SMKN 2 Guguak" class="w-full h-full object-contain">
+        </div>
+        <div>
+          <h3 class="text-lg font-bold font-serif text-white">SMK NEGERI 2 GUGUAK</h3>
+          <p class="text-xs text-[#D8AD0F] font-crest">Unggul, Terampil &amp; Berkarakter • Akreditasi A</p>
+        </div>
+      </div>
+
+      <div class="text-sm text-slate-300 space-y-1">
+        <p>Jl. Tuanku Nan Biru, Nagari VII Koto Talago, Kec. Guguak, Kab. Lima Puluh Kota</p>
+        <p>
+          WhatsApp:
+          <a href="https://wa.me/6283106763095?text=Halo%20SMKN%202%20Guguak,%20saya%20ingin%20bertanya%20mengenai%20informasi%20sekolah." target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline font-semibold">+62 831-0676-3095</a>
+          • Email: info@smkn2guguak.sch.id
+        </p>
+      </div>
+    </div>
+    <div class="border-t border-emerald-900/40 py-5 text-center text-xs text-slate-500">
+      © 2026 SMK Negeri 2 Guguak. Seluruh Hak Cipta Dilindungi.
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    const NEWS_LIST = [
+      {
+        id: 'pkl',
+        filter: 'dudi',
+        category: 'Kemitraan DUDI',
+        date: '20 November 2026',
+        title: 'Pelepasan 180 Siswa Praktik Kerja Lapangan (PKL) ke Instansi Pemerintah & Industri Mitra',
+        image: 'assets/berita-pkl.webp',
+        summary: 'SMKN 2 Guguak menerjunkan siswa ke Pengadilan Tata Usaha Negara, perbankan, dan perusahaan teknologi di Sumatera Barat dan Riau.',
+        paragraphs: [
+          'SMK Negeri 2 Guguak resmi melepas 180 peserta didik kelas XI dan XII dari enam konsentrasi keahlian (PPLG, TJKT, DKV, AKL, MPLB, dan KDS) untuk mengikuti program Praktik Kerja Lapangan (PKL) di berbagai instansi pemerintah dan perusahaan mitra di Sumatera Barat dan Riau.',
+          'Penempatan PKL tahun ini mencakup Pengadilan Tata Usaha Negara (PTUN), lembaga perbankan daerah, kantor pemerintahan Kabupaten Lima Puluh Kota, perusahaan teknologi informasi, studio kreatif, serta usaha kecantikan dan spa profesional.',
+          'Kepala SMKN 2 Guguak menekankan bahwa program PKL bukan sekadar memenuhi kurikulum, melainkan jembatan nyata bagi siswa untuk merasakan ritme kerja profesional, membangun kedisiplinan, dan membuka peluang rekrutmen langsung setelah lulus melalui Bursa Kerja Khusus (BKK).'
+        ]
+      },
+      {
+        id: 'lks',
+        filter: 'prestasi',
+        category: 'Prestasi Siswa',
+        date: '14 November 2026',
+        title: 'Kontingen SMKN 2 Guguak Raih Juara 1 LKS Bidang Web Technologies Tingkat Kabupaten',
+        image: 'assets/berita-lks.jpg',
+        summary: 'Prestasi membanggakan kembali diraih jurusan PPLG yang berhasil mengamankan tiket menuju LKS Provinsi Sumatera Barat.',
+        paragraphs: [
+          'Prestasi membanggakan kembali ditorehkan oleh siswa jurusan Pengembangan Perangkat Lunak dan Gim (PPLG) SMKN 2 Guguak yang berhasil meraih Juara 1 pada ajang Lomba Kompetensi Siswa (LKS) bidang Web Technologies tingkat Kabupaten Lima Puluh Kota.',
+          'Dalam kompetisi tersebut, peserta ditantang membangun aplikasi web responsif secara penuh mulai dari perancangan antarmuka modern, logika back-end, hingga integrasi basis data dalam batas waktu yang ketat.',
+          'Dengan kemenangan ini, kontingen SMKN 2 Guguak resmi melaju mewakili Kabupaten Lima Puluh Kota ke tingkat Provinsi Sumatera Barat dengan pendampingan intensif dari guru produktif RPL dan praktisi industri mitra.'
+        ]
+      },
+      {
+        id: 'uks',
+        filter: 'prestasi',
+        category: 'Penghargaan Provinsi',
+        date: '02 Mei 2025',
+        title: 'SMKN 2 Guguak Terima Penghargaan Sekolah UKS Strata Optimal dari Gubernur Sumbar',
+        image: 'assets/gedung-smkn2guguak.jpg',
+        summary: 'Penghargaan Sekolah Strata Optimal diserahkan langsung oleh Gubernur Sumatera Barat pada momentum Hari Pendidikan Nasional.',
+        paragraphs: [
+          'SMK Negeri 2 Guguak kembali mengharumkan nama Kabupaten Lima Puluh Kota dengan meraih penghargaan predikat Sekolah UKS Strata Optimal tingkat Provinsi Sumatera Barat.',
+          'Penghargaan tersebut diserahkan langsung oleh Gubernur Sumatera Barat pada momentum peringatan Hari Pendidikan Nasional sebagai bentuk apresiasi atas pembinaan kesehatan lingkungan, kebersihan ruang praktik, dan budaya sekolah sehat.',
+          'Lingkungan sekolah yang asri di Nagari VII Koto Talago terus dijaga bersama seluruh warga sekolah demi menciptakan suasana belajar yang sehat, aman, dan produktif.'
+        ]
+      },
+      {
+        id: 'industri',
+        filter: 'kegiatan',
+        category: 'Kegiatan Sekolah',
+        date: '28 Oktober 2026',
+        title: 'SMKN 2 Guguak Perkuat Kurikulum Teaching Factory dan Sertifikasi Profesi BNSP',
+        image: 'assets/berita-terbaru.jpg',
+        summary: 'Penerapan kurikulum berbasis Teaching Factory dan uji kompetensi LSP-P1 memastikan lulusan siap bersaing di dunia kerja.',
+        paragraphs: [
+          'Dalam rangka meningkatkan kesiapan kerja lulusan, SMKN 2 Guguak terus memperkuat pembelajaran berbasis Teaching Factory (TeFa) di seluruh laboratorium kejuruan, mulai dari Labor RPL, Labor TKJ, Studio DKV, Bank Mini AKL, Labor MPLB, hingga Labor KDS.',
+          'Setiap peserta didik dibekali proyek nyata standar industri serta mengikuti uji sertifikasi kompetensi melalui Lembaga Sertifikasi Profesi (LSP-P1) dan BNSP sesuai bidang keahlian masing-masing.',
+          'Langkah ini selaras dengan visi sekolah untuk mencetak SDM profesional di era global yang unggul dalam penguasaan IPTEK serta berkarakter kuat berlandaskan IMTAQ.'
+        ]
+      }
+    ];
+
+    const newsGrid = document.getElementById('news-grid');
+    const emptyState = document.getElementById('news-empty-state');
+    const filterBtns = document.querySelectorAll('.news-filter-btn');
+    const searchInput = document.getElementById('news-search-input');
+    const resetBtn = document.getElementById('btn-reset-news-filter');
+    const newsModal = document.getElementById('news-detail-modal');
+    const modalContent = document.getElementById('modal-news-content');
+    const closeModalBtn = document.getElementById('btn-close-news-modal');
+
+    let activeFilter = 'all';
+    let searchQuery = '';
+
+    function openArticle(id) {
+      const item = NEWS_LIST.find(n => n.id === id);
+      if (!item) return;
+
+      modalContent.innerHTML = `
+        <div class="w-full h-56 sm:h-64 overflow-hidden bg-slate-100">
+          <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover">
+        </div>
+        <div class="p-6 md:p-8">
+          <div class="flex items-center gap-2 text-xs text-slate-500 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-[#00923F]/10 text-[#00923F] font-bold uppercase tracking-wider">${item.category}</span>
+            <span>•</span>
+            <span>${item.date}</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold font-serif text-[#004d22] leading-snug mb-4">${item.title}</h2>
+          <div class="space-y-3.5 text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+            ${item.paragraphs.map(p => `<p>${p}</p>`).join('')}
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span>Humas &amp; Dokumentasi SMKN 2 Guguak</span>
+            <button type="button" onclick="closeArticle()" class="px-4 py-2 rounded-lg bg-[#00923F] hover:bg-[#007a34] text-white font-bold uppercase tracking-wider cursor-pointer">
+              Tutup Berita
+            </button>
+          </div>
+        </div>
+      `;
+      newsModal.classList.add('active');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeArticle() {
+      newsModal.classList.remove('active');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function renderNews() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = NEWS_LIST.filter(item => {
+        const matchCat = activeFilter === 'all' || item.filter === activeFilter;
+        const matchSearch = !q || item.title.toLowerCase().includes(q) || item.summary.toLowerCase().includes(q) || item.category.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        newsGrid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      newsGrid.innerHTML = filtered.map(item => `
+        <article class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl hover:border-[#D8AD0F] transition-all flex flex-col cursor-pointer" data-article-id="${item.id}">
+          <div class="h-56 overflow-hidden bg-slate-100">
+            <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 text-xs text-slate-500 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-[#00923F]/10 text-[#00923F] font-bold uppercase tracking-wider text-[11px]">${item.category}</span>
+                <span>•</span>
+                <span>${item.date}</span>
+              </div>
+              <h2 class="text-lg sm:text-xl font-bold font-serif text-[#004d22] leading-snug mb-2.5">${item.title}</h2>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">${item.summary}</p>
+            </div>
+            <button type="button" class="text-sm font-bold text-[#00923F] hover:text-[#004d22] inline-flex items-center gap-1 hover:underline w-fit cursor-pointer">
+              <span>Baca Selengkapnya →</span>
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      newsGrid.querySelectorAll('[data-article-id]').forEach(card => {
+        card.addEventListener('click', () => openArticle(card.getAttribute('data-article-id')));
+      });
+    }
+
+    function setActiveFilter(filter) {
+      activeFilter = filter;
+      filterBtns.forEach(btn => {
+        const isMatch = btn.getAttribute('data-filter') === filter;
+        btn.classList.toggle('bg-[#00923F]', isMatch);
+        btn.classList.toggle('text-white', isMatch);
+        btn.classList.toggle('bg-slate-100', !isMatch);
+        btn.classList.toggle('text-slate-700', !isMatch);
+      });
+      renderNews();
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => setActiveFilter(btn.getAttribute('data-filter')));
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderNews();
+    });
+
+    resetBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInput.value = '';
+      setActiveFilter('all');
+    });
+
+    closeModalBtn.addEventListener('click', closeArticle);
+    newsModal.addEventListener('click', (e) => {
+      if (e.target === newsModal) closeArticle();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && newsModal.classList.contains('active')) closeArticle();
+    });
+
+    // Apply URL query parameters (e.g., ?kategori=prestasi or ?artikel=lks)
+    const params = new URLSearchParams(window.location.search);
+    const katParam = params.get('kategori');
+    if (katParam && ['all', 'prestasi', 'dudi', 'kegiatan'].includes(katParam)) {
+      setActiveFilter(katParam);
+    } else {
+      renderNews();
+    }
+    const artParam = params.get('artikel');
+    if (artParam) {
+      openArticle(artParam);
+    }
+  </script>
+</body>
+</html>
