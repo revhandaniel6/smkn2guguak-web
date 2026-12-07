@@ -1549,3 +1549,20 @@ html body footer .text-slate-500 { color: #94a3b8; }
   }
   #hero-content { padding-left: 4rem; padding-right: 4rem; }
 }
+
+
+/* v4b — sisa perbaikan dari uji ulang */
+/* Nama sekolah di header tidak terpotong jadi dua baris di HP */
+#site-header a[href="index.html"] .flex-col span { white-space: nowrap; }
+/* Angka persen di tombol kembali ke atas disembunyikan juga di tablet */
+@media (max-width: 1023px) {
+  #btn-back-to-top { padding: 0.6rem; gap: 0; }
+  #btn-back-to-top #scroll-percentage { display: none; }
+}
+/* Laptop & tablet miring: tombol samping baru muncul setelah melewati judul hero,
+   jadi tidak pernah menutupi huruf judul */
+@media (min-width: 1024px) and (max-width: 1599px) {
+  #stratford-side-dock:not(.dock-scrolled) {
+    opacity: 0; pointer-events: none; visibility: hidden;
+  }
+}
