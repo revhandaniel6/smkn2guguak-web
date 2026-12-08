@@ -1,3 +1,4 @@
+/* v5 (8 Des 2026): versi app.js?v=33 — kelas tombol & ukuran huruf diseragamkan, aman dipakai di profil.html */
 /**
  * ============================================================================
  * SMK NEGERI 2 KEC. GUGUAK - INTERACTIVE APPLICATION CONTROLLER
@@ -449,7 +450,7 @@ function initProgramFilterAndModal() {
         <div class="p-6 md:p-8">
           <div class="flex items-start justify-between border-b border-slate-100 pb-5">
             <div>
-              <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-semibold rounded-full mb-2">
+              <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-800 text-sm font-semibold rounded-full mb-2">
                 ${data.category}
               </span>
               <h3 class="text-2xl md:text-3xl font-bold text-slate-900 font-serif-title">${data.title}</h3>
@@ -459,7 +460,7 @@ function initProgramFilterAndModal() {
 
           <div class="mt-6 space-y-6">
             <div>
-              <h4 class="text-sm uppercase tracking-wider text-slate-400 font-semibold mb-2">Deskripsi Program</h4>
+              <h4 class="text-sm text-slate-400 font-semibold mb-2">Deskripsi Program</h4>
               <p class="text-slate-700 leading-relaxed">${data.description}</p>
             </div>
 
@@ -484,20 +485,20 @@ function initProgramFilterAndModal() {
 
             <div class="border-t border-slate-200 pt-5 space-y-4">
               <div>
-                <h4 class="text-xs uppercase font-bold text-slate-500 mb-1">Fasilitas Praktik Unggulan</h4>
+                <h4 class="text-sm font-bold text-slate-500 mb-1">Fasilitas Praktik Unggulan</h4>
                 <p class="text-sm text-slate-700">🔬 ${data.facilities}</p>
               </div>
               <div>
-                <h4 class="text-xs uppercase font-bold text-slate-500 mb-1">Standar Sertifikasi</h4>
+                <h4 class="text-sm font-bold text-slate-500 mb-1">Standar Sertifikasi</h4>
                 <p class="text-sm text-emerald-800 font-medium">📜 ${data.certification}</p>
               </div>
             </div>
 
             <div class="pt-4 flex flex-wrap gap-4 items-center justify-between border-t border-slate-200">
-              <button type="button" onclick="document.getElementById('program-detail-modal').classList.remove('active'); document.getElementById('ppdb-modal').classList.add('active');" class="inline-flex items-center gap-2 px-6 py-3 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg font-semibold shadow-md transition-all cursor-pointer">
+              <button type="button" onclick="document.getElementById('program-detail-modal').classList.remove('active'); document.getElementById('ppdb-modal').classList.add('active');" class="btn-ui btn-primary">
                 Daftar Jurusan Ini di PPDB
               </button>
-              <span class="text-xs text-slate-500">SMK Pusat Keunggulan TIK & Bisman Lima Puluh Kota</span>
+              <span class="text-sm text-slate-500">SMK Pusat Keunggulan TIK & Bisman Lima Puluh Kota</span>
             </div>
           </div>
         </div>
@@ -1616,7 +1617,7 @@ function initPortalSiswaModal() {
     portalModal.querySelectorAll('.portal-jump-link').forEach(link => {
       link.addEventListener('click', (e) => {
         const targetId = link.getAttribute('href');
-        const targetEl = targetId ? document.querySelector(targetId) : null;
+        const targetEl = (targetId && targetId.startsWith('#') && targetId.length > 1) ? document.querySelector(targetId) : null;
         if (!targetEl) return;
 
         e.preventDefault();
@@ -1705,8 +1706,8 @@ function initNewsModal() {
         <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover">
       </div>
       <div class="p-6 md:p-8">
-        <div class="flex items-center gap-2 text-xs text-slate-500 mb-2">
-          <span class="px-2.5 py-0.5 rounded-full bg-[#00923F]/10 text-[#00923F] font-bold uppercase tracking-wider">${item.category}</span>
+        <div class="flex items-center gap-2 text-sm text-slate-500 mb-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-[#00923F]/10 text-[#00923F] font-bold">${item.category}</span>
           <span>•</span>
           <span>${item.date}</span>
         </div>
@@ -1714,9 +1715,9 @@ function initNewsModal() {
         <div class="space-y-3.5 text-sm sm:text-[15px] text-slate-700 leading-relaxed">
           ${item.paragraphs.map(p => `<p>${p}</p>`).join('')}
         </div>
-        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
+        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-sm text-slate-500">
           <button type="button" id="btn-back-all-news" class="text-[#00923F] font-bold hover:underline cursor-pointer">← Lihat Semua Berita</button>
-          <button type="button" onclick="document.getElementById('btn-close-news-modal').click()" class="px-4 py-2 rounded-lg bg-[#00923F] hover:bg-[#007a34] text-white font-bold uppercase tracking-wider cursor-pointer">
+          <button type="button" onclick="document.getElementById('btn-close-news-modal').click()" class="btn-ui btn-secondary">
             Tutup Berita
           </button>
         </div>
@@ -1735,7 +1736,7 @@ function initNewsModal() {
     newsContent.innerHTML = `
       <div class="p-6 md:p-8">
         <div class="border-b border-slate-100 pb-4 mb-5 pr-10">
-          <span class="text-[#D8AD0F] font-crest text-xs font-bold uppercase tracking-wider">${eyebrow}</span>
+          <span class="text-[#D8AD0F] font-crest text-sm font-bold">${eyebrow}</span>
           <h3 class="text-2xl font-bold font-serif text-[#004d22] mt-1">${heading}</h3>
         </div>
         <div class="space-y-4">
@@ -1743,13 +1744,13 @@ function initNewsModal() {
             <button type="button" data-news-pick="${key}" class="w-full text-left p-4 rounded-xl border border-slate-200 hover:border-[#00923F] hover:bg-emerald-50/40 transition-all flex flex-col sm:flex-row gap-4 cursor-pointer">
               <img src="${item.image}" alt="${item.title}" class="w-full sm:w-32 h-24 object-cover rounded-lg shrink-0">
               <div>
-                <div class="flex items-center gap-2 text-[11px] text-slate-500 mb-1">
-                  <span class="text-[#00923F] font-bold uppercase">${item.category}</span>
+                <div class="flex items-center gap-2 text-sm text-slate-500 mb-1">
+                  <span class="text-[#00923F] font-bold">${item.category}</span>
                   <span>•</span>
                   <span>${item.date}</span>
                 </div>
                 <h4 class="font-bold text-sm sm:text-base text-[#004d22] leading-snug">${item.title}</h4>
-                <p class="text-xs text-slate-600 mt-1 line-clamp-2">${item.paragraphs[0]}</p>
+                <p class="text-sm text-slate-600 mt-1 line-clamp-2">${item.paragraphs[0]}</p>
               </div>
             </button>
           `).join('')}
@@ -1848,7 +1849,7 @@ function initVisiMisiModal() {
     visiModal.querySelectorAll('.visi-misi-jump-link').forEach(link => {
       link.addEventListener('click', (e) => {
         const targetId = link.getAttribute('href');
-        const targetEl = targetId ? document.querySelector(targetId) : null;
+        const targetEl = (targetId && targetId.startsWith('#') && targetId.length > 1) ? document.querySelector(targetId) : null;
         if (!targetEl) return;
 
         e.preventDefault();

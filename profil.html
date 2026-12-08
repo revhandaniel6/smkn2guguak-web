@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Sekolah | SMKN 2 Guguak</title>
+  <meta name="description" content="Prototipe website SMK Negeri 2 Guguak, Kabupaten Lima Puluh Kota, Sumatera Barat. Sekolah Menengah Kejuruan Berbasis Teknologi Informasi dan Bisnis Manajemen.">
+  
+  <link rel="canonical" href="https://revhandaniel6.github.io/smkn2guguak-web/profil.html">
+  <meta name="theme-color" content="#003d1c">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Profil Sekolah | SMKN 2 Guguak">
+  <meta property="og:description" content="Prototipe website SMK Negeri 2 Guguak, Kabupaten Lima Puluh Kota, Sumatera Barat.">
+  <meta property="og:image" content="https://revhandaniel6.github.io/smkn2guguak-web/assets/gedung-smkn2guguak.jpg">
+  <meta property="og:url" content="https://revhandaniel6.github.io/smkn2guguak-web/profil.html">
+  <meta property="og:locale" content="id_ID">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Profil Sekolah | SMKN 2 Guguak">
+  <meta name="twitter:description" content="Prototipe website SMK Negeri 2 Guguak, Kabupaten Lima Puluh Kota, Sumatera Barat.">
+  <meta name="twitter:image" content="https://revhandaniel6.github.io/smkn2guguak-web/assets/gedung-smkn2guguak.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            stratford: {
+              navy: {
+                950: '#022617', // Deepest Logo Forest
+                900: '#003d1c', // Deep Logo Green
+                800: '#005a27', // Rich Logo Green
+                700: '#007734'  // Logo Green Accent
+              },
+              gold: {
+                500: '#D8AD0F', // Official Logo Metallic Gold
+                400: '#f5c829', // Bright Minang Gold
+                300: '#fde047',
+                100: '#fef3c7'
+              },
+              forest: {
+                950: '#022617',
+                900: '#003d1c',
+                800: '#005a27',
+                700: '#007734',
+                600: '#00923F', // Official Logo Emerald Green Primary
+                500: '#00b04c', // Vibrant Glowing Emerald
+                100: '#d1fae5'
+              }
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            crest: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons (Local Bundle) -->
+  <script src="lucide.min.js"></script>
+
+  <!-- Custom Stratford Stylesheet -->
+  <link rel="stylesheet" href="style.css?v=17">
+
+  <!-- Data terstruktur (hanya data terverifikasi) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "name": "SMK Negeri 2 Guguak",
+  "url": "https://smkn2guguak.sch.id",
+  "logo": "https://revhandaniel6.github.io/smkn2guguak-web/assets/logo.png",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Jl. Tuanku Nan Biru, Jorong Ampang Gadang, Nagari VII Koto Talago, Kec. Guguak",
+    "addressLocality": "Kabupaten Lima Puluh Kota",
+    "addressRegion": "Sumatera Barat",
+    "postalCode": "26253",
+    "addressCountry": "ID"
+  },
+  "sameAs": [
+    "https://www.instagram.com/smkn2guguak/",
+    "https://www.youtube.com/@smkn2kec.guguak523",
+    "https://www.facebook.com/berita.esemkadua"
+  ]
+}
+  </script>
+</head>
+<body class="page-profil bg-slate-50 text-slate-800 antialiased selection:bg-emerald-800 selection:text-white">
+  <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+
+  <!-- ========================================================================
+       ISZL SIGNATURE: SCROLL PROGRESS BAR & FLOATING SCROLL CONTROL
+       ======================================================================== -->
+  <div id="scroll-progress-bar"></div>
+
+  <!-- Floating Scroll Indicator & Back to Top -->
+  <div id="floating-scroll-actions" class="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-2.5 opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
+    <button id="btn-back-to-top" class="px-3.5 py-2 rounded-full bg-[#00843a] text-white hover:bg-[#005a27] shadow-sm flex items-center gap-2 text-sm font-bold" title="Kembali ke atas">
+      <i data-lucide="arrow-up" class="w-3.5 h-3.5 text-stratford-gold-400"></i>
+      <span id="scroll-percentage" class="text-sm text-white">0%</span>
+    </button>
+  </div>
+
+  <!-- ========================================================================
+       2. STRATFORD ACADEMY SIGNATURE TWO-TIER HEADER & NAVIGATION
+       ======================================================================== -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/90">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 lg:py-3.5 flex items-center justify-between gap-2 sm:gap-6">
+      
+      <!-- Left: School Crest + Official Stratford-Style Typography -->
+      <a href="index.html" class="flex items-center gap-2.5 sm:gap-3.5 group shrink-0">
+        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white p-1 shadow-sm flex items-center justify-center shrink-0 border border-slate-200 group-hover:scale-105 transition-transform">
+          <img decoding="async" 
+            src="assets/logo.png" 
+            alt="Logo SMKN 2 Guguak" width="500" height="500"
+            class="w-full h-full object-contain"
+          />
+        </div>
+        <div class="flex flex-col">
+          <span class="text-sm sm:text-lg md:text-xl font-black tracking-tight text-[#004d22] font-sans leading-none group-hover:text-[#00923F] transition-colors">
+            SMK NEGERI 2
+          </span>
+          <span class="brand-sub text-[#006e30] font-sans leading-tight mt-0.5">
+            GUGUAK
+          </span>
+          <span class="brand-kab text-[#8a6a00] font-sans mt-0.5">
+            KAB. LIMA PULUH KOTA
+          </span>
+        </div>
+      </a>
+
+      <!-- Right: Two-Tier Desktop Navigation (Stratford Academy Standard) -->
+      <div class="hidden lg:flex flex-col items-end gap-2.5">
+        
+        <!-- Tier 1: Quick Utility Bar -->
+        <div class="flex items-center gap-5 text-sm font-medium text-slate-700">
+          <button class="btn-open-portal-siswa-modal hover:text-emerald-700 font-semibold transition-colors cursor-pointer">Portal Siswa</button>
+          <a href="index.html#agenda-section" class="hover:text-emerald-700 transition-colors">Kalender</a>
+          <a href="berita.html" class="hover:text-emerald-700 transition-colors">Berita dan Acara</a>
+          <a href="index.html#portal-bkk-box" class="hover:text-emerald-700 transition-colors">Alumni & BKK</a>
+          <button class="btn-open-ppdb-modal hover:text-emerald-700 font-semibold transition-colors cursor-pointer">PPDB Online</button>
+          
+          <!-- Search Icon Button -->
+          <button 
+            id="btn-open-search" 
+            class="p-1 text-slate-700 hover:text-emerald-700 transition-colors focus:outline-none flex items-center gap-1 cursor-pointer"
+            aria-label="Cari Informasi"
+            title="Pencarian"
+          >
+            <i data-lucide="search" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Tier 2: Primary Navigation Menu -->
+        <nav class="flex items-center gap-6 text-sm font-extrabold text-[#004d22]">
+          <a href="profil.html" class="hover:text-[#00923F] transition-colors py-1 relative group">
+            <span>Tentang Kami</span>
+            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#D8AD0F] group-hover:w-full transition-all duration-200"></span>
+          </a>
+          <button class="btn-open-ppdb-modal hover:text-[#00923F] transition-colors py-1 relative group cursor-pointer font-extrabold">
+            <span>Penerimaan</span>
+            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#D8AD0F] group-hover:w-full transition-all duration-200"></span>
+          </button>
+          <a href="index.html#prestasi-section" class="hover:text-[#00923F] transition-colors py-1 relative group">
+            <span>Prestasi</span>
+            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#D8AD0F] group-hover:w-full transition-all duration-200"></span>
+          </a>
+          <a href="index.html#fasilitas-section" class="hover:text-[#00923F] transition-colors py-1 relative group">
+            <span>Fasilitas</span>
+            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#D8AD0F] group-hover:w-full transition-all duration-200"></span>
+          </a>
+          <a href="index.html#pillars-section" class="hover:text-[#00923F] transition-colors py-1 relative group">
+            <span>Keunggulan</span>
+            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#D8AD0F] group-hover:w-full transition-all duration-200"></span>
+          </a>
+          <a href="index.html#bkk-section" class="hover:text-[#00923F] transition-colors py-1 relative group">
+            <span>BKK & Industri</span>
+            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#D8AD0F] group-hover:w-full transition-all duration-200"></span>
+          </a>
+          <a href="index.html#kontak-section" class="hover:text-[#00923F] transition-colors py-1 relative group">
+            <span>Kontak Kami</span>
+            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#D8AD0F] group-hover:w-full transition-all duration-200"></span>
+          </a>
+        </nav>
+
+      </div>
+
+      <!-- Mobile / Tablet Action Trigger Group (lg:hidden) -->
+      <div class="flex lg:hidden items-center gap-2.5">
+        <button 
+          id="btn-open-search-mobile" 
+          class="p-2 text-slate-800 hover:text-emerald-700 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
+          aria-label="Cari Informasi"
+        >
+          <i data-lucide="search" class="w-5 h-5"></i>
+        </button>
+        <button 
+          id="btn-mobile-menu" 
+          class="btn-menu flex items-center gap-1.5 px-3 py-2 rounded-lg font-bold text-sm transition-colors cursor-pointer"
+          aria-label="Buka Menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <i data-lucide="menu" class="w-4 h-4"></i>
+          <span>Menu</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       STRATFORD SIGNATURE FLOATING SIDE DOCK (Right Viewport Edge)
+       - Dynamic: Horizontal at top of page, morphs into Vertical tabs on scroll
+       ======================================================================== -->
+  <aside id="stratford-side-dock" class="fixed right-0 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col gap-1.5" aria-label="Aksi Cepat PPDB &amp; Sekolah">
+    <button class="btn-open-inquire-modal stratford-dock-tab stratford-dock-inquire cursor-pointer" title="Konsultasi &amp; Tanya PPDB">
+      <span class="dock-tab-label">TANYA PPDB</span>
+    </button>
+    <a href="index.html#fasilitas-section" class="stratford-dock-tab stratford-dock-visit cursor-pointer" title="Kunjungi Fasilitas Sekolah">
+      <span class="dock-tab-label">FASILITAS</span>
+    </a>
+    <button class="btn-open-ppdb-modal stratford-dock-tab stratford-dock-apply cursor-pointer" title="Daftar PPDB Online">
+      <span class="dock-tab-label">DAFTAR PPDB</span>
+    </button>
+  </aside>
+
+  <!-- ========================================================================
+       FULL VIEWPORT NAVIGATION DRAWER (Opened via Center Scoop or Mobile Menu)
+       ======================================================================== -->
+  <div id="mobile-drawer" class="fixed inset-0 z-[100] bg-[#041f15]/85 backdrop-blur-md hidden transition-opacity" data-lenis-prevent>
+    <div class="bg-[#041f15] text-white border-r border-emerald-500/20 w-4/5 max-w-sm h-full p-6 shadow-sm flex flex-col justify-between overflow-y-auto" data-lenis-prevent>
+      <div>
+        <div class="flex items-center justify-between pb-6 border-b border-white/10">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-white p-1 shadow-sm flex items-center justify-center shrink-0">
+              <img width="500" height="500" loading="lazy" decoding="async" src="assets/logo.png" alt="" aria-hidden="true" class="w-full h-full object-contain">
+            </div>
+            <div>
+              <h3 class="font-serif font-bold text-white leading-tight">SMKN 2 GUGUAK</h3>
+              <span class="text-sm text-emerald-400 font-semibold">Lima Puluh Kota</span>
+            </div>
+          </div>
+          <button id="btn-close-mobile-menu" class="p-2 text-slate-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors" aria-label="Tutup Menu">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <div class="mt-6 flex flex-col gap-1.5 text-sm font-bold text-slate-200">
+          <a href="profil.html" onclick="window.closeSchoolMenu && window.closeSchoolMenu()" class="py-2.5 px-3 rounded-lg hover:bg-white/10 hover:text-emerald-400 transition-colors">Profil Sekolah</a>
+          <button type="button" onclick="window.closeSchoolMenu && window.closeSchoolMenu()" class="btn-open-ppdb-modal py-2.5 px-3 rounded-lg hover:bg-white/10 hover:text-emerald-400 transition-colors text-left font-bold cursor-pointer">Penerimaan (PPDB)</button>
+          <a href="index.html#academics-section" onclick="window.closeSchoolMenu && window.closeSchoolMenu()" class="py-2.5 px-3 rounded-lg hover:bg-white/10 hover:text-emerald-400 transition-colors">Program Keahlian</a>
+          <a href="index.html#prestasi-section" onclick="window.closeSchoolMenu && window.closeSchoolMenu()" class="py-2.5 px-3 rounded-lg hover:bg-white/10 hover:text-emerald-400 transition-colors">Prestasi Sekolah</a>
+          <a href="index.html#fasilitas-section" onclick="window.closeSchoolMenu && window.closeSchoolMenu()" class="py-2.5 px-3 rounded-lg hover:bg-white/10 hover:text-emerald-400 transition-colors">Sekolah &amp; Fasilitas</a>
+          <a href="index.html#pillars-section" onclick="window.closeSchoolMenu && window.closeSchoolMenu()" class="py-2.5 px-3 rounded-lg hover:bg-white/10 hover:text-emerald-400 transition-colors">Keunggulan SMKN 2</a>
+          <a href="index.html#bkk-section" onclick="window.closeSchoolMenu && window.closeSchoolMenu()" class="py-2.5 px-3 rounded-lg hover:bg-white/10 hover:text-emerald-400 transition-colors">BKK &amp; Mitra Industri</a>
+          <a href="berita.html" onclick="window.closeSchoolMenu && window.closeSchoolMenu()" class="py-2.5 px-3 rounded-lg hover:bg-white/10 hover:text-emerald-400 transition-colors">Berita Sekolah</a>
+          <a href="index.html#agenda-section" onclick="window.closeSchoolMenu && window.closeSchoolMenu()" class="py-2.5 px-3 rounded-lg hover:bg-white/10 hover:text-emerald-400 transition-colors">Agenda Sekolah</a>
+          <a href="index.html#kontak-section" onclick="window.closeSchoolMenu && window.closeSchoolMenu()" class="py-2.5 px-3 rounded-lg hover:bg-white/10 hover:text-emerald-400 transition-colors">Kontak &amp; Lokasi</a>
+          <button onclick="window.closeSchoolMenu && window.closeSchoolMenu()" class="btn-open-portal-siswa-modal py-2.5 px-3 rounded-lg hover:bg-white/10 hover:text-emerald-400 transition-colors text-left font-bold cursor-pointer">Portal Siswa</button>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-white/10">
+        <button class="btn-open-ppdb-modal btn-ui btn-primary w-full gap-2">
+          <i data-lucide="check-circle" class="w-4 h-4"></i>
+          Daftar PPDB 2026/2027
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Search Modal (Opened via "Mencari .." capsule) -->
+  <div id="search-modal" class="fixed inset-0 z-50 bg-[#022617]/85 backdrop-blur-md hidden flex items-start justify-center pt-20 md:pt-28 px-4 transition-opacity" data-lenis-prevent>
+    <div class="bg-[#003d1c] border border-[#00923F]/35 w-full max-w-xl rounded-2xl shadow-sm p-6 text-white transform transition-transform" data-lenis-prevent>
+      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-[#00923F] flex items-center justify-center text-white shadow-sm border border-[#D8AD0F]/40">
+            <i data-lucide="search" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <span class="font-bold text-sm block">Pencarian SMKN 2 Guguak</span>
+            <span class="text-sm text-slate-300">Temukan jurusan, PPDB, agenda, atau fasilitas</span>
+          </div>
+        </div>
+        <button id="btn-close-search" type="button" aria-label="Tutup Pencarian" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="mt-4">
+        <div class="relative">
+          <label for="search-input" class="sr-only">Cari informasi sekolah</label>
+          <input 
+            type="search" 
+            id="search-input" 
+            placeholder="Ketik kata kunci (misal: PPDB, PPLG, Lab Komputer, BKK)..." 
+            class="w-full bg-[#041f15]/90 border border-emerald-500/30 rounded-xl px-4 py-3 pl-11 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-emerald-400 transition-colors"
+          />
+          <i data-lucide="search" class="w-4 h-4 text-emerald-400 absolute left-3.5 top-3.5"></i>
+        </div>
+      </div>
+
+      <!-- Quick Search Recommendations / Tags -->
+      <div class="mt-5">
+        <span class="text-sm font-bold text-slate-400 block mb-2.5">Topik Paling Sering Dicari:</span>
+        <div class="flex flex-wrap gap-2 text-sm">
+          <button type="button" onclick="document.getElementById('search-modal')?.classList.add('hidden')" class="btn-open-ppdb-modal px-3 py-1.5 rounded-lg bg-white/10 hover:bg-emerald-600/20 hover:border-emerald-400 border border-white/10 transition-colors flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="check-circle" class="w-3 h-3 text-emerald-400"></i>
+            <span>PPDB Online 2026/2027</span>
+          </button>
+          <a href="index.html#academics-section" class="search-tag-link px-3 py-1.5 rounded-lg bg-white/10 hover:bg-emerald-600/20 hover:border-emerald-400 border border-white/10 transition-colors flex items-center gap-1.5">
+            <i data-lucide="code" class="w-3 h-3 text-emerald-400"></i>
+            <span>Jurusan PPLG & TJKT</span>
+          </a>
+          <a href="index.html#academics-section" class="search-tag-link px-3 py-1.5 rounded-lg bg-white/10 hover:bg-emerald-600/20 hover:border-emerald-400 border border-white/10 transition-colors flex items-center gap-1.5">
+            <i data-lucide="calculator" class="w-3 h-3 text-stratford-gold-400"></i>
+            <span>Jurusan AKL, MPLB &amp; KDS</span>
+          </a>
+          <a href="index.html#fasilitas-section" class="search-tag-link px-3 py-1.5 rounded-lg bg-white/10 hover:bg-emerald-600/20 hover:border-emerald-400 border border-white/10 transition-colors flex items-center gap-1.5">
+            <i data-lucide="cpu" class="w-3 h-3 text-amber-400"></i>
+            <span>Fasilitas & Lab Komputer</span>
+          </a>
+          <a href="index.html#bkk-section" class="search-tag-link px-3 py-1.5 rounded-lg bg-white/10 hover:bg-emerald-600/20 hover:border-emerald-400 border border-white/10 transition-colors flex items-center gap-1.5">
+            <i data-lucide="building" class="w-3 h-3 text-amber-400"></i>
+            <span>Penyaluran Kerja BKK</span>
+          </a>
+          <a href="index.html#kontak-section" class="search-tag-link px-3 py-1.5 rounded-lg bg-white/10 hover:bg-emerald-600/20 hover:border-emerald-400 border border-white/10 transition-colors flex items-center gap-1.5">
+            <i data-lucide="map-pin" class="w-3 h-3 text-emerald-400"></i>
+            <span>Lokasi Sekolah VII Koto Talago</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content" tabindex="-1" class="profil-main">
+    <!-- ========================================================================
+         5. STRATFORD EDITORIAL SECTION: ABOUT & LEADERSHIP WELCOME
+         ======================================================================== -->
+    <section id="about" class="pt-14 pb-20 lg:pt-16 lg:pb-24 max-w-7xl mx-auto px-4 md:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        
+        <!-- Editorial Image Column -->
+        <div id="about-photo-col" class="lg:col-span-5 relative iszl-reveal">
+          <div class="relative rounded-lg overflow-hidden shadow-sm border-t-4 border-stratford-gold-500">
+            <img width="819" height="1024" loading="lazy" decoding="async" 
+              src="assets/kepala-sekolah.jpg" 
+              alt="Pimpinan SMKN 2 Guguak" 
+              class="w-full h-[460px] object-cover object-top bg-white"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-stratford-navy-950/80 via-transparent to-transparent"></div>
+            <div class="absolute bottom-6 left-6 right-6 text-white">
+              <span class="text-sm text-stratford-gold-400 font-bold font-crest">Berdiri Sejak 2011</span>
+              <h4 class="text-xl font-bold font-serif">Membangun Masa Depan Vokasi yang Menginspirasi</h4>
+            </div>
+          </div>
+
+          <!-- Nama & NIP pimpinan (dipindah dari beranda) -->
+            <div class="mt-4 text-center">
+              <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-50 text-[#004d22] border border-[#00923F]/30 text-sm font-bold">
+                Asventinius, M.Pd
+              </span>
+              <p class="text-sm text-slate-600 mt-1.5">NIP 197504172000031002</p>
+            </div>
+
+          <!-- Fast Stat Badge -->
+          <div id="about-years-badge" class="absolute -bottom-6 -right-3 sm:right-6 bg-stratford-navy-900 text-white p-5 rounded shadow-sm border-l-4 border-stratford-gold-400 max-w-xs will-change-[filter,opacity,transform]">
+            <div class="text-3xl font-extrabold text-stratford-gold-400 font-serif"><span id="about-years-count" data-since="2011">15</span> Tahun</div>
+            <div class="text-sm text-slate-300 mt-1">Mengabdi Mencerdaskan Generasi Muda Vokasi di Lima Puluh Kota</div>
+          </div>
+        </div>
+
+        <!-- Editorial Text Column (Stratford Style) -->
+        <div class="lg:col-span-7 space-y-4 iszl-reveal">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-0.5 bg-stratford-gold-500"></div>
+            <span class="text-sm font-bold text-stratford-gold-500 font-crest">Tentang Kami</span>
+          </div>
+
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold font-serif text-stratford-navy-950 leading-tight">
+            <span class="block">Pendidikan Kejuruan Berkualitas</span>
+            <span class="block text-stratford-navy-800">yang Menyatukan Tradisi &amp; Inovasi</span>
+          </h2>
+
+          <p id="sejarah" class="text-slate-600 leading-relaxed text-base">
+            Sejak didirikan pada tahun 2011 melalui SK No. 785, SMK Negeri 2 Guguak di Kabupaten Lima Puluh Kota, Sumatera Barat berfokus mengembangkan lulusan yang terampil, berjiwa wirausaha, dan berkarakter di bidang <strong>Teknologi Informasi &amp; Komunikasi</strong> serta <strong>Bisnis dan Manajemen</strong> berlandaskan IMTAQ dan IPTEK.
+          </p>
+
+          <!-- Visi & Misi Resmi SMKN 2 Guguak -->
+          <!-- VERIFIKASI: samakan dengan dokumen resmi sekolah -->
+          <div id="visi-misi" class="ui-card space-y-4 p-6">
+            <div class="border-l-4 border-stratford-gold-500 pl-4">
+              <span class="text-sm font-extrabold text-stratford-gold-500 font-crest block mb-1">Visi</span>
+              <p class="text-stratford-navy-950 font-serif italic text-base leading-relaxed font-semibold">
+                “Menjadikan SMK Negeri 2 Guguak sebagai pencetak Sumber Daya Manusia Profesional dalam Bidang Teknologi Informasi dan Komunikasi yang kompetitif di era global berdasarkan IPTEK dan IMTAQ.”
+              </p>
+            </div>
+
+            <div class="border-l-4 border-[#00923F] pl-4 pt-1">
+              <span class="text-sm font-extrabold text-[#00923F] font-crest block mb-2">Misi</span>
+              <ol class="space-y-1.5 text-slate-600 text-sm list-decimal list-inside leading-relaxed">
+                <li>Membentuk tamatan yang berkepribadian unggul, berakhlak mulia, dan mampu mengembangkan diri secara mandiri.</li>
+                <li>Menyiapkan tenaga kerja terampil dan profesional yang mampu bersaing di lapangan kerja nasional maupun global.</li>
+                <li>Menyiapkan wirausahawan yang tangguh dalam bidang Teknologi Informasi dan Komunikasi serta Bisnis Manajemen.</li>
+                <li>Menjadikan SMK Negeri 2 Guguak sebagai sekolah yang mandiri serta Pusat Pendidikan dan Pelatihan Kejuruan.</li>
+                <li>Mengembangkan iklim kerja dan budaya belajar yang berakar pada norma agama serta nilai luhur budaya bangsa.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center gap-4">
+            <button class="btn-open-inquire-modal btn-ui btn-secondary">
+              Hubungi Konseling Sekolah
+            </button>
+            <a href="index.html#fasilitas-section" class="btn-ui btn-secondary">
+              Jelajahi Fasilitas Sekolah
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       12. STRATFORD ACADEMIC INSTITUTIONAL FOOTER
+       ======================================================================== -->
+  <footer id="kontak-section" class="bg-[#021810] text-slate-300 pt-16 pb-12 border-t-4 border-[#046a38]">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-emerald-900/40">
+        
+        <!-- School Identity Column -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-14 h-14 rounded-full bg-white p-1.5 shadow-sm flex items-center justify-center shrink-0 border border-white/20">
+              <img width="500" height="500" loading="lazy" decoding="async" src="assets/logo.png" alt="" aria-hidden="true" class="w-full h-full object-contain">
+            </div>
+            <div>
+              <h3 class="text-xl font-bold font-serif text-white">SMK NEGERI 2 GUGUAK</h3>
+              <p class="text-sm text-stratford-gold-400 font-crest">Unggul, Terampil &amp; Berkarakter</p>
+            </div>
+          </div>
+          
+          <p class="text-slate-300 text-sm leading-relaxed max-w-sm">
+            <!-- VERIFIKASI: sumber & tahun data -->Institusi pendidikan kejuruan negeri terakreditasi A yang mendidik insan profesional di bidang Teknologi Informasi, Multimedia, Perkantoran, Akuntansi Keuangan, serta Kecantikan dan Spa berlandaskan IMTAQ.
+          </p>
+
+          <div class="flex items-center gap-3 pt-1">
+            <span class="px-2.5 py-1 bg-white/5 border border-white/10 rounded text-sm font-mono text-stratford-gold-300">NPSN: 10310872</span>
+            <span class="px-2.5 py-1 bg-white/5 border border-white/10 rounded text-sm font-bold text-emerald-400"><!-- VERIFIKASI: sumber & tahun data -->AKREDITASI A</span>
+          </div>
+        </div>
+
+        <!-- Directory: About Us -->
+        <div class="lg:col-span-2 space-y-3">
+          <h4 class="text-white font-crest font-bold text-sm text-stratford-gold-400">Tentang</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#sejarah" class="hover:text-white transition-colors">Sejarah &amp; Visi Misi</a></li>
+            <li><a href="#about" class="hover:text-white transition-colors">Pimpinan Sekolah</a></li>
+            <li><a href="profil.html" class="hover:text-white transition-colors">Profil Sekolah</a></li>
+            <li><a href="index.html#fasilitas-section" class="hover:text-white transition-colors">Fasilitas Sekolah</a></li>
+            <li><a href="index.html#portal-bkk-box" class="hover:text-white transition-colors">Karier &amp; BKK</a></li>
+          </ul>
+        </div>
+
+        <!-- Directory: Academics -->
+        <div class="lg:col-span-2 space-y-3">
+          <h4 class="text-white font-crest font-bold text-sm text-stratford-gold-400">Jurusan</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="index.html#academics-section" class="hover:text-white transition-colors">PPLG / Perangkat Lunak</a></li>
+            <li><a href="index.html#academics-section" class="hover:text-white transition-colors">TJKT / Jaringan</a></li>
+            <li><a href="index.html#academics-section" class="hover:text-white transition-colors">DKV / Multimedia</a></li>
+            <li><a href="index.html#academics-section" class="hover:text-white transition-colors">AKL / Akuntansi</a></li>
+            <li><a href="index.html#academics-section" class="hover:text-white transition-colors">MPLB / Perkantoran</a></li>
+            <li><a href="index.html#academics-section" class="hover:text-white transition-colors">KDS / Kecantikan dan Spa</a></li>
+          </ul>
+        </div>
+
+        <!-- Directory: Contact Info -->
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="text-white font-crest font-bold text-sm text-stratford-gold-400">Hubungi Kami</h4>
+          <div class="space-y-2.5 text-sm">
+            <p class="flex items-start gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-stratford-gold-400 shrink-0 mt-0.5"></i>
+              <span>Jl. Tuanku Nan Biru, Jorong Ampang Gadang, Nagari VII Koto Talago, Kec. Guguak, Kab. Lima Puluh Kota, Sumatera Barat 26253</span>
+            </p>
+            <p class="flex items-center gap-2">
+              <i data-lucide="mail" class="w-4 h-4 text-stratford-gold-400 shrink-0"></i>
+              <span>info@smkn2guguak.sch.id</span>
+            </p>
+            <p class="flex items-center gap-2">
+              <i data-lucide="phone" class="w-4 h-4 text-stratford-gold-400 shrink-0"></i>
+              <!-- VERIFIKASI: ganti 6283106763095 ke nomor WhatsApp panitia/sekolah resmi --><a href="https://wa.me/6283106763095?text=Halo%20SMKN%202%20Guguak,%20saya%20ingin%20bertanya%20mengenai%20informasi%20sekolah." target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">+62 831-0676-3095 (WhatsApp)</a>
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Legal & Stratford Trademark Bottom Bar -->
+      <div class="pt-8 flex flex-col md:flex-row items-center justify-between text-sm text-slate-500 gap-4">
+        <div class="text-center md:text-left">
+          <p>© 2026 SMK Negeri 2 Guguak. Seluruh Hak Cipta Dilindungi.</p>
+          <!-- Hapus baris di bawah hanya jika sekolah sudah memberi izin tertulis -->
+          <p class="mt-1 text-sm">Situs ini adalah prototipe proyek tim, belum menjadi situs resmi sekolah.</p>
+        </div>
+        <div class="flex items-center gap-4 text-sm">
+          <a aria-disabled="true" title="Segera hadir" class="cursor-not-allowed opacity-70">Kebijakan Sekolah<span class="sr-only"> (segera hadir)</span></a>
+          <span aria-hidden="true">•</span>
+          <button type="button" class="btn-open-privasi-modal hover:text-slate-300 underline-offset-2 hover:underline cursor-pointer">Kebijakan Privasi</button>
+          <span aria-hidden="true">•</span>
+          <a aria-disabled="true" title="Segera hadir" class="cursor-not-allowed opacity-70">Peta Situs<span class="sr-only"> (segera hadir)</span></a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       13. MODAL: INQUIRE / KONSULTASI PENDAFTARAN (STRATFORD INQUIRY FORM)
+       ======================================================================== -->
+  <div id="inquire-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4" data-lenis-prevent>
+    <div class="modal-container bg-white w-full max-w-xl max-h-[85vh] rounded-xl overflow-y-auto shadow-2xl p-6 md:p-8 relative" data-lenis-prevent>
+      <button id="btn-close-inquire-modal" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition-colors cursor-pointer" aria-label="Tutup Modal">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="border-b border-slate-100 pb-4 mb-5 pr-10">
+        <span class="text-[#D8AD0F] font-crest text-sm font-bold">Konsultasi Pendaftaran</span>
+        <h3 class="text-2xl font-bold font-serif text-[#004d22] mt-1">Hubungi Tim Penerimaan Siswa</h3>
+        <p class="text-sm text-slate-600 mt-1">Dapatkan informasi detail mengenai program keahlian, beasiswa, dan alur seleksi.</p>
+      </div>
+
+      <form class="space-y-4 text-sm">
+        <div>
+          <label for="inquire-nama" class="block font-bold text-slate-700 mb-1.5">Nama Calon Siswa / Orang Tua *</label>
+          <input type="text" id="inquire-nama" name="nama" autocomplete="name" required placeholder="Contoh: Muhammad Ikhsan / Bapak Rahmat" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:border-[#00923F] focus:ring-1 focus:ring-[#00923F] text-sm">
+        </div>
+
+        <div>
+          <label for="inquire-wa" class="block font-bold text-slate-700 mb-1.5">Nomor WhatsApp Aktif *</label>
+          <input type="tel" id="inquire-wa" name="whatsapp" inputmode="tel" autocomplete="tel" required placeholder="0812XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:border-[#00923F] focus:ring-1 focus:ring-[#00923F] text-sm">
+        </div>
+
+        <div>
+          <label for="inquire-asal" class="block font-bold text-slate-700 mb-1.5">Asal Sekolah SMP/MTs *</label>
+          <input type="text" id="inquire-asal" name="asal_sekolah" autocomplete="off" required placeholder="Contoh: SMPN 1 Guguak / MTsN Lima Puluh Kota" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:border-[#00923F] focus:ring-1 focus:ring-[#00923F] text-sm">
+        </div>
+
+        <div>
+          <label for="inquire-jurusan" class="block font-bold text-slate-700 mb-1.5">Program Keahlian yang Diminati</label>
+          <select id="inquire-jurusan" name="jurusan" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:border-[#00923F] focus:ring-1 focus:ring-[#00923F] text-sm bg-white">
+            <option>PPLG (Pengembangan Perangkat Lunak &amp; Gim)</option>
+            <option>TJKT (Teknik Jaringan Komputer &amp; Telekomunikasi)</option>
+            <option>DKV (Desain Komunikasi Visual / Multimedia)</option>
+            <option>AKL (Akuntansi dan Keuangan Lembaga)</option>
+            <option>MPLB (Manajemen Perkantoran dan Layanan Bisnis)</option>
+            <option>KDS (Kecantikan dan Spa)</option>
+            <option>Belum yakin / Ingin konsultasi bakat</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="inquire-catatan" class="block font-bold text-slate-700 mb-1.5">Pertanyaan atau Catatan Tambahan</label>
+          <textarea id="inquire-catatan" name="catatan" rows="3" placeholder="Tuliskan pertanyaan Anda mengenai pendaftaran..." class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:border-[#00923F] focus:ring-1 focus:ring-[#00923F] text-sm"></textarea>
+        </div>
+
+        <button type="submit" class="btn-ui btn-secondary w-full mt-3 mb-2">
+          Kirim Formulir Pertanyaan
+        </button>
+        <p id="inquire-status" class="text-center text-sm font-bold text-[#004d22] empty:hidden" role="status" aria-live="polite"></p>
+        <p class="text-center text-sm text-slate-600">Dengan mengirim, Anda menyetujui <button type="button" class="btn-open-privasi-modal font-semibold text-[#004d22] underline hover:text-[#007a34] cursor-pointer">Kebijakan Privasi</button></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       14. MODAL: PROGRAM DETAIL DRAWER
+       ======================================================================== -->
+  <div id="program-detail-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4" data-lenis-prevent>
+    <div class="modal-container bg-white w-full max-w-2xl max-h-[90vh] rounded-lg overflow-y-auto shadow-2xl relative" data-lenis-prevent>
+      <button id="btn-close-program-modal" type="button" aria-label="Tutup Detail Jurusan" class="absolute top-5 right-5 w-8 h-8 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition-colors z-20">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div id="modal-program-content">
+        <!-- Content dynamically populated by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       15. MODAL: PANDUAN PENDAFTARAN PPDB ONLINE (APPLY)
+       ======================================================================== -->
+  <div id="ppdb-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4" data-lenis-prevent>
+    <div class="modal-container bg-white w-full max-w-2xl max-h-[85vh] rounded-xl overflow-y-auto shadow-2xl p-6 md:p-8 relative" data-lenis-prevent>
+      <button id="btn-close-ppdb-modal" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition-colors z-20 cursor-pointer" aria-label="Tutup Modal">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      
+      <div class="border-b border-slate-100 pb-4 mb-5 pr-10">
+        <span class="text-[#D8AD0F] font-crest text-sm font-bold">Portal Penerimaan Siswa</span>
+        <h3 class="text-2xl font-bold font-serif text-[#004d22] mt-1">Alur Pendaftaran Siswa Baru (PPDB 2026/2027)</h3>
+        <p class="text-sm text-slate-600 mt-1">SMK Negeri 2 Guguak • Gratis Tanpa Biaya Pendaftaran</p>
+      </div>
+
+      <div class="space-y-4 text-sm text-slate-700">
+        <!-- Step 1 -->
+        <div class="flex items-start gap-4">
+          <div class="w-7 h-7 rounded-full bg-[#00923F] text-white font-bold flex items-center justify-center shrink-0 border border-[#D8AD0F]/50 shadow-sm">1</div>
+          <div>
+            <h4 class="font-bold text-[#004d22] text-sm">Registrasi Akun Siswa</h4>
+            <p class="text-slate-500 mt-0.5">Mengisi formulir online dengan NISN, nama lengkap, asal sekolah SMP/MTs, dan nomor WhatsApp aktif.</p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="flex items-start gap-4">
+          <div class="w-7 h-7 rounded-full bg-[#00923F] text-white font-bold flex items-center justify-center shrink-0 border border-[#D8AD0F]/50 shadow-sm">2</div>
+          <div>
+            <h4 class="font-bold text-[#004d22] text-sm">Unggah Berkas Persyaratan</h4>
+            <p class="text-slate-500 mt-0.5">Scan Surat Keterangan Lulus (SKL), Kartu Keluarga, Rapor semester 1-5, dan pas foto resmi 3x4.</p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="flex items-start gap-4">
+          <div class="w-7 h-7 rounded-full bg-[#00923F] text-white font-bold flex items-center justify-center shrink-0 border border-[#D8AD0F]/50 shadow-sm">3</div>
+          <div>
+            <h4 class="font-bold text-[#004d22] text-sm">Uji Minat & Bakat Kejuruan</h4>
+            <p class="text-slate-500 mt-0.5">Wawancara peminatan jurusan (PPLG, TJKT, DKV, AKL, MPLB, atau KDS) serta tes buta warna (khusus konsentrasi TIK &amp; KDS).</p>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="flex items-start gap-4">
+          <div class="w-7 h-7 rounded-full bg-[#00923F] text-white font-bold flex items-center justify-center shrink-0 border border-[#D8AD0F]/50 shadow-sm">4</div>
+          <div>
+            <h4 class="font-bold text-[#004d22] text-sm">Pengumuman & Daftar Ulang</h4>
+            <p class="text-slate-500 mt-0.5">Pengumuman hasil seleksi melalui website dan verifikasi berkas fisik di sekretariat PPDB SMKN 2 Guguak.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-7 pt-4 border-t border-slate-100 flex flex-wrap gap-4 items-center justify-between">
+        <!-- VERIFIKASI: ganti 6283106763095 ke nomor WhatsApp panitia/sekolah resmi -->
+        <a href="https://wa.me/6283106763095?text=Halo%20Panitia%20PPDB%20SMKN%202%20Guguak,%20saya%20ingin%20mendaftar" target="_blank" rel="noopener noreferrer" class="btn-ui btn-secondary gap-2">
+          <i data-lucide="send" class="w-4 h-4"></i>
+          <span>Hubungi Panitia via WhatsApp</span>
+        </a>
+        <span class="text-sm text-slate-500 font-medium">Sekretariat Buka: 08.00 - 15.00 WIB</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       16. MODAL: PORTAL SISWA & INFORMASI AKADEMIK
+       ======================================================================== -->
+  <div id="portal-siswa-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4" data-lenis-prevent>
+    <div class="modal-container bg-white w-full max-w-2xl max-h-[85vh] rounded-xl overflow-y-auto shadow-2xl p-6 md:p-8 relative" data-lenis-prevent>
+      <button id="btn-close-portal-siswa-modal" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition-colors z-20 cursor-pointer" aria-label="Tutup Portal Siswa">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="border-b border-slate-100 pb-4 mb-5 pr-10">
+        <span class="text-[#D8AD0F] font-crest text-sm font-bold">Layanan Akademik Digital</span>
+        <h3 class="text-2xl font-bold font-serif text-[#004d22] mt-1">Portal Siswa SMKN 2 Guguak</h3>
+        <p class="text-sm text-slate-600 mt-1">Akses cepat layanan belajar, jadwal agenda sekolah, PKL/BKK, serta informasi penting bagi siswa &amp; orang tua.</p>
+      </div>
+
+      <!-- 4 Quick Access Tiles -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
+        <a href="https://smkn2guguak.sch.id" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl border border-slate-200 hover:border-[#00923F] hover:bg-emerald-50/40 transition-all group flex items-start gap-3">
+          <div class="w-10 h-10 rounded-lg bg-[#00923F]/10 text-[#00923F] flex items-center justify-center shrink-0">
+            <i data-lucide="monitor" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm text-[#004d22] group-hover:text-[#00923F]">Website &amp; SISTER Sekolah</h4>
+            <p class="text-sm text-slate-600 mt-0.5">Portal resmi informasi akademik, presensi, &amp; administrasi siswa.</p>
+          </div>
+        </a>
+
+        <a href="index.html#agenda-section" class="portal-jump-link p-4 rounded-xl border border-slate-200 hover:border-[#00923F] hover:bg-emerald-50/40 transition-all group flex items-start gap-3">
+          <div class="w-10 h-10 rounded-lg bg-[#D8AD0F]/15 text-[#b88f05] flex items-center justify-center shrink-0">
+            <i data-lucide="calendar" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm text-[#004d22] group-hover:text-[#00923F]">Kalender &amp; Agenda</h4>
+            <p class="text-sm text-slate-600 mt-0.5">Jadwal ujian, penilaian akhir, penerimaan rapor, dan kegiatan sekolah.</p>
+          </div>
+        </a>
+
+        <a href="index.html#academics-section" class="portal-jump-link p-4 rounded-xl border border-slate-200 hover:border-[#00923F] hover:bg-emerald-50/40 transition-all group flex items-start gap-3">
+          <div class="w-10 h-10 rounded-lg bg-[#00923F]/10 text-[#00923F] flex items-center justify-center shrink-0">
+            <i data-lucide="book-open" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm text-[#004d22] group-hover:text-[#00923F]">6 Program Keahlian</h4>
+            <p class="text-sm text-slate-600 mt-0.5">Kompetensi inti, fasilitas laboratorium, dan sertifikasi LSP-P1/BNSP.</p>
+          </div>
+        </a>
+
+        <a href="index.html#portal-bkk-box" class="portal-jump-link p-4 rounded-xl border border-slate-200 hover:border-[#00923F] hover:bg-emerald-50/40 transition-all group flex items-start gap-3">
+          <div class="w-10 h-10 rounded-lg bg-[#D8AD0F]/15 text-[#b88f05] flex items-center justify-center shrink-0">
+            <i data-lucide="briefcase" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm text-[#004d22] group-hover:text-[#00923F]">Info PKL &amp; Bursa Kerja</h4>
+            <p class="text-sm text-slate-600 mt-0.5">Penempatan Praktik Kerja Lapangan (PKL) &amp; lowongan kerja alumni.</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Student & Parent FAQ Accordion -->
+      <div class="border-t border-slate-100 pt-5">
+        <h4 class="text-sm font-extrabold text-[#b88f05] mb-3">Pertanyaan Umum Siswa &amp; Orang Tua</h4>
+        <div class="space-y-2.5 text-sm">
+          <div class="border border-slate-200 rounded-lg overflow-hidden">
+            <button type="button" class="faq-header w-full px-4 py-3 text-left font-bold text-[#004d22] bg-slate-50 hover:bg-slate-100 flex items-center justify-between gap-2 cursor-pointer">
+              <span>Bagaimana cara melihat informasi presensi &amp; nilai rapor?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-4 h-4 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-content hidden px-4 py-3 text-slate-600 bg-white border-t border-slate-100 leading-relaxed">
+              Siswa dan orang tua dapat mengakses layanan SISTER melalui portal resmi <strong>smkn2guguak.sch.id</strong> atau menghubungi wali kelas masing-masing untuk rekap presensi dan rapor berkala.
+            </div>
+          </div>
+
+          <div class="border border-slate-200 rounded-lg overflow-hidden">
+            <button type="button" class="faq-header w-full px-4 py-3 text-left font-bold text-[#004d22] bg-slate-50 hover:bg-slate-100 flex items-center justify-between gap-2 cursor-pointer">
+              <span>Kapan siswa mengikuti Praktik Kerja Lapangan (PKL)?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-4 h-4 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-content hidden px-4 py-3 text-slate-600 bg-white border-t border-slate-100 leading-relaxed">
+              Program PKL dilaksanakan pada jenjang kelas XI/XII di instansi pemerintah dan <!-- VERIFIKASI: sumber & tahun data -->45+ mitra dunia usaha/industri (DUDI) di Sumatera Barat dan Riau di bawah bimbingan BKK SMKN 2 Guguak.
+            </div>
+          </div>
+
+          <div class="border border-slate-200 rounded-lg overflow-hidden">
+            <button type="button" class="faq-header w-full px-4 py-3 text-left font-bold text-[#004d22] bg-slate-50 hover:bg-slate-100 flex items-center justify-between gap-2 cursor-pointer">
+              <span>Bagaimana jika ingin konsultasi jurusan atau kendala belajar?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-4 h-4 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-content hidden px-4 py-3 text-slate-600 bg-white border-t border-slate-100 leading-relaxed">
+              Tim Bimbingan Konseling (BK) dan Ketua Program Keahlian siap mendampingi siswa serta orang tua setiap hari kerja (Senin–Jumat, 08.00–15.00 WIB) di sekolah.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       17. MODAL: DETAIL BERITA SEKOLAH
+       ======================================================================== -->
+  <div id="news-detail-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4" data-lenis-prevent>
+    <div class="modal-container bg-white w-full max-w-2xl max-h-[85vh] rounded-xl overflow-y-auto shadow-2xl relative" data-lenis-prevent>
+      <button id="btn-close-news-modal" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 hover:bg-slate-100 text-slate-700 flex items-center justify-center transition-colors z-20 shadow cursor-pointer" aria-label="Tutup Berita">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div id="modal-news-content">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       18. MODAL: VISI & MISI RESMI SMK NEGERI 2 GUGUAK
+       ======================================================================== -->
+  <div id="visi-misi-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4" data-lenis-prevent>
+    <div class="modal-container bg-white w-full max-w-2xl max-h-[85vh] rounded-xl overflow-y-auto shadow-2xl p-6 md:p-8 relative" data-lenis-prevent>
+      <button id="btn-close-visi-misi-modal" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition-colors z-20 cursor-pointer" aria-label="Tutup Visi &amp; Misi">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="border-b border-slate-100 pb-4 mb-5 pr-10">
+        <span class="text-[#D8AD0F] font-crest text-sm font-bold">Identitas &amp; Arah Pendidikan</span>
+        <h3 class="text-2xl font-bold font-serif text-[#004d22] mt-1">Visi &amp; Misi SMK Negeri 2 Guguak</h3>
+        <p class="text-sm text-slate-600 mt-1">Kabupaten Lima Puluh Kota • Unggul, Terampil &amp; Berkarakter</p>
+      </div>
+
+      <div class="space-y-5">
+        <!-- VERIFIKASI: samakan dengan dokumen resmi sekolah -->
+        <!-- Visi -->
+        <div class="p-5 rounded-xl bg-emerald-50/70 border border-[#00923F]/20 border-l-4 border-l-[#D8AD0F]">
+          <span class="text-sm font-extrabold text-[#b88f05] font-crest block mb-1.5">Visi Sekolah</span>
+          <p class="text-[#004d22] font-serif italic text-base sm:text-lg leading-relaxed font-semibold">
+            “Menjadikan SMK Negeri 2 Guguak sebagai pencetak Sumber Daya Manusia Profesional dalam Bidang Teknologi Informasi dan Komunikasi yang kompetitif di era global berdasarkan IPTEK dan IMTAQ.”
+          </p>
+        </div>
+
+        <!-- Misi -->
+        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 border-l-4 border-l-[#00923F]">
+          <span class="text-sm font-extrabold text-[#00923F] font-crest block mb-3">Misi Sekolah</span>
+          <ol class="space-y-2.5 text-sm text-slate-700 leading-relaxed">
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-[#00923F] text-white text-sm font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span>Membentuk tamatan yang berkepribadian unggul, berakhlak mulia, dan mampu mengembangkan diri secara mandiri.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-[#00923F] text-white text-sm font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span>Menyiapkan tenaga kerja terampil dan profesional yang mampu bersaing di lapangan kerja nasional maupun global.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-[#00923F] text-white text-sm font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span>Menyiapkan wirausahawan yang tangguh dalam bidang Teknologi Informasi dan Komunikasi serta Bisnis Manajemen.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-[#00923F] text-white text-sm font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <span>Menjadikan SMK Negeri 2 Guguak sebagai sekolah yang mandiri serta Pusat Pendidikan dan Pelatihan Kejuruan.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-[#00923F] text-white text-sm font-bold flex items-center justify-center shrink-0 mt-0.5">5</span>
+              <span>Mengembangkan iklim kerja dan budaya belajar yang berakar pada norma agama serta nilai luhur budaya bangsa.</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap gap-3 items-center justify-between">
+        <a href="#about" class="visi-misi-jump-link btn-ui btn-secondary">
+          Lihat Profil &amp; Pimpinan →
+        </a>
+        <button type="button" onclick="document.getElementById('btn-close-visi-misi-modal').click()" class="btn-ui btn-secondary">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       19. MODAL: KEBIJAKAN PRIVASI
+       ======================================================================== -->
+  <!-- VERIFIKASI: setujui isi kebijakan privasi ini bersama pihak sekolah -->
+  <div id="privasi-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4" data-lenis-prevent>
+    <div class="modal-container bg-white w-full max-w-2xl max-h-[85vh] rounded-xl overflow-y-auto shadow-2xl p-6 md:p-8 relative" data-lenis-prevent>
+      <button id="btn-close-privasi-modal" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition-colors z-20 cursor-pointer" aria-label="Tutup Kebijakan Privasi">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="border-b border-slate-100 pb-4 mb-5 pr-10">
+        <span class="text-[#D8AD0F] font-crest text-sm font-bold">Perlindungan Data</span>
+        <h3 class="text-2xl font-bold font-serif text-[#004d22] mt-1">Kebijakan Privasi</h3>
+        <p class="text-sm text-slate-600 mt-1">Berlaku untuk formulir Konsultasi Pendaftaran di situs ini.</p>
+      </div>
+
+      <ol class="space-y-2.5 text-sm text-slate-700 leading-relaxed list-decimal list-inside">
+        <li>Data yang Anda isi di formulir (nama, nomor WhatsApp, asal sekolah, jurusan yang diminati, dan pertanyaan) hanya dipakai untuk menjawab pertanyaan Anda lewat WhatsApp.</li>
+        <li>Situs ini tidak menyimpan data formulir di server. Saat Anda menekan kirim, data dibuka sebagai pesan WhatsApp yang Anda kirim sendiri.</li>
+        <li>Data Anda tidak dijual dan tidak dibagikan kepada pihak lain.</li>
+        <li>Untuk meminta penghapusan data, silakan hubungi sekolah melalui kontak di bagian bawah halaman.</li>
+      </ol>
+
+      <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end">
+        <button type="button" onclick="document.getElementById('btn-close-privasi-modal').click()" class="btn-ui btn-secondary">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lenis Smooth Scroll (ISZL Swiss Fluid Momentum Scrolling - Local Offline Library) -->
+  <script src="lenis.min.js"></script>
+  <!-- Lucide Icon Activation -->
+  <script>
+    lucide.createIcons();
+  </script>
+  <!-- Application JS -->
+  <script src="app.js?v=33"></script>
+</body>
+</html>

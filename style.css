@@ -11,7 +11,7 @@
    - Westbourne Opening Logo Animation & ISZL Kinetic Motion
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;0,900;1,400;1,600&family=Cinzel:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap');
 
 :root {
   --color-logo-green-primary: #00923F; /* Exact Official Logo Emerald Green */
@@ -34,7 +34,7 @@
   --color-surface-light: #f4fbf7;
   --color-surface-pure: #ffffff;
   --font-serif-header: 'Playfair Display', Georgia, serif;
-  --font-display-crest: 'Cinzel', serif;
+  --font-display-crest: var(--font-sans-body);
   --font-sans-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --transition-stratford: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   --shadow-stratford-card: 0 10px 30px -5px rgba(0, 146, 63, 0.12);
@@ -1566,3 +1566,171 @@ html body footer .text-slate-500 { color: #94a3b8; }
     opacity: 0; pointer-events: none; visibility: hidden;
   }
 }
+
+
+/* ==========================================================================
+   v5 (8 Des 2026) — PERBAIKAN TAMPILAN
+   Warna hijau-emas tetap. Font: Playfair Display (judul) + Plus Jakarta Sans (isi).
+   ========================================================================== */
+:root {
+  --ui-radius: 12px;
+  --ui-border: rgba(2, 38, 23, 0.10);
+  --ui-shadow: 0 1px 3px rgba(2, 38, 23, 0.08);
+  --gold-text: #8a6a00;
+}
+
+/* Poin 5: maksimal 2 font — gaya "crest" dan mono ikut font isi */
+html body .font-crest,
+html body .font-mono { font-family: var(--font-sans-body) !important; }
+
+/* Poin 5: label kapital berjarak lebar dikurangi (sisa dari CSS lama) */
+.stratford-dock-tab,
+.stratford-dock-tab .dock-tab-label { letter-spacing: 0.02em !important; }
+
+/* Poin 1: teks isi minimal 14px (semua teks kecil di HTML sudah diganti text-sm).
+   Pengecualian logo: dua baris kecil di bawah nama sekolah pada header. */
+.brand-sub { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.1; }
+.brand-kab { font-size: 9px; font-weight: 700; letter-spacing: 0.06em; line-height: 1.1; }
+@media (min-width: 640px) {
+  .brand-sub { font-size: 14px; }
+  .brand-kab { font-size: 10px; }
+}
+#site-header a[href="index.html"] .flex-col span.brand-sub,
+#site-header a[href="index.html"] .flex-col span.brand-kab { white-space: nowrap; }
+.label-gold { color: var(--gold-text); }
+
+/* Poin 5: satu gaya kartu */
+html body .ui-card {
+  background-color: #ffffff;
+  border: 1px solid var(--ui-border) !important;
+  border-radius: var(--ui-radius) !important;
+  box-shadow: var(--ui-shadow) !important;
+}
+html body .ui-card.ui-card-dark {
+  background-color: #022617;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+html body .ui-card.ui-card-green {
+  background-color: #00843a;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+.stratford-division-card,
+.stratford-news-card,
+.iszl-strip-card {
+  border-radius: var(--ui-radius);
+  box-shadow: var(--ui-shadow);
+}
+.stratford-division-card:hover,
+.stratford-news-card:hover,
+.stratford-gateway-item:hover { transform: none; box-shadow: var(--ui-shadow); }
+.iszl-strip-card:hover { transform: none; }
+.stratford-gateway-item::before { background: #D8AD0F; }
+.stratford-date-badge {
+  background: #005a27;
+  box-shadow: none;
+  border: 1px solid rgba(216, 173, 15, 0.45);
+}
+.iszl-manifesto-card {
+  background: rgba(2, 38, 23, 0.94);
+  box-shadow: var(--ui-shadow);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--ui-radius);
+}
+.iszl-hero-glass-card { box-shadow: var(--ui-shadow); border-radius: var(--ui-radius); }
+#stratford-side-dock { filter: none; }
+.stratford-dock-tab,
+#stratford-side-dock.dock-scrolled .stratford-dock-tab { box-shadow: none; }
+
+/* Poin 3: tombol — "Daftar" satu-satunya tombol utama (emas, terisi) */
+.btn-ui {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0.7rem 1.4rem;
+  border-radius: 8px; border: 1.5px solid transparent;
+  font-family: var(--font-sans-body); font-size: 15px; font-weight: 700;
+  line-height: 1.25; letter-spacing: 0; text-transform: none; text-align: center;
+  cursor: pointer; text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.btn-primary { background-color: #D8AD0F; color: #022617; border-color: #D8AD0F; }
+.btn-primary:hover { background-color: #f5c829; border-color: #f5c829; color: #022617; }
+.btn-secondary { background-color: transparent; color: #004d22; border-color: #00843a; }
+.btn-secondary:hover { background-color: #ecfdf5; color: #003d1c; }
+.btn-secondary-dark { background-color: transparent; color: #ffffff; border-color: rgba(255, 255, 255, 0.7); }
+.btn-secondary-dark:hover { background-color: rgba(255, 255, 255, 0.12); color: #ffffff; border-color: #ffffff; }
+.btn-menu { background-color: #ffffff; color: #004d22; border: 1.5px solid #00843a; }
+.btn-menu:hover { background-color: #ecfdf5; }
+
+/* Poin 3: di desktop (>=1024px) tombol samping tidak lagi menempel di tepi layar.
+   Fiturnya tetap ada: Tanya PPDB (tombol hero/ajakan daftar), Fasilitas (menu),
+   Daftar PPDB (menu "Penerimaan"/"PPDB Online" + tombol Daftar). Yang tersisa di tepi
+   hanya tombol kecil "kembali ke atas". */
+@media (min-width: 1024px) {
+  #stratford-side-dock { display: none !important; }
+}
+/* HP & tablet: bar bawah tetap, "Daftar PPDB" jadi tombol utama (emas) */
+@media (max-width: 1023px) {
+  #stratford-side-dock .stratford-dock-tab { background-color: #003d1c; color: #ffffff; }
+  #stratford-side-dock .stratford-dock-tab.stratford-dock-apply { background-color: #D8AD0F; color: #022617; }
+  #stratford-side-dock .dock-tab-label,
+  #stratford-side-dock.dock-scrolled .dock-tab-label { font-size: 14px; font-weight: 700; letter-spacing: 0.02em; }
+  #stratford-side-dock .stratford-dock-tab,
+  #stratford-side-dock.dock-scrolled .stratford-dock-tab { height: 52px; }
+  body:has(#stratford-side-dock) { padding-bottom: 52px; }
+  #floating-scroll-actions { bottom: 64px; }
+}
+#btn-back-to-top { box-shadow: var(--ui-shadow); }
+
+/* Poin 2: lapisan hero lebih gelap supaya judul & paragraf jelas */
+.stratford-hero-overlay {
+  background: linear-gradient(180deg,
+    rgba(2, 30, 18, 0.70) 0%,
+    rgba(2, 30, 18, 0.58) 45%,
+    rgba(2, 30, 18, 0.78) 100%);
+}
+#hero-content h1, #hero-content .hero-lead { text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45); }
+@media (max-width: 767px) {
+  #hero-content { background: #022617; box-shadow: none; }
+  #hero-media-frame { box-shadow: none; }
+}
+
+/* Poin 6: kartu jurusan — gelap hanya di bagian bawah di belakang teks */
+.stratford-division-overlay {
+  background: linear-gradient(180deg,
+    rgba(2, 38, 23, 0) 0%,
+    rgba(2, 38, 23, 0) 28%,
+    rgba(2, 38, 23, 0.55) 52%,
+    rgba(2, 38, 23, 0.92) 100%);
+  padding: 1.5rem;
+}
+.stratford-division-overlay h3,
+.stratford-division-overlay p,
+.stratford-division-overlay span { text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55); }
+.stratford-division-overlay p { color: #f1f5f9; }
+
+/* "Suasana yang Nyaman": lapisan foto merata supaya teks 14px tetap jelas */
+.suasana-overlay {
+  background: linear-gradient(90deg, rgba(2, 38, 23, 0.94) 0%, rgba(2, 38, 23, 0.82) 60%, rgba(2, 38, 23, 0.55) 100%);
+}
+
+/* Poin 4: angka ringkas — kotak dalam grid, tidak saling menutupi */
+.stats-grid { align-items: stretch; }
+.stat-box { padding: 1.5rem; display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+.stat-value { font-size: clamp(2.25rem, 5vw, 3rem); font-weight: 800; line-height: 1.05; color: #005a27; }
+.stat-label { font-size: 16px; font-weight: 700; color: #022617; margin-top: 0.35rem; }
+.stat-desc { font-size: 14px; line-height: 1.5; color: #475569; }
+
+/* Ruang antarbagian beranda yang baru */
+#akses-cepat { padding-top: 3rem; padding-bottom: 3rem; }
+#berita-ringkas img { border-radius: 0; }
+
+/* Halaman profil */
+.page-profil .profil-main { padding-top: 6.5rem; }
+@media (min-width: 1024px) { .page-profil .profil-main { padding-top: 8.5rem; } }
+.page-profil #site-header { background-color: rgba(255, 255, 255, 0.96); }
+.page-profil #about-years-badge {
+  position: static; margin-top: 1rem; max-width: none;
+  border-radius: var(--ui-radius); box-shadow: var(--ui-shadow);
+}
+.page-profil #about-photo-col .absolute.bottom-6.left-6.right-6 { bottom: 1.5rem; }
+#sejarah, #visi-misi { scroll-margin-top: 120px; }
