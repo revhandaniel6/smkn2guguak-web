@@ -546,39 +546,45 @@ function initCampusFacilitiesTour() {
   const FACILITIES_DATA = {
     labor_rpl: {
       title: 'Lab PPLG (Pengembangan Perangkat Lunak & Gim)',
-      desc: 'Dilengkapi unit komputer berkinerja tinggi, koneksi internet serat optik berkecepatan tinggi, dan perangkat lunak pemrograman untuk pengembangan aplikasi web, mobile, serta gim.',
+      desc: 'Laboratorium komputer tempat siswa PPLG berlatih pemrograman, pengembangan aplikasi web, mobile, dan gim, serta perakitan dan perawatan perangkat komputer.',
       tag: 'Praktik Rekayasa Perangkat Lunak',
-      img: 'assets/lab-pplg.jpg'
+      img: 'assets/lab-pplg.webp',
+      pos: 'center 45%'
     },
     labor_tkj: {
       title: 'Lab TJKT (Teknik Jaringan Komputer & Telekomunikasi)',
-      desc: 'Sarana praktik instalasi jaringan kabel dan nirkabel, konfigurasi router MikroTik dan Cisco, administrasi server, serta peralatan penyambungan serat optik.',
+      desc: 'Ruang laboratorium komputer untuk praktik jaringan komputer dan telekomunikasi, dilengkapi deretan unit PC untuk latihan instalasi, konfigurasi jaringan, dan administrasi server.',
       tag: 'Praktik Jaringan & Server',
-      img: 'assets/lab-tkj.jpg'
+      img: 'assets/lab-tkj.webp',
+      pos: 'center 55%'
     },
     labor_kecantikan: {
       title: 'Lab KDS (Kecantikan dan Spa)',
-      desc: 'Ruang praktik kecantikan berstandar industri dengan fasilitas cermin rias berpencahayaan, perlengkapan tata rias pengantin, penataan rambut, serta perawatan kulit wajah dan spa.',
+      desc: 'Ruang praktik kecantikan dengan deretan meja rias bercermin untuk latihan tata rias, penataan rambut, serta perawatan kulit wajah dan spa.',
       tag: 'Praktik Kecantikan & Spa',
-      img: 'assets/lab-kecantikan.jpg'
+      img: 'assets/lab-kecantikan.webp',
+      pos: 'center 45%'
     },
     labor_dkv: {
       title: 'Lab DKV (Desain Komunikasi Visual)',
-      desc: 'Studio kreatif kedap suara dengan kamera video, pencahayaan fotografi profesional, layar hijau, serta komputer desain grafis dan penyuntingan video berkecepatan tinggi.',
+      desc: 'Laboratorium komputer tempat siswa DKV berlatih desain grafis, pengolahan gambar, dan produksi media digital.',
       tag: 'Praktik Desain & Multimedia',
-      img: 'assets/lab-dkv.jpg'
+      img: 'assets/lab-dkv.webp',
+      pos: 'center 60%'
     },
     labor_mplb: {
       title: 'Lab MPLB (Manajemen Perkantoran & Layanan Bisnis)',
-      desc: 'Ruang simulasi kantor modern lengkap dengan perangkat kearsipan digital, korespondensi bisnis, layanan resepsionis, dan ruang rapat untuk praktik tata kelola perkantoran.',
+      desc: 'Laboratorium komputer tempat siswa MPLB berlatih administrasi perkantoran, korespondensi bisnis, kearsipan digital, dan layanan bisnis.',
       tag: 'Praktik Administrasi Perkantoran',
-      img: 'assets/lab-mplb.jpg'
+      img: 'assets/lab-mplb.webp',
+      pos: 'center 55%'
     },
     labor_akt: {
       title: 'Lab AKL (Akuntansi & Keuangan Lembaga)',
-      desc: 'Laboratorium komputer akuntansi dan Bank Mini sekolah untuk melatih pembukuan digital (MYOB/Accurate), administrasi perpajakan, serta simulasi layanan teller perbankan.',
-      tag: 'Praktik Akuntansi & Bank Mini',
-      img: 'assets/lab-akl.jpg'
+      desc: 'Laboratorium komputer tempat siswa AKL berlatih pembukuan dan akuntansi digital, administrasi perpajakan, serta pengelolaan keuangan lembaga.',
+      tag: 'Praktik Akuntansi & Keuangan',
+      img: 'assets/lab-akl.webp',
+      pos: 'center 50%'
     }
   };
 
@@ -651,6 +657,7 @@ function initCampusFacilitiesTour() {
       facilityImage.style.opacity = '0';
       fadeTimer = setTimeout(() => {
         facilityImage.src = data.img;
+        facilityImage.style.objectPosition = data.pos || 'center';
         facilityImage.alt = data.title;
         facilityImage.style.opacity = '1';
       }, 160);
@@ -1653,6 +1660,7 @@ const NEWS_DATABASE = {
     date: '20 November 2026',
     title: 'Pelepasan 180 Siswa Praktik Kerja Lapangan (PKL) ke Instansi Pemerintah & Industri Mitra',
     image: 'assets/berita-pkl.webp',
+    imageAlt: 'Siswa dan guru berbaris di halaman sekolah saat pelepasan PKL SMKN 2 Guguak',
     paragraphs: [
       'SMK Negeri 2 Guguak resmi melepas 180 peserta didik kelas XI dan XII dari enam konsentrasi keahlian (PPLG, TJKT, DKV, AKL, MPLB, dan KDS) untuk mengikuti program Praktik Kerja Lapangan (PKL) di berbagai instansi pemerintah dan perusahaan mitra di Sumatera Barat dan Riau.',
       'Penempatan PKL tahun ini mencakup Pengadilan Tata Usaha Negara (PTUN), lembaga perbankan daerah, kantor pemerintahan Kabupaten Lima Puluh Kota, perusahaan teknologi informasi, studio kreatif, serta usaha kecantikan dan spa profesional.',
@@ -1663,7 +1671,9 @@ const NEWS_DATABASE = {
     category: 'Prestasi Siswa',
     date: '14 November 2026',
     title: 'Kontingen SMKN 2 Guguak Raih Juara 1 LKS Bidang Web Technologies Tingkat Kabupaten',
-    image: 'assets/berita-lks.jpg',
+    image: 'assets/berita-lks.webp',
+    imageAlt: 'Foto bersama kontingen LKS SMKN 2 Guguak',
+    pos: 'center 35%',
     paragraphs: [
       'Prestasi membanggakan kembali ditorehkan oleh siswa jurusan Pengembangan Perangkat Lunak dan Gim (PPLG) SMKN 2 Guguak yang berhasil meraih Juara 1 pada ajang Lomba Kompetensi Siswa (LKS) bidang Web Technologies tingkat Kabupaten Lima Puluh Kota.',
       'Dalam kompetisi tersebut, peserta ditantang membangun aplikasi web responsif secara penuh mulai dari perancangan antarmuka modern, logika back-end, hingga integrasi basis data dalam batas waktu yang ketat.',
@@ -1674,7 +1684,8 @@ const NEWS_DATABASE = {
     category: 'Penghargaan Provinsi',
     date: '02 Mei 2025',
     title: 'SMKN 2 Guguak Terima Penghargaan Sekolah UKS Strata Optimal dari Gubernur Sumbar',
-    image: 'assets/gedung-smkn2guguak.jpg',
+    image: 'assets/gedung-smkn2guguak.webp',
+    imageAlt: 'Gedung utama SMKN 2 Guguak',
     paragraphs: [
       'SMK Negeri 2 Guguak kembali mengharumkan nama Kabupaten Lima Puluh Kota dengan meraih penghargaan predikat Sekolah UKS Strata Optimal tingkat Provinsi Sumatera Barat.',
       'Penghargaan tersebut diserahkan langsung oleh Gubernur Sumatera Barat pada momentum peringatan Hari Pendidikan Nasional sebagai bentuk apresiasi atas pembinaan kesehatan lingkungan, kebersihan ruang praktik, dan budaya sekolah sehat.',
@@ -1703,7 +1714,7 @@ function initNewsModal() {
 
     newsContent.innerHTML = `
       <div class="w-full h-56 sm:h-64 overflow-hidden bg-slate-100">
-        <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover">
+        <img src="${item.image}" alt="${item.imageAlt || item.title}" style="object-position: ${item.pos || 'center'}" class="w-full h-full object-cover">
       </div>
       <div class="p-6 md:p-8">
         <div class="flex items-center gap-2 text-sm text-slate-500 mb-2">
@@ -1742,7 +1753,7 @@ function initNewsModal() {
         <div class="space-y-4">
           ${entries.map(([key, item]) => `
             <button type="button" data-news-pick="${key}" class="w-full text-left p-4 rounded-xl border border-slate-200 hover:border-[#00923F] hover:bg-emerald-50/40 transition-all flex flex-col sm:flex-row gap-4 cursor-pointer">
-              <img src="${item.image}" alt="${item.title}" class="w-full sm:w-32 h-24 object-cover rounded-lg shrink-0">
+              <img src="${item.image}" alt="${item.imageAlt || item.title}" style="object-position: ${item.pos || 'center'}" class="w-full sm:w-32 h-24 object-cover rounded-lg shrink-0">
               <div>
                 <div class="flex items-center gap-2 text-sm text-slate-500 mb-1">
                   <span class="text-[#00923F] font-bold">${item.category}</span>
