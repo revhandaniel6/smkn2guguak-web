@@ -1734,3 +1734,8 @@ html body .ui-card.ui-card-green {
 }
 .page-profil #about-photo-col .absolute.bottom-6.left-6.right-6 { bottom: 1.5rem; }
 #sejarah, #visi-misi { scroll-margin-top: 120px; }
+
+/* v5.1 — framing foto berita (foto asli tidak diubah, hanya posisi tampilnya) */
+img[src$="berita-lks.jpg"]{object-position:center 58% !important;}
+img[src$="berita-terbaru.jpg"]{object-position:center 40% !important;}
+img[src$="penghargaan-uks-wide.jpg"]{object-position:center 45% !important;}
