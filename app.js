@@ -301,9 +301,9 @@ const PROGRAM_DATABASE = {
     title: 'Pengembangan Perangkat Lunak dan Gim (PPLG)',
     alias: 'Rekayasa Perangkat Lunak (RPL)',
     category: 'Teknologi Informasi & Komunikasi',
-    badge: 'Unggulan IT & Pemrograman',
+    badge: 'IT dan Pemrograman',
     icon: 'code-2',
-    description: 'Konsentrasi keahlian yang membekali siswa dengan kemampuan rekayasa perangkat lunak modern, pengembangan web frontend/backend, aplikasi mobile Android/iOS, basis data, dan arsitektur logika sistem gim berstandar industri.',
+    description: 'Siswa belajar membuat perangkat lunak dan aplikasi web. Siswa juga belajar aplikasi mobile, basis data, dan gim.',
     competencies: [
       'Pemrograman Berorientasi Objek (OOP) & Kode Bersih',
       'Pengembangan Web Fullstack (HTML5, Tailwind, JS, PHP/Node.js, MySQL)',
@@ -314,7 +314,7 @@ const PROGRAM_DATABASE = {
     ],
     facilities: 'Laboratorium Perangkat Lunak & Pemrograman ber-AC dengan PC Core i7, koneksi serat optik gigabit, dan monitor pintar presentasi.',
     careers: ['Pemrogram Muda', 'Pengembang Web', 'Pengembang Aplikasi Mobile', 'Desainer UI/UX', 'Penguji Perangkat Lunak (QA)', 'Wirausaha Teknologi / Pekerja Lepas'],
-    certification: 'Sertifikasi Profesi BNSP Skema Pemrogram Web Muda & LSP-P1 SMKN 2 Guguak'
+    certification: 'Siswa dapat mengikuti uji kompetensi melalui Lembaga Sertifikasi Profesi Pihak Pertama (LSP-P1) (menunggu konfirmasi)'
   },
   tjkt: {
     title: 'Teknik Jaringan Komputer & Telekomunikasi (TJKT)',
@@ -322,7 +322,7 @@ const PROGRAM_DATABASE = {
     category: 'Teknologi Informasi & Komunikasi',
     badge: 'Jaringan & Infrastruktur Server',
     icon: 'network',
-    description: 'Mempersiapkan siswa menjadi teknisi andal dalam perancangan, instalasi, dan administrasi jaringan kabel & nirkabel, konfigurasi router/switch skala perusahaan (MikroTik/Cisco), server awan, serta dasar pertahanan siber.',
+    description: 'Siswa belajar memasang dan mengelola jaringan kabel dan nirkabel. Siswa juga belajar router, server, dan keamanan siber dasar.',
     competencies: [
       'Instalasi & Konfigurasi Jaringan LAN, WAN, & Nirkabel',
       'Perutean & Switching (Standar MikroTik MTCNA & Cisco CCNA)',
@@ -331,9 +331,9 @@ const PROGRAM_DATABASE = {
       'Dasar Keamanan Siber (Firewall, VPN, IDS/IPS)',
       'Dasar Virtualisasi & Komputasi Awan'
     ],
-    facilities: 'Lab Cisco & MikroTik Academy, rak server blade, alat penyambung serat optik, dan penguji kabel berstandar industri.',
+    facilities: 'Lab Cisco dan MikroTik, rak server, alat serat optik, dan penguji kabel.',
     careers: ['Administrator Jaringan', 'Teknisi Komputer & Jaringan', 'Administrator Sistem', 'Spesialis Serat Optik', 'Dukungan Teknis IT'],
-    certification: 'MikroTik Certified Network Associate (MTCNA) & BNSP Teknisi Madya Jaringan'
+    certification: 'MikroTik Certified Network Associate (MTCNA) & BNSP Teknisi Madya Jaringan (menunggu konfirmasi)'
   },
   dkv: {
     title: 'Desain Komunikasi Visual (DKV)',
@@ -341,7 +341,7 @@ const PROGRAM_DATABASE = {
     category: 'Teknologi Informasi & Seni Kreatif',
     badge: 'Media Digital & Industri Kreatif',
     icon: 'palette',
-    description: 'Mengasah daya cipta visual dan estetika digital siswa dalam bidang desain grafis, ilustrasi, fotografi profesional, videografi komersial, animasi 2D/3D, serta manajemen konten media sosial.',
+    description: 'Siswa belajar desain grafis, ilustrasi, dan fotografi. Siswa juga belajar videografi, animasi, dan konten media sosial.',
     competencies: [
       'Desain Grafis Komersial (Adobe Photoshop, Illustrator, CorelDRAW)',
       'Produksi Audio & Penyuntingan Video (Adobe Premiere Pro & After Effects)',
@@ -352,7 +352,7 @@ const PROGRAM_DATABASE = {
     ],
     facilities: 'Studio Fotografi & Layar Hijau, Ruang Podcast Kedap Suara, dan Komputer Apple iMac / PC Render bertenaga GPU RTX.',
     careers: ['Desainer Grafis', 'Editor Video / Videografer', 'Animator Grafis Gerak', 'Kreator Konten', 'Fotografer', 'Direktur Kreatif Agensi'],
-    certification: 'Sertifikasi BNSP Skema Desainer Grafis Muda & Operator Kamera Video'
+    certification: 'Sertifikasi BNSP Skema Desainer Grafis Muda & Operator Kamera Video (menunggu konfirmasi)'
   },
   akl: {
     title: 'Akuntansi dan Keuangan Lembaga (AKL)',
@@ -360,7 +360,7 @@ const PROGRAM_DATABASE = {
     category: 'Bisnis dan Manajemen',
     badge: 'Keuangan & Teknologi Finansial',
     icon: 'bar-chart-3',
-    description: 'Mencetak tenaga ahli keuangan yang teliti, jujur, dan terampil mengoperasikan sistem akuntansi modern, perpajakan, komputer akuntansi (MYOB/Accurate/Spreadsheet), serta administrasi perbankan syariah dan konvensional.',
+    description: 'Siswa belajar akuntansi, perpajakan, dan komputer akuntansi. Siswa juga belajar administrasi perbankan.',
     competencies: [
       'Penyusunan Laporan Keuangan Jasa, Dagang, & Manufaktur',
       'Komputer Akuntansi (MYOB Accounting, Accurate, & Excel Lanjutan)',
@@ -369,9 +369,9 @@ const PROGRAM_DATABASE = {
       'Akuntansi Lembaga / Instansi Pemerintahan',
       'Layanan Perbankan & Lembaga Keuangan Mikro'
     ],
-    facilities: 'Bank Mini SMKN 2 Guguak (Simulasi Teller & Layanan Nasabah), Lab Komputer Akuntansi lengkap dengan perangkat lunak akuntansi berlisensi resmi.',
+    facilities: 'Bank Mini dan Lab Komputer Akuntansi. Fasilitas dipakai untuk simulasi teller dan layanan nasabah.',
     careers: ['Staf Akuntansi / Pembukuan', 'Staf Administrasi Keuangan Perusahaan', 'Teller / Layanan Nasabah Bank', 'Staf Pajak', 'Kasir & Pengelola UMKM'],
-    certification: 'Sertifikasi BNSP Teknisi Akuntansi Yunior & Sertifikasi MYOB Resmi'
+    certification: 'Sertifikasi BNSP Teknisi Akuntansi Yunior & Sertifikasi MYOB Resmi (menunggu konfirmasi)'
   },
   mplb: {
     title: 'Manajemen Perkantoran dan Layanan Bisnis (MPLB)',
@@ -379,7 +379,7 @@ const PROGRAM_DATABASE = {
     category: 'Bisnis dan Manajemen',
     badge: 'Administrasi & Tata Kelola Kantor',
     icon: 'briefcase',
-    description: 'Mendidik sekretaris dan administrator kantor modern yang memiliki kecakapan komunikasi bisnis prima, kearsipan elektronik, keprotokolan, manajemen rapat virtual, dan penguasaan bahasa asing untuk lingkungan kerja perusahaan.',
+    description: 'Siswa belajar komunikasi bisnis dan kearsipan elektronik. Siswa juga belajar keprotokolan, rapat virtual, dan bahasa asing.',
     competencies: [
       'Korespondensi Bahasa Indonesia & Bahasa Inggris Bisnis',
       'Otomatisasi Perkantoran (Google Workspace & Microsoft 365)',
@@ -388,9 +388,9 @@ const PROGRAM_DATABASE = {
       'Kehumasan, Penampilan Profesional & Etika Pelayanan Prima',
       'Pengelolaan Kas Kecil & Administrasi Kepegawaian'
     ],
-    facilities: 'Ruang Simulasi Kantor Modern (Lab MPLB), peralatan presentasi interaktif, mesin kearsipan modern, dan ruang rapat mini.',
+    facilities: 'Ruang Simulasi Kantor (Lab MPLB), peralatan presentasi, mesin kearsipan, dan ruang rapat.',
     careers: ['Sekretaris Eksekutif', 'Staf Administrasi Perkantoran', 'Layanan Pelanggan', 'Penyelenggara Acara / Protokoler', 'Arsiparis Digital'],
-    certification: 'Sertifikasi BNSP Skema Asisten Sekretaris & Administrasi Perkantoran Modern'
+    certification: 'Sertifikasi BNSP Skema Asisten Sekretaris & Administrasi Perkantoran Modern (menunggu konfirmasi)'
   },
   kecantikan: {
     title: 'Kecantikan dan Spa (KDS)',
@@ -398,18 +398,18 @@ const PROGRAM_DATABASE = {
     category: 'Pariwisata & Kecantikan',
     badge: 'Kecantikan, Tata Rias & Spa',
     icon: 'sparkles',
-    description: 'Membekali peserta didik dengan keterampilan perawatan kulit wajah dan tubuh, tata rias wajah dan pengantin, penataan rambut profesional, layanan spa, serta manajemen usaha kecantikan modern.',
+    description: 'Siswa belajar perawatan kulit, tata rias, dan penataan rambut. Siswa juga belajar layanan spa dan usaha kecantikan.',
     competencies: [
       'Perawatan Kulit Wajah (Facial) & Perawatan Tubuh (Spa)',
       'Tata Rias Wajah Sehari-hari, Pesta, Karakter & Pengantin',
-      'Pemangkasan, Pewarnaan, & Penataan Rambut Modern',
+      'Pemangkasan, Pewarnaan, dan Penataan Rambut',
       'Perawatan Tangan, Kaki & Seni Rias Kuku (Manicure & Pedicure)',
       'Higienitas, Sanitasi & Keamanan Alat Kecantikan',
       'Kewirausahaan & Pengelolaan Usaha Salon dan Spa'
     ],
     facilities: 'Lab KDS (Kecantikan dan Spa) lengkap dengan kursi salon, cermin rias berpencahayaan, peralatan facial & spa, serta perangkat praktik penataan rambut.',
     careers: ['Penata Rias (MUA)', 'Terapis Kecantikan & Spa', 'Penata Rambut Profesional', 'Konsultan Perawatan Kulit', 'Pemilik Usaha Salon & Spa'],
-    certification: 'Sertifikasi Profesi BNSP Bidang Tata Kecantikan Kulit, Rambut & Spa'
+    certification: 'Sertifikasi Profesi BNSP Bidang Tata Kecantikan Kulit, Rambut & Spa (menunggu konfirmasi)'
   }
 };
 
@@ -485,7 +485,7 @@ function initProgramFilterAndModal() {
 
             <div class="border-t border-slate-200 pt-5 space-y-4">
               <div>
-                <h4 class="text-sm font-bold text-slate-500 mb-1">Fasilitas Praktik Unggulan</h4>
+                <h4 class="text-sm font-bold text-slate-500 mb-1">Fasilitas Praktik</h4>
                 <p class="text-sm text-slate-700">🔬 ${data.facilities}</p>
               </div>
               <div>
@@ -496,9 +496,9 @@ function initProgramFilterAndModal() {
 
             <div class="pt-4 flex flex-wrap gap-4 items-center justify-between border-t border-slate-200">
               <button type="button" onclick="document.getElementById('program-detail-modal').classList.remove('active'); document.getElementById('ppdb-modal').classList.add('active');" class="btn-ui btn-primary">
-                Daftar Jurusan Ini di PPDB
+                Daftar Jurusan Ini di SPMB
               </button>
-              <span class="text-sm text-slate-500">SMK Pusat Keunggulan TIK & Bisman Lima Puluh Kota</span>
+              <span class="text-sm text-slate-500">SMK Pusat Keunggulan TIK & Bisman Lima Puluh Kota (menunggu konfirmasi)</span>
             </div>
           </div>
         </div>
@@ -558,7 +558,7 @@ function initCampusFacilitiesTour() {
     },
     labor_kecantikan: {
       title: 'Lab KDS (Kecantikan dan Spa)',
-      desc: 'Ruang praktik kecantikan berstandar industri dengan fasilitas cermin rias berpencahayaan, perlengkapan tata rias pengantin, penataan rambut, serta perawatan kulit wajah dan spa.',
+      desc: 'Ruang praktik kecantikan dengan cermin rias dan perlengkapan tata rias. Ruang juga dipakai untuk perawatan kulit dan spa.',
       tag: 'Praktik Kecantikan & Spa',
       img: 'assets/lab-kecantikan.jpg'
     },
@@ -570,7 +570,7 @@ function initCampusFacilitiesTour() {
     },
     labor_mplb: {
       title: 'Lab MPLB (Manajemen Perkantoran & Layanan Bisnis)',
-      desc: 'Ruang simulasi kantor modern lengkap dengan perangkat kearsipan digital, korespondensi bisnis, layanan resepsionis, dan ruang rapat untuk praktik tata kelola perkantoran.',
+      desc: 'Ruang simulasi kantor dengan perangkat kearsipan digital. Ruang dipakai untuk korespondensi, resepsionis, dan rapat.',
       tag: 'Praktik Administrasi Perkantoran',
       img: 'assets/lab-mplb.jpg'
     },
@@ -1537,7 +1537,7 @@ function initInquireModal() {
         const catatan = inquireForm.querySelector('textarea')?.value.trim() || '-';
 
         const pesan = [
-          'Halo Panitia PPDB SMKN 2 Guguak,',
+          'Halo Panitia SPMB SMKN 2 Guguak,',
           '',
           '*Data Pertanyaan / Konsultasi:*',
           `• Nama Siswa/Orang Tua: ${nama}`,
@@ -1649,36 +1649,36 @@ function initPortalSiswaModal() {
    ============================================================================ */
 const NEWS_DATABASE = {
   pkl: {
-    category: 'Kemitraan DUDI',
+    category: 'Kemitraan Dunia Usaha dan Dunia Industri (DUDI)',
     date: '20 November 2026',
-    title: 'Pelepasan 180 Siswa Praktik Kerja Lapangan (PKL) ke Instansi Pemerintah & Industri Mitra',
+    title: 'Pelepasan 180 Siswa Praktik Kerja Lapangan (PKL) (menunggu konfirmasi)',
     image: 'assets/berita-pkl.webp',
     paragraphs: [
-      'SMK Negeri 2 Guguak resmi melepas 180 peserta didik kelas XI dan XII dari enam konsentrasi keahlian (PPLG, TJKT, DKV, AKL, MPLB, dan KDS) untuk mengikuti program Praktik Kerja Lapangan (PKL) di berbagai instansi pemerintah dan perusahaan mitra di Sumatera Barat dan Riau.',
-      'Penempatan PKL tahun ini mencakup Pengadilan Tata Usaha Negara (PTUN), lembaga perbankan daerah, kantor pemerintahan Kabupaten Lima Puluh Kota, perusahaan teknologi informasi, studio kreatif, serta usaha kecantikan dan spa profesional.',
-      'Kepala SMKN 2 Guguak menekankan bahwa program PKL bukan sekadar memenuhi kurikulum, melainkan jembatan nyata bagi siswa untuk merasakan ritme kerja profesional, membangun kedisiplinan, dan membuka peluang rekrutmen langsung setelah lulus melalui Bursa Kerja Khusus (BKK).'
+      'Sebanyak 180 siswa kelas XI dan XII mengikuti PKL (menunggu konfirmasi). Mereka berasal dari enam program keahlian. PKL dilakukan di instansi pemerintah dan perusahaan mitra. Lokasinya di Sumatera Barat dan Riau.',
+      'Tempat PKL meliputi PTUN dan lembaga perbankan. Tempat lain meliputi kantor pemerintah dan perusahaan teknologi. Ada juga studio kreatif serta usaha kecantikan.',
+      'PKL membantu siswa merasakan ritme kerja. PKL juga melatih kedisiplinan siswa. Lulusan dapat dibantu Bursa Kerja Khusus (BKK).'
     ]
   },
   lks: {
     category: 'Prestasi Siswa',
     date: '14 November 2026',
-    title: 'Kontingen SMKN 2 Guguak Raih Juara 1 LKS Bidang Web Technologies Tingkat Kabupaten',
+    title: 'Kontingen SMKN 2 Guguak Raih Juara 1 LKS Web Technologies (menunggu konfirmasi)',
     image: 'assets/berita-lks.jpg',
     paragraphs: [
-      'Prestasi membanggakan kembali ditorehkan oleh siswa jurusan Pengembangan Perangkat Lunak dan Gim (PPLG) SMKN 2 Guguak yang berhasil meraih Juara 1 pada ajang Lomba Kompetensi Siswa (LKS) bidang Web Technologies tingkat Kabupaten Lima Puluh Kota.',
-      'Dalam kompetisi tersebut, peserta ditantang membangun aplikasi web responsif secara penuh mulai dari perancangan antarmuka modern, logika back-end, hingga integrasi basis data dalam batas waktu yang ketat.',
-      'Dengan kemenangan ini, kontingen SMKN 2 Guguak resmi melaju mewakili Kabupaten Lima Puluh Kota ke tingkat Provinsi Sumatera Barat dengan pendampingan intensif dari guru produktif RPL dan praktisi industri mitra.'
+      'Siswa PPLG meraih Juara 1 LKS Web Technologies. Lomba ini tingkat Kabupaten Lima Puluh Kota. Prestasi ini menunggu konfirmasi.',
+      'Peserta membuat aplikasi web responsif. Peserta merancang antarmuka dan logika back-end. Peserta juga menghubungkan aplikasi dengan basis data.',
+      'Kontingen melaju ke tingkat Provinsi Sumatera Barat. Kontingen didampingi guru produktif dan praktisi mitra.'
     ]
   },
   uks: {
     category: 'Penghargaan Provinsi',
     date: '02 Mei 2025',
-    title: 'SMKN 2 Guguak Terima Penghargaan Sekolah UKS Strata Optimal dari Gubernur Sumbar',
+    title: 'SMKN 2 Guguak Terima Penghargaan Sekolah UKS Strata Optimal (menunggu konfirmasi)',
     image: 'assets/gedung-smkn2guguak.jpg',
     paragraphs: [
-      'SMK Negeri 2 Guguak kembali mengharumkan nama Kabupaten Lima Puluh Kota dengan meraih penghargaan predikat Sekolah UKS Strata Optimal tingkat Provinsi Sumatera Barat.',
-      'Penghargaan tersebut diserahkan langsung oleh Gubernur Sumatera Barat pada momentum peringatan Hari Pendidikan Nasional sebagai bentuk apresiasi atas pembinaan kesehatan lingkungan, kebersihan ruang praktik, dan budaya sekolah sehat.',
-      'Lingkungan sekolah yang asri di Nagari VII Koto Talago terus dijaga bersama seluruh warga sekolah demi menciptakan suasana belajar yang sehat, aman, dan produktif.'
+      'SMK Negeri 2 Guguak meraih penghargaan Sekolah UKS Strata Optimal. Penghargaan ini tingkat Provinsi Sumatera Barat. Prestasi ini menunggu konfirmasi.',
+      'Penghargaan diserahkan Gubernur Sumatera Barat pada Hari Pendidikan Nasional. Penghargaan terkait kesehatan lingkungan dan kebersihan ruang praktik.',
+      'Warga sekolah menjaga lingkungan di Nagari VII Koto Talago. Tujuannya suasana belajar yang sehat dan aman.'
     ]
   }
 };
